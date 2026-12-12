@@ -8,6 +8,8 @@ struct ClipboardEntry: Identifiable, Equatable {
     let text: String
     let url: URL?
     let looksLikeCode: Bool
+    /// What the lens recognised in it (JSON, a JWT, a color, …), if anything.
+    let lens: ClipLens?
     let copiedAt: Date
 }
 
@@ -87,7 +89,8 @@ final class ClipboardWatcher: ObservableObject {
               let raw = board.string(forType: .string) else { return }
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, text.count <= Self.maxLength else { return }
-        let entry = ClipboardEntry(text: text, url: ClipText.link(in: text), looksLikeCode: ClipText.looksLikeCode(text), copiedAt: Date())
+        let entry = ClipboardEntry(text: text, url: ClipText.link(in: text), looksLikeCode: ClipText.looksLikeCode(text),
+                                   lens: ClipLens.read(text), copiedAt: Date())
         withAnimation(.smooth) {
             entries.removeAll { $0.text == text }
             entries.insert(entry, at: 0)
