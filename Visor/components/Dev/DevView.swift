@@ -124,6 +124,9 @@ private struct ActivityRow: View {
                 .lineLimit(1)
                 .truncationMode(.middle)
                 Spacer(minLength: 4)
+                if !activity.trail.isEmpty {
+                    ToolTrail(steps: activity.trail.suffix(6))
+                }
                 Text(activity.updatedAt, style: .relative)
                     .font(.system(size: 10).monospacedDigit())
                     .foregroundStyle(.gray)
@@ -141,6 +144,27 @@ private struct ActivityRow: View {
         .contextMenu {
             Button("Dismiss") { ActivityCenter.shared.dismiss(activity.id) }
         }
+    }
+}
+
+/// The last tools an agent used, oldest faintest, newest on the right.
+private struct ToolTrail: View {
+    let steps: ArraySlice<ToolStep>
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
+                Image(systemName: step.symbol)
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.35 + 0.65 * Double(index + 1) / Double(steps.count)))
+                    .help(step.line.map { "\(step.tool): \($0)" } ?? step.tool)
+                    .transition(.push(from: .trailing))
+            }
+        }
+        .animation(.snappy(duration: 0.3), value: steps.last?.id)
+        .fixedSize()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Recent tools: \(steps.map(\.tool).joined(separator: ", "))")
     }
 }
 

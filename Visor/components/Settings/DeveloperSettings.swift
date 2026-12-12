@@ -4,8 +4,10 @@ import SwiftUI
 /// Settings › Developer: the `visor` tool, agent connectors and the Dev tab.
 struct DeveloperSettings: View {
     @Default(.devTab) private var devTab
+    @Default(.cockpitWait) private var cockpitWait
     @State private var toolLink = AgentConnectors.installedLink
     @State private var claude = AgentConnectors.isClaudeConnected
+    @State private var cockpit = AgentConnectors.isCockpitConnected
     @State private var codex = AgentConnectors.isCodexConnected
     @State private var shellHook = AgentConnectors.isShellHookOn
     @State private var shellChanged = false
@@ -68,6 +70,28 @@ struct DeveloperSettings: View {
                           detail: "Shows when Claude is working, needs your permission, or is done. Adds hooks to ~/.claude/settings.json and keeps a backup.",
                           connect: { try AgentConnectors.connectClaude() },
                           disconnect: { try AgentConnectors.disconnectClaude() })
+                Toggle(isOn: Binding(get: { cockpit }, set: { enabled in
+                    act { try enabled ? AgentConnectors.connectCockpit() : AgentConnectors.disconnectCockpit() }
+                })) {
+                    Text("Answer Claude Code's permission prompts in the notch")
+                    Text("""
+                    Shows the tool and what it will run, with Allow and Deny. With the pointer on the card, ⌘↩ allows and ⎋ denies. \
+                    Risky commands such as rm, sudo or a forced push need a press and hold. \
+                    Adds a PermissionRequest hook to ~/.claude/settings.json.
+                    """)
+                }
+                .settingAnchor("agentCockpit")
+                if cockpit {
+                    Picker(selection: $cockpitWait) {
+                        ForEach(Cockpit.waitChoices, id: \.self) { seconds in
+                            Text(Self.waitLabel(seconds)).tag(seconds)
+                        }
+                    } label: {
+                        Text("Hand back to the terminal after")
+                        Text("If you don't answer in the notch by then, Claude Code asks in the terminal as usual.")
+                    }
+                    .settingAnchor("cockpitWait")
+                }
                 connector("Codex", connected: codex,
                           detail: "Shows when a Codex turn finishes. Adds a notify line to ~/.codex/config.toml.",
                           connect: {
@@ -143,6 +167,11 @@ struct DeveloperSettings: View {
         shellHook = AgentConnectors.isShellHookOn
         toolLink = AgentConnectors.installedLink
         claude = AgentConnectors.isClaudeConnected
+        cockpit = AgentConnectors.isCockpitConnected
         codex = AgentConnectors.isCodexConnected
+    }
+
+    private static func waitLabel(_ seconds: Int) -> String {
+        seconds < 60 ? "\(seconds) seconds" : seconds == 60 ? "1 minute" : "\(seconds / 60) minutes"
     }
 }

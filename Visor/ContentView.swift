@@ -18,6 +18,7 @@ struct ContentView: View {
     @ObservedObject var activities = ActivityCenter.shared
     @ObservedObject var capture = QuickCapture.shared
     @ObservedObject var whatsNew = WhatsNew.shared
+    @ObservedObject var cockpit = AgentCockpit.shared
     // Visor: held, not observed, so their init reads the current level before the
     // first key press (showHUD reads rawBrightness directly). Observing them
     // re-rendered the whole notch on every system volume change.
@@ -314,6 +315,7 @@ struct ContentView: View {
                     )
                     .animation(.smooth, value: gestureProgress)
                     .animation(animationSpring, value: timer.isAlerting)
+                    .animation(animationSpring, value: cockpit.isPending)
                     .contentShape(Rectangle())
                     .onHover { hovering in
                         handleHover(hovering)
@@ -514,7 +516,14 @@ struct ContentView: View {
                           }
                       }
 
-                      if timer.isAlerting && vm.notchState == .closed && !vm.hideOnClosed {
+                      // An agent waiting on an answer comes first, even when the
+                      // closed notch hides its content: its terminal prompt waits too.
+                      if cockpit.isPending && vm.notchState == .closed {
+                          CockpitSheet()
+                              .padding(.top, 4)
+                              .padding(.bottom, 10)
+                              .transition(.scale(scale: 0.85, anchor: .top).combined(with: .opacity))
+                      } else if timer.isAlerting && vm.notchState == .closed && !vm.hideOnClosed {
                           TimerAlertView()
                               .padding(.top, 4)
                               .padding(.bottom, 12)
@@ -537,6 +546,7 @@ struct ContentView: View {
                   || (coordinator.sneakPeek.show && (coordinator.sneakPeek.type != .music) && (vm.notchState == .closed))
                   || (isPeeking && vm.notchState == .closed)
                   || (timer.isAlerting && vm.notchState == .closed && !vm.hideOnClosed)
+                  || (cockpit.isPending && vm.notchState == .closed)
                   || (activities.banner != nil && vm.notchState == .closed && !vm.hideOnClosed)
               ) { view in
                   view
@@ -545,7 +555,10 @@ struct ContentView: View {
               .zIndex(2)
             if vm.notchState == .open {
                 VStack {
-                    if capture.isActive {
+                    if cockpit.isPending {
+                        CockpitSheet(width: 520)
+                            .frame(maxWidth: .infinity)
+                    } else if capture.isActive {
                         NotchCaptureView()
                     } else if whatsNew.isPending {
                         WhatsNewCard()
@@ -723,10 +736,12 @@ struct ContentView: View {
                 haptics.toggle()
             }
 
-            // A timer alert holds the notch closed, so its buttons can be reached.
+            // A timer alert or a waiting agent holds the notch closed, so
+            // its buttons can be reached.
             guard vm.notchState == .closed,
                   !coordinator.sneakPeek.show,
                   !timer.isAlerting,
+                  !cockpit.isPending,
                   Defaults[.openNotchOnHover] else { return }
 
             hoverTask = Task {
@@ -735,7 +750,8 @@ struct ContentView: View {
                       vm.notchState == .closed,
                       isHovering,
                       !coordinator.sneakPeek.show,
-                      !timer.isAlerting else { return }
+                      !timer.isAlerting,
+                      !cockpit.isPending else { return }
 
                 if hoverPeek, peekLine != nil {
                     withAnimation(animationSpring) { isPeeking = true }
