@@ -77,6 +77,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     // stopping the media adapter and closing the notch windows.
     func applicationWillTerminate(_ notification: Notification) {
         MusicManager.shared.destroy()
+        WidgetBridge.shared.stop()
         cleanupDragDetectors()
         cleanupWindows()
         AccessibilityPermission.shared.stopMonitoring()
@@ -361,6 +362,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         _ = ClipboardWatcher.shared
         WhatsNew.shared.checkAtLaunch(firstLaunch: coordinator.firstLaunch)
         RemindersSync.shared.start()
+        WidgetBridge.shared.start()
         ScreenshotMonitor.shared.onCapture = { [weak self] in
             guard let self else { return }
             let target = Defaults[.showOnAllDisplays] ? Array(self.viewModels.values) : [self.vm]

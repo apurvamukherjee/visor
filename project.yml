@@ -9,6 +9,9 @@ settings:
     # Apple silicon only, so an x86_64 slice is dead weight.
     ARCHS: arm64
     DEAD_CODE_STRIPPING: YES
+    # Project-wide, so the widget extension always ships the app's version.
+    MARKETING_VERSION: "4.3.0"
+    CURRENT_PROJECT_VERSION: "79"
   configs:
     # `xcodebuild build` skips STRIP_INSTALLED_PRODUCT unless this is on, so
     # Release shipped its full symbol table.
@@ -41,6 +44,10 @@ targets:
         copy:
           destination: wrapper
           subpath: Contents/Helpers
+      # The desktop widgets, in Contents/PlugIns.
+      - target: VisorWidgets
+        embed: true
+        codeSign: true
     sources:
       - path: Visor
       # Read by What's New after an update.
@@ -52,8 +59,6 @@ targets:
         PRODUCT_NAME: Visor
         CODE_SIGN_ENTITLEMENTS: Visor.entitlements
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "4.3.0"
-        CURRENT_PROJECT_VERSION: "79"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_EMIT_LOC_STRINGS: YES
         CODE_SIGN_STYLE: Automatic
@@ -95,6 +100,31 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.apurvamukherjee.visor.cli
         CODE_SIGN_STYLE: Automatic
         SKIP_INSTALL: YES
+  # Desktop widgets (WidgetKit): coding agents, the Dev tab and local
+  # servers. They read the snapshot the app writes (WidgetBridge).
+  VisorWidgets:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: VisorWidgets
+      # The snapshot's shape, shared with the app.
+      - path: Visor/models/WidgetSnapshot.swift
+    settings:
+      base:
+        PRODUCT_NAME: VisorWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.apurvamukherjee.visor.widgets
+        CODE_SIGN_ENTITLEMENTS: VisorWidgets/VisorWidgets.entitlements
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+    info:
+      path: Generated-Widgets-Info.plist
+      properties:
+        CFBundleDisplayName: Visor
+        NSHumanReadableCopyright: "Copyright © 2026 Apurva Mukherjee"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
 schemes:
   Visor:
     build:

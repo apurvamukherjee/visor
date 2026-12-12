@@ -67,6 +67,11 @@ done
 for helper in "$STAGE/Visor.app/Contents/Helpers/"*; do
     [ -f "$helper" ] && codesign --force --sign "$SIGN_IDENTITY" --timestamp=none "$helper"
 done
+# So are the desktop widgets, keeping their sandbox entitlements: macOS won't
+# load a widget extension that isn't sandboxed.
+for appex in "$STAGE/Visor.app/Contents/PlugIns/"*.appex; do
+    [ -d "$appex" ] && codesign --force --sign "$SIGN_IDENTITY" --timestamp=none --preserve-metadata=entitlements,flags "$appex"
+done
 # `requirements` is deliberately not preserved: Xcode's would pin the ad-hoc cdhash.
 codesign --force --sign "$SIGN_IDENTITY" --timestamp=none --preserve-metadata=entitlements,flags "$STAGE/Visor.app"
 codesign -dr - "$STAGE/Visor.app" 2>&1 | grep -q "certificate root" \

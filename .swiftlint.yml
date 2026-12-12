@@ -1,5 +1,6 @@
 included:
   - Visor
+  - VisorWidgets
 
 disabled_rules:
   # Trailing commas keep multi-line literals' diffs to one line.

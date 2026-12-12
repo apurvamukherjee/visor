@@ -119,6 +119,8 @@ Connect Claude Code or Codex in the same pane and the notch shows a spinner whil
 
 The Dev tab lists recent builds and agent sessions next to every server listening on localhost, with its port, folder and process. Copy its address, open it, or press and hold to stop it. Start Timer, Add Task, Join Next Call and Set Progress are also actions in the Shortcuts app.
 
+The same work sits on your desktop as widgets: **Coding Agents** (Claude Code, Codex or both), **Dev** (builds, agents and servers) and **Local Servers**, each in small, medium and large. Right-click the desktop, choose **Edit Widgets** and search for Visor. Pick a theme per widget in **Edit Widget**: Glass, Blacked Out, Flat, Aurora, Terminal or Paper. Clicking a widget opens the Dev tab. Servers are read for the widgets every 30 seconds, and only while one that lists them is on the desktop.
+
 ## And the rest
 
 - **HUDs.** Volume, brightness and keyboard backlight appear in the notch instead of the big macOS overlay.
