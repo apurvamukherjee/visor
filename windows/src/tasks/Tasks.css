@@ -1,27 +1,108 @@
-/* The Settings window's tokens and cards, in one column. */
-.settings.tasks-window { grid-template-columns: 1fr; }
-.tasks-window .pane { padding: 22px 22px 28px; gap: 16px; }
+/* The Tasks window: the Settings window's tokens and sidebar, with the Mac Tasks window's lists. */
+.settings.tasks-window { grid-template-columns: 200px 1fr; position: relative; }
+.tasks-pane { padding: 22px 26px 80px; gap: 14px; }
+.tasks-header { display: flex; align-items: baseline; gap: 12px; }
+.tasks-header p { margin: 0; color: var(--dim); font-variant-numeric: tabular-nums; }
+.tasks-header .button { margin-left: auto; height: 28px; }
 
-.tasks-window input[type='text'], .tasks-window input[type='datetime-local'] { min-width: 0; font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); user-select: text; }
-.tasks-window input:focus-visible, .tasks-window summary:focus-visible, .task-check:focus-visible, .task-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tasks-window input[type='text'], .tasks-window input[type='datetime-local'], .tasks-window textarea { min-width: 0; font: inherit; font-size: 13px; color: var(--text); user-select: text; }
+.tasks-window :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.task-add { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
-.task-add .task-title { flex: 1 1 100%; height: 32px; box-sizing: border-box; font-size: 14px; }
-.task-add input[type='datetime-local'] { flex: 1; }
+/* Lists */
+.list-item { gap: 9px; }
+.list-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 20%, transparent); }
+.list-dot.is-inbox { --c: #0a84ff; }
+.list-dot.is-today { --c: #ff9f0a; }
+.list-dot.is-upcoming { --c: #bf5af2; }
+.list-dot.is-completed { --c: #30d158; }
+.list-count { margin-left: auto; font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.list-progress { position: absolute; left: 26px; right: 10px; bottom: 3px; height: 2px; border-radius: 1px; background: var(--track); overflow: hidden; }
+.list-progress span { display: block; height: 100%; background: #ff9f0a; transition: width 0.5s var(--spring-out); }
+.list-item.is-drop { background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 0 0 0 1.5px var(--accent); }
 
-.task-row { --priority: #ff9f0a; justify-content: flex-start; gap: 8px; flex-wrap: wrap; min-height: 44px; }
+/* Quick add */
+.quick-add { display: flex; flex-direction: column; gap: 6px; }
+.quick-field { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / 0.04); transition: box-shadow 0.2s ease; }
+.quick-field:focus-within { box-shadow: 0 0 0 2px var(--accent), 0 4px 14px color-mix(in srgb, var(--accent) 18%, transparent); }
+.quick-plus { color: var(--accent); font-size: 18px; font-weight: 500; line-height: 1; }
+.quick-field input { flex: 1; height: 100%; padding: 0; border: 0; outline: none; background: none; font-size: 14px !important; }
+.quick-preview { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-height: 0; opacity: 0; translate: 0 -4px; overflow: hidden; transition: max-height 0.3s var(--spring-out), opacity 0.2s ease, translate 0.3s var(--spring-out); }
+.quick-add:focus-within .quick-preview, .quick-preview.is-shown { max-height: 40px; opacity: 1; translate: 0 0; }
+.quick-presets { display: flex; gap: 6px; margin-left: auto; }
+
+.chip { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border: 0; border-radius: 11px; background: var(--hover); color: var(--dim); font: inherit; font-size: 12px; font-weight: 550; white-space: nowrap; cursor: default; transition: background-color 0.15s ease, color 0.15s ease, scale 0.12s ease; }
+button.chip { cursor: pointer; }
+button.chip:hover { background: var(--selected); color: var(--text); }
+button.chip:active { scale: 0.95; }
+.chip.is-date { color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.chip.is-overdue { color: #ff453a; background: color-mix(in srgb, #ff453a 14%, transparent); }
+.chip.is-empty { color: var(--dim); background: none; }
+.chip.is-high { color: #ff453a; background: color-mix(in srgb, #ff453a 14%, transparent); }
+.chip.is-low { color: #0a84ff; background: color-mix(in srgb, #0a84ff 13%, transparent); }
+.chip.is-medium { color: #ff9f0a; background: color-mix(in srgb, #ff9f0a 14%, transparent); }
+.chip.is-on { box-shadow: inset 0 0 0 1.5px currentColor; color: var(--text); }
+.chip.is-preset.is-on { color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); }
+
+/* Rows */
+.task-group { display: flex; flex-direction: column; gap: 6px; }
+.task-group h3 { display: flex; align-items: center; gap: 10px; padding-left: 4px; font-size: 12.5px; font-weight: 600; color: var(--dim); }
+.link-button { margin-left: auto; padding: 2px 6px; border: 0; border-radius: 5px; background: none; color: var(--accent); font: inherit; font-weight: 550; cursor: pointer; }
+.link-button:hover { background: var(--hover); }
+.task-list { border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / 0.04); overflow: hidden; }
+
+.task-row { --priority: #ff9f0a; position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px 9px 14px; outline-offset: -2px; animation: row-in 0.34s var(--spring-out) both; transition: background-color 0.15s ease, opacity 0.3s ease; }
 .task-row.is-high { --priority: #ff453a; }
 .task-row.is-low { --priority: #0a84ff; }
-/* Borderless until hovered or focused, so the list reads as a list and not a form. */
-.task-row .task-title { flex: 1 1 140px; border-color: transparent; background: none; }
-.task-row .task-title:hover, .task-row .task-title:focus { border-color: var(--line); background: var(--bg); }
-span.task-title { padding: 4px 9px; overflow-wrap: anywhere; color: var(--dim); text-decoration: line-through; }
-.task-check { flex: none; width: 18px; height: 18px; padding: 0; border: 2px solid var(--priority, var(--dim)); border-radius: 50%; background: none; cursor: pointer; }
-.task-check:hover { background: color-mix(in srgb, var(--priority) 25%, transparent); }
-.task-check.is-done { border-color: var(--accent); background: var(--accent); }
-.task-icon { flex: none; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--dim); cursor: pointer; }
-.task-icon:hover { background: var(--hover); color: var(--text); }
+.task-row + .task-row { box-shadow: inset 0 1px 0 var(--line); }
+.task-row:hover { background: var(--hover); }
+.task-row[draggable='true'] { cursor: default; }
+.task-row.is-settling { animation: row-out 0.32s ease 0.33s forwards; }
+@keyframes row-in { from { opacity: 0; translate: 0 6px; } }
+@keyframes row-out { to { opacity: 0; translate: 8px 0; } }
 
-.task-done summary { padding-left: 4px; font-size: 12.5px; font-weight: 600; color: var(--dim); cursor: pointer; }
-.task-done[open] summary { margin-bottom: 7px; }
-.task-done .button { align-self: flex-start; margin-top: 8px; }
+.task-check { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 2px; padding: 0; border: 1.75px solid var(--priority); border-radius: 50%; background: none; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, scale 0.12s ease; }
+.task-check:hover { background: color-mix(in srgb, var(--priority) 18%, transparent); }
+.task-check:active { scale: 0.88; }
+.task-check svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14; stroke-dashoffset: 14; transition: stroke-dashoffset 0.28s ease 0.06s; }
+.task-row.is-done .task-check { border-color: var(--accent); background: var(--accent); animation: check-pop 0.36s var(--spring-out); }
+.task-row.is-done .task-check svg { stroke-dashoffset: 0; }
+@keyframes check-pop { 40% { scale: 1.18; } }
+
+.task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.task-line { display: flex; align-items: center; gap: 4px; }
+.task-mark { color: var(--priority); font-weight: 750; font-size: 13px; letter-spacing: -0.04em; }
+.task-title { flex: 1; height: 24px; padding: 0 4px; border: 0; border-radius: 5px; outline: none; background: none; font-size: 13.5px !important; transition: color 0.2s ease; }
+.task-title:focus { background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+.task-row.is-done .task-title { color: var(--dim); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--dim) 60%, transparent); }
+.task-notes { width: 100%; box-sizing: border-box; padding: 2px 4px; border: 0; border-radius: 5px; outline: none; background: none; color: var(--dim) !important; font-size: 12.5px !important; line-height: 1.45; resize: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.task-notes.is-open { white-space: pre-wrap; overflow: auto; background: var(--bg); box-shadow: 0 0 0 1px var(--line); color: var(--text) !important; }
+
+.task-tools { flex: none; display: flex; align-items: center; gap: 4px; min-height: 24px; }
+.task-icon { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--dim); font-size: 13px; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease; }
+.task-icon:hover { background: var(--selected); color: var(--text); }
+/* Tools that only matter once you reach for a row fade in on hover or focus, so the list stays calm. */
+.task-row .is-hover { opacity: 0; }
+.task-row:hover .is-hover, .task-row:focus-within .is-hover, .task-row:focus .is-hover { opacity: 1; }
+
+.due-anchor { position: relative; }
+.popover { position: absolute; z-index: 10; right: 0; top: calc(100% + 6px); display: flex; flex-direction: column; gap: 2px; min-width: 190px; padding: 6px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgb(0 0 0 / 0.22); transform-origin: top right; animation: pop-in 0.24s var(--spring-out); }
+@keyframes pop-in { from { opacity: 0; scale: 0.94; translate: 0 -4px; } }
+.popover > button { height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: none; text-align: left; font: inherit; cursor: pointer; }
+.popover > button:hover { background: var(--hover); }
+.popover > button.is-quiet { color: var(--dim); }
+.due-custom input { width: 100%; box-sizing: border-box; height: 30px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.due-priority { display: flex; gap: 4px; padding: 6px 2px 2px; border-top: 1px solid var(--line); margin-top: 4px; }
+
+.tasks-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 56px 0; color: var(--dim); animation: row-in 0.4s var(--spring-out) both; }
+.tasks-empty strong { color: var(--text); font-size: 15px; font-weight: 600; }
+
+.toast { position: absolute; left: 200px; right: 0; bottom: 20px; width: fit-content; max-width: calc(100% - 248px); margin-inline: auto; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 16px; border-radius: 10px; background: #2b2b2b; color: #fff; box-shadow: 0 8px 28px rgb(0 0 0 / 0.3); translate: 0 16px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, translate 0.36s var(--spring-out); }
+.toast.is-shown { opacity: 1; translate: 0 0; pointer-events: auto; }
+.toast span { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast button { height: 28px; padding: 0 12px; border: 0; border-radius: 6px; background: rgb(255 255 255 / 0.12); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.toast button:hover { background: rgb(255 255 255 / 0.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .task-row, .task-row.is-settling, .popover, .tasks-empty, .task-row.is-done .task-check { animation: none; }
+  .quick-preview, .toast, .list-progress span { transition: opacity 0.15s ease; translate: none !important; }
+}
