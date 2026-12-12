@@ -22,7 +22,8 @@ enum VisorCommand: Equatable {
 
     case notify(title: String, subtitle: String?, symbol: String?, style: Style, sound: Bool)
     case progress(id: String, progress: Progress, title: String?)
-    case agent(id: String, source: String, event: AgentEvent, project: String?, message: String?, app: String?)
+    /// `tool` is the tool the agent just used (Bash, Edit…), for the notch's trail.
+    case agent(id: String, source: String, event: AgentEvent, project: String?, message: String?, app: String?, tool: String? = nil)
     case timer(minutes: Int?)
     case addTask(text: String)
     case open(tab: Tab)
@@ -81,7 +82,8 @@ enum VisorCommand: Equatable {
                 event: event,
                 project: text("project"),
                 message: text("message"),
-                app: identifier("app")
+                app: identifier("app"),
+                tool: identifier("tool")
             )
         case "timer":
             if let raw = text("minutes"), let minutes = Int(raw) {
@@ -128,9 +130,10 @@ enum VisorCommand: Equatable {
             case .failed: "failed"
             }
             items = [("id", id), ("value", value), ("title", title)]
-        case let .agent(id, source, event, project, message, app):
+        case let .agent(id, source, event, project, message, app, tool):
             parts.host = "agent"
-            items = [("id", id), ("source", source), ("event", event.rawValue), ("project", project), ("message", message), ("app", app)]
+            items = [("id", id), ("source", source), ("event", event.rawValue), ("project", project), ("message", message), ("app", app),
+                     ("tool", tool)]
         case let .timer(minutes):
             parts.host = "timer"
             items = [minutes.map { ("minutes", String($0)) } ?? ("cancel", "1")]

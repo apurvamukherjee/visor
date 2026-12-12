@@ -30,6 +30,8 @@ enum CheckCommand {
         precondition(parse("visor://agent?id=s1&source=claude&event=waiting&project=visor")
             == .agent(id: "s1", source: "claude", event: .waiting, project: "visor", message: nil, app: nil))
         precondition(parse("visor://agent?id=s1&event=dance") == nil)
+        precondition(parse("visor://agent?id=s1&source=claude&event=working&tool=Bash&message=npm%20test")
+            == .agent(id: "s1", source: "claude", event: .working, project: nil, message: "npm test", app: nil, tool: "Bash"))
 
         precondition(parse("visor://timer?minutes=25") == .timer(minutes: 25))
         precondition(parse("visor://timer?minutes=0") == nil)
@@ -47,6 +49,7 @@ enum CheckCommand {
             .progress(id: "build", progress: .failed, title: nil),
             .progress(id: "npm test", progress: .busy, title: "npm test"),
             .agent(id: "x/y z", source: "codex", event: .done, project: "my app", message: "ok", app: "com.apple.Terminal"),
+            .agent(id: "s", source: "claude", event: .working, project: nil, message: "ContentView.swift", app: nil, tool: "Edit"),
             .timer(minutes: 5), .timer(minutes: nil), .addTask(text: "ship it !!"),
             .open(tab: .dev), .peek, .joinMeeting, .settings(pane: "shelf", anchor: "clipboard"),
         ]

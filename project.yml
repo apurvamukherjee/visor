@@ -94,6 +94,9 @@ targets:
       - path: VisorCLI
       # The links it sends are the ones the app reads.
       - path: Visor/models/VisorCommand.swift
+      # The cockpit's wire format and socket, shared with the app.
+      - path: Visor/models/Cockpit.swift
+      - path: Visor/models/UnixSocket.swift
     settings:
       base:
         PRODUCT_NAME: visor

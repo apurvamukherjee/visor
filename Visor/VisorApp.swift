@@ -333,6 +333,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
         UpdateChecker.shared.startAutomaticChecks()
         EdgeGlow.shared.start()
+        AgentCockpit.shared.start()
         #if DEBUG
         // The lock screen cannot be screenshotted, so a debug build can open
         // its preview at launch: `Visor -previewLockScreen`.

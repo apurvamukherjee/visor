@@ -3,10 +3,10 @@ name: macOS
 on:
   push:
     branches: [main]
-    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-cliplens.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
+    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-cockpit.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-cliplens.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
   pull_request:
     branches: [main]
-    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-cliplens.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
+    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-cockpit.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-cliplens.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
   workflow_dispatch:
 
 permissions:
@@ -31,6 +31,7 @@ jobs:
       # And what reaches the app from outside: visor:// links, local ports, copied text,
       # release notes, and the settings rows search can find.
       - run: swiftc -parse-as-library Visor/models/VisorCommand.swift scripts/check-command.swift -o /tmp/check-command && /tmp/check-command
+      - run: swiftc -parse-as-library Visor/models/Cockpit.swift scripts/check-cockpit.swift -o /tmp/check-cockpit && /tmp/check-cockpit
       - run: swiftc -parse-as-library Visor/models/ShellBlock.swift scripts/check-shell-block.swift -o /tmp/check-shell-block && /tmp/check-shell-block
       - run: swiftc -parse-as-library Visor/models/ListeningPorts.swift scripts/check-ports.swift -o /tmp/check-ports && /tmp/check-ports
       - run: swiftc -parse-as-library Visor/models/ClipText.swift scripts/check-cliptext.swift -o /tmp/check-cliptext && /tmp/check-cliptext
