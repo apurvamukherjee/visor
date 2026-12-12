@@ -11,7 +11,7 @@ identifier_name:
   # model mirrors Open-Meteo's snake_case JSON keys.
   validates_start_with_lowercase: off
   allowed_symbols: ["_"]
-  excluded: [vm, id, x, y, i, s, a, b, c, g, h, p, r, u, t, v, it, fn, fm, io, mi, nb, ng, nr, pb, up]
+  excluded: [vm, id, fd, x, y, i, s, a, b, c, g, h, p, r, u, t, v, it, fn, fm, io, mi, nb, ng, nr, pb, up]
 
 line_length:
   warning: 160

@@ -80,8 +80,7 @@ enum ToolSummary {
     static let detailLimit = 600
 
     /// The line the card shows in monospace, and the quieter line under it.
-    // swiftlint:disable:next cyclomatic_complexity
-    static func describe(tool: String, input: [String: Any]) -> (summary: String, detail: String?) {
+    static func describe(tool: String, input: [String: Any]) -> (summary: String, detail: String?) { // swiftlint:disable:this cyclomatic_complexity
         func string(_ key: String) -> String? {
             guard let value = input[key] as? String else { return nil }
             let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -251,6 +250,7 @@ enum CommandRisk {
 
     /// The words of each simple command: split at ; & | ( ) and newlines outside
     /// quotes, with leading VAR=value and wrappers like `env`, `time` or `xargs` dropped.
+    // swiftlint:disable:next function_body_length
     static func simpleCommands(_ command: String) -> [[String]] {
         var commands: [[String]] = []
         var words: [String] = []

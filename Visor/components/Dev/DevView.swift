@@ -156,15 +156,30 @@ private struct ToolTrail: View {
             ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
                 Image(systemName: step.symbol)
                     .font(.system(size: 9, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.35 + 0.65 * Double(index + 1) / Double(steps.count)))
-                    .help(step.line.map { "\(step.tool): \($0)" } ?? step.tool)
+                    .foregroundStyle(Color.white.opacity(fade(index)))
+                    .help(Self.tip(step))
                     .transition(.push(from: .trailing))
             }
         }
         .animation(.snappy(duration: 0.3), value: steps.last?.id)
         .fixedSize()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Recent tools: \(steps.map(\.tool).joined(separator: ", "))")
+        .accessibilityLabel(label)
+    }
+
+    private var label: String {
+        let names = steps.map { $0.tool }
+        return "Recent tools: " + names.joined(separator: ", ")
+    }
+
+    private static func tip(_ step: ToolStep) -> String {
+        guard let line = step.line else { return step.tool }
+        return "\(step.tool): \(line)"
+    }
+
+    private func fade(_ index: Int) -> Double {
+        let position = Double(index + 1) / Double(max(steps.count, 1))
+        return 0.35 + 0.65 * position
     }
 }
 

@@ -55,7 +55,7 @@ struct ToolStep: Identifiable, Equatable {
     let tool: String
     /// "npm test", "ContentView.swift".
     let line: String?
-    let at: Date
+    let time: Date
 
     var symbol: String { ToolSummary.symbol(for: tool) }
 }
@@ -149,7 +149,7 @@ final class ActivityCenter: ObservableObject {
         var trail: [ToolStep] = []
         if let tool {
             stepCounter += 1
-            trail = [ToolStep(id: stepCounter, tool: tool, line: message, at: .now)]
+            trail = [ToolStep(id: stepCounter, tool: tool, line: message, time: .now)]
         }
         upsert(Activity(id: key, kind: .agent, title: project ?? "", message: message, source: source, appBundleID: app,
                         state: cockpitShowing && state != .waiting ? .waiting : state, startedAt: .now, updatedAt: .now, trail: trail))
