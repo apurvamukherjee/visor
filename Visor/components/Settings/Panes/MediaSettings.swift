@@ -22,12 +22,14 @@ struct Media: View {
                     }
                 }
                 .settingAnchor("mediaController")
-                if mediaController == .nowPlaying {
-                    Defaults.Toggle(key: .castPlayback) {
-                        Text("Show music playing on Chromecast and Google Cast speakers")
-                    }
-                    .settingAnchor("castPlayback")
+                Defaults.Toggle(key: .castPlayback) {
+                    Text("Show music playing on Chromecast and Google Cast speakers")
                 }
+                .settingAnchor("castPlayback")
+                Defaults.Toggle(key: .liveScrubbing) {
+                    Text("Play from where you drag the timeline")
+                }
+                .settingAnchor("liveScrubbing")
             } header: {
                 Text("Media Source")
             } footer: {

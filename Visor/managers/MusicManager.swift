@@ -49,6 +49,15 @@ class MusicManager: ObservableObject {
 
     private var artworkData: Data?
 
+    /// A seek Visor just sent, shown at once. Reports the player made before it
+    /// still carry the old position, so until one made after it arrives (or a
+    /// moment passes) they are kept from pulling the timeline back.
+    private var pendingSeek: (position: TimeInterval, date: Date)?
+    private static let seekHoldWindow: TimeInterval = 2
+    /// When a seek last went out while the timeline was being dragged.
+    private var lastScrubSent = Date.distantPast
+    private static let scrubInterval: TimeInterval = 0.25
+
     // Store last values at the time artwork was changed
     private var lastArtworkTitle: String = "I'm Handsome"
     private var lastArtworkArtist: String = "Me"
@@ -103,7 +112,9 @@ class MusicManager: ObservableObject {
         case .appleMusic: AppleMusicController()
         case .spotify: SpotifyController()
         }
-        let cast = type == .nowPlaying && Defaults[.castPlayback] ? CastController() : nil
+        // Visor: a cast plays on the speaker whatever the Mac's source is, so it
+        // was missed entirely with Spotify or Apple Music picked as the source.
+        let cast = Defaults[.castPlayback] ? CastController() : nil
         sourceController = controller
         castController = cast
 
@@ -169,6 +180,9 @@ class MusicManager: ObservableObject {
         // Check for artwork changes
         let artworkChanged = state.artwork != nil && state.artwork != self.artworkData
         let hasContentChange = titleChanged || artistChanged || albumChanged || artworkChanged || bundleChanged
+        // A new track, or another player, makes the pending seek meaningless.
+        if titleChanged || artistChanged || bundleChanged { pendingSeek = nil }
+        let holdingSeek = isHoldingSeek(for: state)
 
         // Handle artwork and visual transitions for changed content
         if hasContentChange {
@@ -205,7 +219,9 @@ class MusicManager: ObservableObject {
         set(\.songTitle, state.title)
         set(\.artistName, state.artist)
         set(\.album, state.album)
-        set(\.elapsedTime, state.currentTime)
+        if !holdingSeek {
+            set(\.elapsedTime, state.currentTime)
+        }
         set(\.songDuration, state.duration)
         set(\.playbackRate, state.playbackRate)
         set(\.isShuffled, state.isShuffled)
@@ -219,7 +235,19 @@ class MusicManager: ObservableObject {
         set(\.repeatMode, state.repeatMode)
         set(\.isFavoriteTrack, state.isFavorite)
         set(\.volume, state.volume)
-        set(\.timestampDate, state.lastUpdated)
+        if !holdingSeek {
+            set(\.timestampDate, state.lastUpdated)
+        }
+    }
+
+    /// True while a report from before Visor's own seek would undo it on screen.
+    private func isHoldingSeek(for state: PlaybackState) -> Bool {
+        guard let seek = pendingSeek else { return false }
+        if Date().timeIntervalSince(seek.date) > Self.seekHoldWindow || state.lastUpdated >= seek.date {
+            pendingSeek = nil
+            return false
+        }
+        return true
     }
 
     // Visor: an unconditional @Published write re-renders every observer.
@@ -469,14 +497,38 @@ class MusicManager: ObservableObject {
         }
     }
 
+    /// Jumps to `position` and moves every timeline, lyric and progress view
+    /// there at once, before the player confirms it.
     func seek(to position: TimeInterval) {
+        let target = songDuration > 0 ? min(max(0, position), songDuration) : max(0, position)
+        let showNow = { [weak self] in
+            guard let self else { return }
+            let now = Date()
+            self.pendingSeek = (target, now)
+            self.set(\.elapsedTime, target)
+            self.set(\.timestampDate, now)
+        }
+        if Thread.isMainThread { showNow() } else { DispatchQueue.main.async(execute: showNow) }
         Task {
-            await activeController?.seek(to: position)
+            await activeController?.seek(to: target)
         }
     }
+
+    /// A seek sent while the timeline is dragged, so the song follows the
+    /// pointer. Spaced out so a player driven by AppleScript or over the
+    /// network isn't flooded; the drag's last position is always sent on release.
+    func scrub(to position: TimeInterval) {
+        guard Defaults[.liveScrubbing] else { return }
+        let now = Date()
+        guard now.timeIntervalSince(lastScrubSent) >= Self.scrubInterval else { return }
+        lastScrubSent = now
+        seek(to: position)
+    }
+
     func skip(seconds: TimeInterval) {
-        let newPos = min(max(0, elapsedTime + seconds), songDuration)
-        seek(to: newPos)
+        // Visor: elapsedTime is where the player last reported, which can be
+        // minutes behind a song that kept playing; skipping from it jumped back.
+        seek(to: estimatedPlaybackPosition() + seconds)
     }
 
     func setVolume(to level: Double) {

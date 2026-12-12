@@ -215,7 +215,8 @@ struct MusicControlsView: View {
                 timestampDate: musicManager.timestampDate,
                 elapsedTime: musicManager.elapsedTime,
                 playbackRate: musicManager.playbackRate,
-                isPlaying: musicManager.isPlaying
+                isPlaying: musicManager.isPlaying,
+                onDragChange: { MusicManager.shared.scrub(to: $0) }
             ) { newValue in
                 MusicManager.shared.seek(to: newValue)
             }
@@ -517,6 +518,7 @@ struct MusicSliderView: View {
     let elapsedTime: Double
     let playbackRate: Double
     let isPlaying: Bool
+    var onDragChange: ((Double) -> Void)?
     var onValueChange: (Double) -> Void
 
     var body: some View {
@@ -529,7 +531,8 @@ struct MusicSliderView: View {
                     : Defaults[.sliderColor] == SliderColorEnum.accent ? .effectiveAccent : .white,
                 dragging: $dragging,
                 lastDragged: $lastDragged,
-                onValueChange: onValueChange
+                onValueChange: onValueChange,
+                onDragChange: onDragChange
             )
             .frame(height: 10, alignment: .center)
 
