@@ -238,7 +238,7 @@ struct MusicControlsView: View {
     private var activeSlots: [MusicControlButton] {
         // Visor: nothing ever wrote musicControlSlotLimit, so the limit was always its default of 5.
         let limit = MusicControlButton.maxSlotCount
-        let result = Array((slotConfig + Array(repeating: .none, count: limit)).prefix(limit))
+        let result = Array((slotConfig.map(\.current) + Array(repeating: .none, count: limit)).prefix(limit))
         // If a side panel and camera are both visible alongside music, hide the edge slots
         let shouldHideEdges = HomePanel.current != nil && Defaults[.showMirror] && webcamManager.cameraAvailable && vm.isCameraExpanded
         if shouldHideEdges {
@@ -279,17 +279,9 @@ struct MusicControlsView: View {
             VolumeControlView()
         case .favorite:
             FavoriteControlButton()
-        case .goBackward:
-            HoverButton(icon: "gobackward.15", scale: .medium) {
-                MusicManager.shared.skip(seconds: -15)
-            }
-        case .goForward:
-            HoverButton(icon: "goforward.15", scale: .medium) {
-                MusicManager.shared.skip(seconds: 15)
-            }
         case .output:
             AudioOutputButton()
-        case .none:
+        case .none, .goBackward, .goForward:
             Color.clear.frame(height: 1)
         }
     }

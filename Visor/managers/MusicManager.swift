@@ -525,12 +525,6 @@ class MusicManager: ObservableObject {
         seek(to: position)
     }
 
-    func skip(seconds: TimeInterval) {
-        // Visor: elapsedTime is where the player last reported, which can be
-        // minutes behind a song that kept playing; skipping from it jumped back.
-        seek(to: estimatedPlaybackPosition() + seconds)
-    }
-
     func setVolume(to level: Double) {
         if let controller = activeController {
             Task {
