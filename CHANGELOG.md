@@ -4,6 +4,12 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.6.0 (build 82) · 2026-12-13
+
+- **A clipboard lens.** Copied JSON, JWTs, Base64, URLs with parameters, Unix times and hex colors now get a small chip on their clipboard card naming the type. Hover the chip to peek at a lens card below the shelf, or click it to keep the card open.
+- **What the lens shows.** JSON in syntax colors with folding, and a button to copy it pretty or minified. A JWT's header and payload with a live expiry countdown. Decoded Base64, shown as JSON when it is JSON. Each URL parameter, decoded. A Unix time in your time zone and in UTC. A color as a swatch, with HEX, RGB and HSL to copy.
+- **All on your Mac.** Everything is decoded locally. A JWT's signature isn't checked.
+
 ## 4.5.0 (build 81) · 2026-12-13
 
 - **Desktop widgets.** Three widgets, each in small, medium and large, show the Dev tab's builds, coding agent sessions and local servers without opening the notch. Add them from the widget gallery and pick a theme per widget in Edit Widget: Glass, Blacked Out, Flat, Aurora, Terminal or Paper. Clicking a widget opens the Dev tab.

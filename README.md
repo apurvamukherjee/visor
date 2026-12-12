@@ -80,7 +80,7 @@ Beside the player sits your week or your most pressing task. Type tasks the way 
 
 <img src="assets/readme/shelf-files.png" width="100%" alt="The shelf tab holding Sonoma.jpg, Launch checklist.pdf and Beach.png next to an AirDrop button">
 
-Drag files onto the notch to park them, then drag them out wherever they need to go. AirDrop or share them, preview with Quick Look, convert or shrink images, turn images into a PDF, or zip them, all from a right-click. New screenshots land here as soon as they're saved. Opt in to clipboard history and the shelf keeps what you copied lately, skipping anything a password manager copies.
+Drag files onto the notch to park them, then drag them out wherever they need to go. AirDrop or share them, preview with Quick Look, convert or shrink images, turn images into a PDF, or zip them, all from a right-click. New screenshots land here as soon as they're saved. Opt in to clipboard history and the shelf keeps what you copied lately, skipping anything a password manager copies. Copied JSON, JWTs, Base64, URL parameters, Unix times and hex colors get a chip; hover it for the decoded view, all worked out on your Mac.
 
 ## For developers
 
