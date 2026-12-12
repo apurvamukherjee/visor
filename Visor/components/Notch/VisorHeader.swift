@@ -116,7 +116,7 @@ struct VisorHeader: View {
                         .imageScale(.small)
                 }
                 .fixedSize()
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(.callout, weight: .semibold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 10)
                 .frame(height: 30)
@@ -173,7 +173,7 @@ struct VisorHeader: View {
         }
         .lineLimit(1)
         .fixedSize()
-        .font(.system(size: 12, weight: .semibold))
+        .font(.system(.callout, weight: .semibold))
         .foregroundStyle(.white)
         .padding(.horizontal, 10)
         .frame(height: 26)
@@ -188,7 +188,7 @@ struct VisorHeader: View {
                     withAnimation(.smooth) { isChoosingTimer = false }
                 } label: {
                     Text("\(minutes)")
-                        .font(.system(size: 12, weight: .semibold).monospacedDigit())
+                        .font(.system(.callout, weight: .semibold).monospacedDigit())
                         .foregroundStyle(.white)
                         .frame(width: 28, height: 26)
                         .background(Capsule().fill(Color(nsColor: .secondarySystemFill)))
@@ -204,19 +204,19 @@ struct VisorHeader: View {
     }
 
     // Visor: the mirror and settings buttons were two copies of this.
+    // The highlight sits between the disc and the icon, so it lights the disc
+    // rather than greying the icon.
     private func headerButton(systemImage: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Capsule()
-                .fill(Color.notchControlFill(glass: liquidGlass))
+            Image(systemName: systemImage)
+                .foregroundColor(.white)
+                .imageScale(.medium)
                 .frame(width: 30, height: 30)
-                .overlay {
-                    Image(systemName: systemImage)
-                        .foregroundColor(.white)
-                        .padding()
-                        .imageScale(.medium)
-                }
+                .hoverHighlight(Capsule())
+                .background { Capsule().fill(Color.notchControlFill(glass: liquidGlass)) }
+                .contentShape(Capsule())
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(PressableButtonStyle())
     }
 
     func isHUDType(_ type: SneakContentType) -> Bool {

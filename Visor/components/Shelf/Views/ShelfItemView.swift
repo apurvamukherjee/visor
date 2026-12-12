@@ -28,7 +28,7 @@ struct ShelfItemView: View {
             .padding(.horizontal, 5)
             .background(backgroundView)
             .contentShape(Rectangle())
-            .animation(.easeInOut(duration: 0.1), value: isSelected)
+            .animation(.smooth(duration: 0.15), value: isSelected)
 
             DraggableClickHandler(
                 item: item,
@@ -73,7 +73,7 @@ struct ShelfItemView: View {
 
     private var textView: some View {
         Text(item.displayName)
-            .font(.system(size: 12, weight: .medium))
+            .font(.system(.callout, weight: .medium))
             .foregroundStyle(.primary)
             .lineLimit(2)
             .truncationMode(.middle)

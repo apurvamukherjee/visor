@@ -28,7 +28,7 @@ struct TasksHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(list.title)
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
                 .foregroundStyle(list.tint)
             subtitle
                 .font(.callout)

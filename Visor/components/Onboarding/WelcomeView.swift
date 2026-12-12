@@ -43,7 +43,7 @@ struct WelcomeView: View {
             }
 
             Text("By Apurva")
-                .font(.system(size: 17, weight: .semibold))
+                .font(.system(.title2, weight: .semibold))
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                 .padding()
                 .padding(.bottom, 36)

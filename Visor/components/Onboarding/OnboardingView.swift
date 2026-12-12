@@ -100,7 +100,7 @@ struct OnboardingView: View {
             case .musicPermission:
                 MusicControllerSelectionView(
                     onContinue: {
-                        withAnimation(.easeInOut(duration: 0.6)) {
+                        withAnimation(.smooth(duration: 0.6)) {
                             VisorViewCoordinator.shared.firstLaunch = false
                             step = .finished
                         }
@@ -116,7 +116,7 @@ struct OnboardingView: View {
     }
 
     private func go(_ next: OnboardingStep) {
-        withAnimation(.easeInOut(duration: 0.6)) {
+        withAnimation(.smooth(duration: 0.6)) {
             step = next
         }
     }

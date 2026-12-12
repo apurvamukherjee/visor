@@ -59,9 +59,9 @@ private struct ClipCard: View {
                         pinButton
                     }
                 }
-                .font(.system(size: 10, weight: .medium))
+                .font(.system(.caption, weight: .medium))
                 Text(entry.url.map { ($0.host() ?? "") + $0.path() } ?? entry.text)
-                    .font(entry.looksLikeCode ? .system(size: 11, design: .monospaced) : .system(size: 12))
+                    .font(entry.looksLikeCode ? .system(.subheadline, design: .monospaced) : .system(.callout))
                     .foregroundStyle(.white)
                     .lineLimit(entry.looksLikeCode ? 4 : 3)
                     .multilineTextAlignment(.leading)

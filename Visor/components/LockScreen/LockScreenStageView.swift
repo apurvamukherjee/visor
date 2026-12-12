@@ -43,9 +43,9 @@ struct LockScreenStageView: View {
             }
         }
         .frame(width: screenSize.width, height: screenSize.height)
-        .animation(.easeInOut(duration: 0.4), value: look)
-        .animation(.easeInOut(duration: 0.5), value: music.songTitle)
-        .animation(.easeInOut(duration: 0.8), value: backdrop)
+        .animation(.smooth(duration: 0.4), value: look)
+        .animation(.smooth(duration: 0.5), value: music.songTitle)
+        .animation(.smooth(duration: 0.8), value: backdrop)
         .animation(.smooth, value: hasMedia)
         .contentShape(Rectangle())
         // Reachable only in the preview; on the lock screen the window takes no clicks.
@@ -106,7 +106,7 @@ struct LockScreenStageView: View {
         .asymmetric(
             insertion: .opacity.combined(with: .offset(x: scaled(40)))
                 .animation(.spring(duration: 0.7, bounce: 0.1).delay(0.35)),
-            removal: .opacity.combined(with: .offset(x: scaled(40))).animation(.easeIn(duration: 0.22))
+            removal: .opacity.combined(with: .offset(x: scaled(40))).animation(.smooth(duration: 0.22))
         )
     }
 

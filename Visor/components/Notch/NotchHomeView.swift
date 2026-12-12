@@ -376,7 +376,7 @@ struct VolumeControlView: View {
         HStack(spacing: 4) {
             Button {
                 if musicManager.volumeControlSupported {
-                    withAnimation(.easeInOut(duration: 0.12)) {
+                    withAnimation(.snappy(duration: 0.2)) {
                         showVolumeSlider.toggle()
                     }
                 }
@@ -384,8 +384,11 @@ struct VolumeControlView: View {
                 Image(systemName: volumeIcon, variableValue: volumeSliderValue)
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(musicManager.volumeControlSupported ? .white : .gray)
+                    .frame(width: 24, height: 24)
+                    .hoverHighlight(Capsule(), opacity: 0.12)
+                    .contentShape(Rectangle())
             }
-            .buttonStyle(PlainButtonStyle())
+            .buttonStyle(PressableButtonStyle())
             .disabled(!musicManager.volumeControlSupported)
             .frame(width: 24)
 
@@ -419,7 +422,7 @@ struct VolumeControlView: View {
         }
         .onReceive(musicManager.$volumeControlSupported) { supported in
             if !supported {
-                withAnimation(.easeInOut(duration: 0.2)) {
+                withAnimation(.smooth(duration: 0.2)) {
                     showVolumeSlider = false
                 }
             }

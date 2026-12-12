@@ -39,7 +39,7 @@ struct DevView: View {
     private func column<Content: View>(_ title: LocalizedStringKey, systemImage: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Label(title, systemImage: systemImage)
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(.subheadline, weight: .semibold))
                 .foregroundStyle(.gray)
                 .textCase(.uppercase)
             OverflowScroll(content: content)
@@ -61,7 +61,7 @@ struct DevView: View {
                 SettingsWindowController.shared.showWindow(pane: SettingsTab.developer.slug)
             } label: {
                 Label("Connect Claude Code or Codex", systemImage: "link")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(.callout, weight: .semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 10)
                     .frame(height: 26)
@@ -113,11 +113,11 @@ private struct ActivityRow: View {
                     .frame(width: 16, height: 16)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(activity.kind == .agent ? "\(activity.agentName) · \(activity.title)" : activity.title)
-                        .font(.system(size: 12, weight: .medium))
+                        .font(.system(.callout, weight: .medium))
                         .foregroundStyle(.white)
                     if let message = activity.message {
                         Text(message)
-                            .font(.system(size: 10))
+                            .font(.system(.caption))
                             .foregroundStyle(.gray)
                     }
                 }
@@ -128,7 +128,7 @@ private struct ActivityRow: View {
                     ToolTrail(steps: activity.trail.suffix(6))
                 }
                 Text(activity.updatedAt, style: .relative)
-                    .font(.system(size: 10).monospacedDigit())
+                    .font(.system(.caption).monospacedDigit())
                     .foregroundStyle(.gray)
                     .lineLimit(1)
                     .fixedSize()
@@ -194,7 +194,7 @@ private struct PortRow: View {
                 .fill(stopping ? Color.orange : Color.green)
                 .frame(width: 6, height: 6)
             Text(":\(String(port.port))")
-                .font(.system(size: 12, weight: .semibold).monospacedDigit())
+                .font(.system(.callout, weight: .semibold).monospacedDigit())
                 .foregroundStyle(.white)
             HStack(spacing: 3) {
                 if let folder = port.folder {
@@ -204,7 +204,7 @@ private struct PortRow: View {
                 }
                 Text(port.process).fixedSize()
             }
-            .font(.system(size: 11))
+            .font(.system(.subheadline))
             .foregroundStyle(.gray)
             .lineLimit(1)
             Spacer(minLength: 4)
@@ -230,7 +230,7 @@ private struct PortRow: View {
     private func rowButton(_ systemImage: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(.subheadline, weight: .semibold))
                 .foregroundStyle(.white)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: 24, height: 24)

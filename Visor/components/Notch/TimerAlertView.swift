@@ -27,7 +27,7 @@ struct TimerAlertView: View {
                     .foregroundStyle(.white)
                 if !compact {
                     Text("Done · \(length)")
-                        .font(.system(size: 12, weight: .medium).monospacedDigit())
+                        .font(.system(.callout, weight: .medium).monospacedDigit())
                         .foregroundStyle(.orange)
                 }
             }

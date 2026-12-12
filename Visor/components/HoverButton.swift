@@ -7,33 +7,20 @@ struct HoverButton: View {
     var action: () -> Void
     var contentTransition: ContentTransition = .symbolEffect
 
-    @State private var isHovering = false
-
     var body: some View {
         let size = CGFloat(scale == .large ? 40 : 30)
 
         Button(action: action) {
-            Rectangle()
-                .fill(.clear)
-                .contentShape(Rectangle())
+            Image(systemName: icon)
+                .foregroundColor(iconColor)
+                .contentTransition(contentTransition)
+                .font(scale == .large ? .largeTitle : .body)
                 .frame(width: size, height: size)
-                .overlay {
-                    Capsule()
-                        .fill(isHovering ? Color.gray.opacity(0.2) : .clear)
-                        .frame(width: size, height: size)
-                        .overlay {
-                            Image(systemName: icon)
-                                .foregroundColor(iconColor)
-                                .contentTransition(contentTransition)
-                                .font(scale == .large ? .largeTitle : .body)
-                        }
-                }
+                // Visor: a soft white wash on hover, eased by a spring, and a
+                // small press-in, in place of a flat grey disc that cut in.
+                .hoverHighlight(Capsule(), opacity: 0.12)
+                .contentShape(Rectangle())
         }
-        .buttonStyle(PlainButtonStyle())
-        .onHover { hovering in
-            withAnimation(.smooth(duration: 0.3)) {
-                isHovering = hovering
-            }
-        }
+        .buttonStyle(PressableButtonStyle())
     }
 }
