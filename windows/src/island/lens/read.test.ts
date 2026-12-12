@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { containerPaths, count, foldable, lines, member, minified, parseJson, pretty, quoted } from './json';
-import { base64Text, claimDate, countdown, readJwt, readLens, toHex, toHsl, toRgb, type HexColor } from './lens';
+import { base64Text, claimDate, countdown, readJwt, readLens, toHex, toHsl, toRgb, type HexColor } from './read';
 
 // The same cases as the Mac's scripts/check-cliplens.swift, so the two read a copy alike.
 

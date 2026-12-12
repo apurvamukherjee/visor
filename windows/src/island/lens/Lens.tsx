@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { useNow } from '../../../../website/src/os/useNow';
 import { copyToClipboard, report } from '../../native';
 import { containerPaths, count, foldable, lines, pretty, minified, scalarText, type JsonNode } from './json';
-import { claimDate, countdown, LABEL, readLens, toHex, toHsl, toRgb, type HexColor, type Lens } from './lens';
+import { claimDate, countdown, LABEL, readLens, toHex, toHsl, toRgb, type HexColor, type Lens } from './read';
 import './Lens.css';
 
 /** The lens card's height under the open shelf; Island.tsx grows by it. */
