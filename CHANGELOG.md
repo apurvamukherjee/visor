@@ -4,6 +4,13 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.7.0 (build 83) · 2026-12-13
+
+- **Answer Claude Code's permission prompts in the notch.** When Claude Code wants to run a tool, the notch shows a card with the tool and what it will run, with Allow and Deny. With the pointer on the card, ⌘↩ allows and ⎋ denies. Turn it on in Settings › Developer › "Answer Claude Code's permission prompts in the notch".
+- **Risky commands need a hold.** Commands like rm, sudo, a forced push, `curl … | sh` or `git reset --hard` get a red rim, and you press and hold to allow them.
+- **Several agents at once.** Waiting agents stack like notification cards and fan out on hover. If you don't answer within the wait set in Settings (1 minute by default), the card goes away and Claude Code asks in the terminal as usual.
+- **A trail of tools.** Each agent's tools tick past in the closed notch's wing and show as small icons in the Dev tab.
+
 ## 4.6.0 (build 82) · 2026-12-13
 
 - **A clipboard lens.** Copied JSON, JWTs, Base64, URLs with parameters, Unix times and hex colors now get a small chip on their clipboard card naming the type. Hover the chip to peek at a lens card below the shelf, or click it to keep the card open.
