@@ -4,6 +4,13 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.5.0 (build 81) · 2026-12-13
+
+- **Desktop widgets.** Three widgets, each in small, medium and large, show the Dev tab's builds, coding agent sessions and local servers without opening the notch. Add them from the widget gallery and pick a theme per widget in Edit Widget: Glass, Blacked Out, Flat, Aurora, Terminal or Paper. Clicking a widget opens the Dev tab.
+- **Coding Agents widget.** Shows either agent or both, with the session that needs you on top and a count of sessions waiting on you.
+- **Dev widget.** Builds and agents beside local servers, like the Dev tab. The small size shows three counts.
+- **Local Servers widget.** Each server's port, folder and process, with an open-in-browser button on medium and large.
+
 ## 4.4.0 (build 80) · 2026-12-13
 
 - **Music on a Chromecast or Google Cast speaker shows, whatever the source.** A song playing on a Cast speaker, including one someone else started on a shared speaker, now appears in the notch with Spotify or Apple Music picked as the music source too. Before, it showed only with Now Playing.
