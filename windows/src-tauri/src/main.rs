@@ -42,7 +42,8 @@ use windows::Win32::{
 
 // The open island (640 x 190) plus room for its ears and shadow; see src/island/Island.tsx.
 const WINDOW_W: f64 = 720.0;
-const WINDOW_H: f64 = 230.0;
+// Room for the open island, the clipboard lens under it, and their shadow.
+const WINDOW_H: f64 = 400.0;
 const TICK: Duration = Duration::from_millis(16);
 /// A pointer that hasn't moved for this many ticks (about half a second) is checked less often.
 const REST_AFTER: u32 = 30;

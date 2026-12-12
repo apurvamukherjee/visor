@@ -1,0 +1,78 @@
+/* The clipboard lens: a chip on a clipboard card, and the card it opens under the shelf. */
+.lens-chip {
+  position: absolute; left: 6px; bottom: 6px; z-index: 1; height: 17px; padding: 0 7px; border: 0; border-radius: 9px;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer;
+  color: var(--chip); background: color-mix(in srgb, var(--chip) 18%, transparent);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--chip) 40%, transparent);
+}
+.lens-chip:hover, .lens-chip.is-open { background: var(--chip); color: #000; }
+.lens-chip:focus-visible { outline: 2px solid var(--accent); }
+.lens-chip.is-json, .lens-chip.is-base64 { --chip: #64d2ff; }
+.lens-chip.is-jwt { --chip: #bf5af2; }
+.lens-chip.is-query { --chip: #30d158; }
+.lens-chip.is-time { --chip: #ff9f0a; }
+.lens-chip.is-color { --chip: #ff375f; }
+
+.lens-card {
+  position: absolute; top: 190px; left: 50%; width: 640px; height: 168px; translate: -50% 0; box-sizing: border-box;
+  padding: 10px 22px 16px; display: flex; flex-direction: column; gap: 8px;
+  border-top: 1px solid rgb(255 255 255 / 0.07);
+  animation: lens-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  transition: opacity 0.18s ease, filter 0.18s ease;
+}
+.lens-card.is-leaving { opacity: 0; filter: blur(6px); }
+@keyframes lens-in { from { opacity: 0; transform: translateY(-10px); filter: blur(6px); } }
+
+.lens-header { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; }
+.lens-header b { font-size: 13px; font-weight: 650; }
+.lens-header > span:not(.lens-actions) { min-width: 0; font-size: 11px; color: rgb(255 255 255 / 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lens-actions { margin-left: auto; display: flex; gap: 4px; flex: none; }
+.lens-copy, .lens-close { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border: 0; border-radius: 10px; background: rgb(255 255 255 / 0.09); font-size: 10.5px; font-weight: 550; cursor: pointer; }
+.lens-copy span { font-size: 10px; opacity: 0.7; }
+.lens-copy:hover, .lens-close:hover { background: rgb(255 255 255 / 0.16); }
+.lens-copy.is-copied { color: #30d158; }
+.lens-copy.is-copied span { opacity: 1; }
+.lens-close { width: 20px; padding: 0; justify-content: center; }
+
+.lens-well { flex: 1; min-height: 0; margin: 0; padding: 6px 8px; border-radius: 10px; background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.06); overflow: auto; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.2) transparent; user-select: text; }
+.lens-json { list-style: none; font: 11px/1.55 ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+.lens-json li { padding-left: calc(var(--depth) * 14px); white-space: pre; }
+.lens-fold { display: inline-block; width: 14px; padding: 0; border: 0; background: none; color: rgb(255 255 255 / 0.35); font-size: 9px; font-style: normal; cursor: pointer; transition: transform 0.18s ease, color 0.15s ease; vertical-align: 1px; }
+button.lens-fold:hover { color: #fff; }
+.lens-fold.is-folded { transform: rotate(-90deg); }
+.j-key { color: #9cdcfe; }
+.j-string { color: #ce9178; }
+.j-number { color: #b5cea8; }
+.j-bool, .j-null { color: #569cd6; }
+.j-punct { color: rgb(255 255 255 / 0.55); }
+.j-punct em { font-style: normal; font-size: 10px; padding: 0 4px; border-radius: 4px; background: rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.7); }
+.lens-text { font: 11px/1.5 ui-monospace, 'Cascadia Mono', Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+
+.lens-values { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.lens-values.is-scroll { min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.lens-value { display: flex; align-items: center; gap: 10px; min-height: 26px; padding: 0 4px 0 10px; border-radius: 8px; background: rgb(255 255 255 / 0.05); }
+.lens-value small { flex: none; width: 70px; font-size: 10px; font-weight: 650; color: rgb(255 255 255 / 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lens-value > span { flex: 1; min-width: 0; font: 11.5px ui-monospace, 'Cascadia Mono', Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: text; }
+.lens-value .lens-copy { opacity: 0; }
+.lens-value:hover .lens-copy, .lens-value .lens-copy:focus-visible, .lens-value .lens-copy.is-copied { opacity: 1; }
+
+.lens-color { display: flex; gap: 14px; flex: 1; min-height: 0; }
+/* Over a checkerboard, so a translucent color shows as one. */
+.lens-swatch {
+  flex: none; width: 96px; border-radius: 14px;
+  background: linear-gradient(var(--swatch), var(--swatch)), repeating-conic-gradient(#555 0 25%, #333 0 50%) 0 0 / 14px 14px;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.15), 0 4px 16px color-mix(in srgb, var(--swatch) 45%, transparent);
+}
+
+.lens-jwt { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.lens-jwt-times { display: flex; align-items: center; gap: 8px; flex: none; }
+.lens-jwt-times small { font-size: 11px; color: rgb(255 255 255 / 0.5); }
+.lens-pill { height: 18px; padding: 0 8px; border-radius: 9px; display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 650; font-variant-numeric: tabular-nums; background: rgb(255 255 255 / 0.1); }
+.lens-pill.is-good { background: rgb(48 209 88 / 0.18); color: #30d158; }
+.lens-pill.is-bad { background: rgb(255 69 58 / 0.18); color: #ff453a; }
+.lens-jwt-parts { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-card { animation: none; }
+  .lens-fold { transition: none; }
+}

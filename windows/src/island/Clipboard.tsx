@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { copyToClipboard, report } from '../native';
 import { useClipboard } from './commands';
+import { LensChip } from './lens/Lens';
 import { useShelf } from './store';
 
 const link = (text: string) => {
@@ -30,6 +31,7 @@ export function ClipCard({ text, pinned }: { text: string; pinned: boolean }) {
         <small>{copied ? 'Copied' : url ? 'Link' : code ? 'Code' : 'Text'}</small>
         <span>{url ? `${url.host}${url.pathname}` : text}</span>
       </button>
+      <LensChip text={text} />
       <span className="clip-actions">
         {url ? (
           <button title="Copy as Markdown link" aria-label="Copy as Markdown link" onClick={() => void copy(markdownLink(url))}>
