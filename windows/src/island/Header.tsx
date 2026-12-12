@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNow } from '../../../website/src/os/useNow';
 import { openTarget, report, showSettings, useSystem } from '../native';
+import { OPEN_SPRING } from '../spring';
 import { useSettings } from '../settings/store';
 import { BatteryCell } from './Closed';
 import { clock, duration, startsIn } from './format';
@@ -105,7 +106,13 @@ export function Header() {
 
   return (
     <div className="island-header">
-      <div className="island-tabs" role="tablist">
+      <div
+        className="island-tabs"
+        role="tablist"
+        style={{ '--tab': Math.max(0, tabs.findIndex((t) => t.id === tab)), '--spring-ms': `${OPEN_SPRING.ms}ms`, '--spring': OPEN_SPRING.easing } as React.CSSProperties}
+      >
+        {/* One pill that slides between tabs on the notch's own spring, as Windows 11's selection does. */}
+        <i className="tab-pill" aria-hidden />
         {tabs.map((t) => (
           <button
             key={t.id}

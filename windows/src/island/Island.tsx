@@ -179,18 +179,20 @@ export function Island() {
         {showOpen && (
           <div className={`island-open${open ? '' : ' is-leaving'}`} inert={!open}>
             <Header />
-            {tab === 'home' ? (
-              <div className="home">
-                <Player />
-                {/* The mirror takes the panel's place: beside the player there's room for one, not two. */}
-                {(showCalendar || showTasks) && !(mirror && open) && (panel === 'calendar' ? <Calendar /> : <TasksPanel />)}
-                {mirror && open && <Mirror />}
-              </div>
-            ) : tab === 'dev' ? (
-              <Dev />
-            ) : (
-              <Shelf />
-            )}
+            <div className="tab-content" key={tab}>
+              {tab === 'home' ? (
+                <div className="home">
+                  <Player />
+                  {/* The mirror takes the panel's place: beside the player there's room for one, not two. */}
+                  {(showCalendar || showTasks) && !(mirror && open) && (panel === 'calendar' ? <Calendar /> : <TasksPanel />)}
+                  {mirror && open && <Mirror />}
+                </div>
+              ) : tab === 'dev' ? (
+                <Dev />
+              ) : (
+                <Shelf />
+              )}
+            </div>
             {transient?.kind === 'error' && (
               <div className="island-toast">
                 <ErrorNote text={transient.text} />

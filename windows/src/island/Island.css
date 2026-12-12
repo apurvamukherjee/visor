@@ -52,6 +52,10 @@ html.is-island button { font: inherit; color: inherit; transition: background-co
 .island-open > * { animation: island-rise 0.4s 0.08s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .island-open > :nth-child(2) { animation-delay: 0.14s; }
 @keyframes island-in { from { opacity: 0; filter: blur(6px); } }
+/* A new tab's content fades and settles in, rather than swapping in place. */
+.tab-content { display: contents; }
+.tab-content > * { animation: tab-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes tab-in { from { opacity: 0; filter: blur(3px); translate: 0 4px; } }
 @keyframes island-rise { from { opacity: 0; filter: blur(6px); transform: translateY(-8px) scale(0.98); } }
 
 /* Closed live activity: cover on the left wing, visualizer or timer on the right. */
@@ -143,9 +147,13 @@ html.is-island button { font: inherit; color: inherit; transition: background-co
 /* Open header. */
 .island-header { display: flex; justify-content: space-between; align-items: center; height: 30px; flex: none; }
 .island-tabs, .island-header-right { display: flex; align-items: center; gap: 4px; }
-.island-tab { width: 38px; height: 24px; border: 0; border-radius: 12px; background: none; color: rgb(255 255 255 / 0.55); cursor: pointer; display: grid; place-items: center; }
-.island-tab svg { width: 16px; height: 16px; }
-.island-tab[aria-selected='true'] { background: rgb(255 255 255 / 0.12); color: #fff; }
+.island-tabs { position: relative; }
+.island-tab { position: relative; width: 38px; height: 24px; border: 0; border-radius: 12px; background: none; color: rgb(255 255 255 / 0.55); cursor: pointer; display: grid; place-items: center; }
+.island-tab:hover { color: rgb(255 255 255 / 0.85); }
+.island-tab:active svg { scale: 0.88; }
+.island-tab svg { width: 16px; height: 16px; transition: scale 0.15s ease; }
+.island-tab[aria-selected='true'] { color: #fff; }
+.tab-pill { position: absolute; left: 0; top: 0; width: 38px; height: 24px; border-radius: 12px; background: rgb(255 255 255 / 0.12); translate: calc(var(--tab) * 42px) 0; transition: translate var(--spring-ms) var(--spring); pointer-events: none; }
 .header-btn { position: relative; width: 28px; height: 24px; border: 0; border-radius: 12px; background: none; color: rgb(255 255 255 / 0.7); cursor: pointer; display: grid; place-items: center; }
 .header-btn:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
 .header-btn.is-on { background: rgb(255 255 255 / 0.16); color: #fff; }
@@ -324,7 +332,8 @@ button.calendar-empty { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .island { transition: none; }
   .island.is-hover:not(.is-open) { scale: none; }
-  .island-open > *, .closed { animation: none; }
+  .island-open > *, .closed, .tab-content > * { animation: none; }
+  .tab-pill { transition: none; }
   .island-open { transition: none; }
   .player-scrub, .player-scrub.is-dragging { transition: none; height: 5px; }
   .vinyl-disc, .closed-bell, .closed-download-ring, .header-pill.is-ringing, .closed-due-pill, .shelf-busy::before { animation: none; }

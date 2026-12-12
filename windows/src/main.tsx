@@ -14,6 +14,8 @@ const label = getCurrentWindow().label;
 const isGlow = label.startsWith('glow-');
 const isIsland = !isGlow && label !== 'settings' && label !== 'tasks';
 document.documentElement.classList.add(isGlow ? 'is-glow' : isIsland ? 'is-island' : 'is-settings');
+// Set by the Rust side on Windows 11, where Settings and Tasks sit on Mica.
+if ((window as { __visorMica?: boolean }).__visorMica) document.documentElement.classList.add('is-mica');
 
 startNativeSettings();
 // Settings reads the accent and battery too, so every window listens to the system state.

@@ -7,6 +7,7 @@ import { openTarget, report, showLog, showTasks, useSystem } from '../native';
 import { Developer } from './Developer';
 import { search } from './search';
 import icon from '../../src-tauri/icons/128x128.png';
+import { SidebarPill } from './SidebarPill';
 import { useSettings, type CallPause, type HudControls, type PaneId, type SettingsValues, type VisualizerStyle } from './store';
 import './Settings.css';
 
@@ -395,6 +396,7 @@ export function Settings() {
       ) : (
         <>
           <nav className="sidebar">
+            <SidebarPill current={query ? null : id} />
             <div className="sidebar-app">
               <img src={icon} alt="" width={36} height={36} />
               <span>

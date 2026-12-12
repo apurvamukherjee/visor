@@ -372,13 +372,37 @@ fn open_window(
         window.show()?;
         return window.set_focus();
     }
-    WebviewWindowBuilder::new(app, label, WebviewUrl::default())
+    let builder = WebviewWindowBuilder::new(app, label, WebviewUrl::default())
         .title(title)
         .inner_size(w, h)
         .min_inner_size(min_w, min_h)
-        .center()
-        .build()?;
+        .center();
+    // Windows 11's own apps sit on Mica, the wallpaper-tinted backdrop. Windows 10 has none, and a
+    // transparent window there would show the desktop, so it keeps the opaque page.
+    let builder = if has_mica() {
+        builder
+            .transparent(true)
+            .effects(
+                tauri::window::EffectsBuilder::new()
+                    .effect(tauri::window::Effect::Mica)
+                    .build(),
+            )
+            .initialization_script("window.__visorMica = true;")
+    } else {
+        builder
+    };
+    builder.build()?;
     Ok(())
+}
+
+/// Mica arrived with Windows 11, build 22000.
+fn has_mica() -> bool {
+    windows_registry::LOCAL_MACHINE
+        .open(r"SOFTWARE\Microsoft\Windows NT\CurrentVersion")
+        .and_then(|key| key.get_string("CurrentBuildNumber"))
+        .ok()
+        .and_then(|build| build.trim().parse::<u32>().ok())
+        .is_some_and(|build| build >= 22000)
 }
 
 /// Sign-in start plus a click on the Start menu, or the installer's "Run Visor", would

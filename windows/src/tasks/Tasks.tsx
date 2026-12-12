@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import icon from '../../src-tauri/icons/128x128.png';
 import { openTarget, report, useSystem } from '../native';
+import { SidebarPill } from '../settings/SidebarPill';
 import { useSettings } from '../settings/store';
 import { deadlineFor, firstUrl, groups, LISTS, listOf, MARKS, PRESETS, presetDate, shortLabel, todayProgress, type ListId, type Preset } from './lists';
 import { parseQuick } from './quick';
@@ -59,6 +60,7 @@ function Sidebar({
   const [over, setOver] = useState<ListId | null>(null);
   return (
     <nav className="sidebar tasks-sidebar" aria-label="Lists">
+      <SidebarPill current={list} />
       <div className="sidebar-app">
         <img src={icon} width={28} height={28} alt="" />
         <span>
