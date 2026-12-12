@@ -3,10 +3,10 @@ name: macOS
 on:
   push:
     branches: [main]
-    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
+    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
   pull_request:
     branches: [main]
-    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
+    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
   workflow_dispatch:
 
 permissions:

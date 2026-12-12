@@ -2,6 +2,7 @@
 /DerivedData/
 /*.xcodeproj
 /Generated-Info.plist
+/Generated-Widgets-Info.plist
 /.build/
 /.swiftpm/
 xcuserdata/
