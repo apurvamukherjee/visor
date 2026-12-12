@@ -563,6 +563,7 @@ struct CustomSlider: View {
     @Binding var lastDragged: Date
     var onValueChange: ((Double) -> Void)?
     var onDragChange: ((Double) -> Void)?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { geometry in
@@ -588,9 +589,9 @@ struct CustomSlider: View {
             .gesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { gesture in
-                        withAnimation {
-                            dragging = true
-                        }
+                        // Visor: once per drag. Starting an animation on every
+                        // pointer move restarted the thickening each frame.
+                        if !dragging { dragging = true }
                         let newValue = range.lowerBound + Double(gesture.location.x / width) * rangeSpan
                         value = min(max(newValue, range.lowerBound), range.upperBound)
                         onDragChange?(value)
@@ -601,7 +602,8 @@ struct CustomSlider: View {
                         lastDragged = Date()
                     }
             )
-            .animation(.spring(response: 0.35, dampingFraction: 0.7), value: dragging)
+            // The notch's own spring, so the bar thickens like the notch opens.
+            .animation(reduceMotion ? nil : .spring(response: 0.38, dampingFraction: 0.8), value: dragging)
         }
     }
 }
