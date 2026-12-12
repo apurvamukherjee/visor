@@ -4,6 +4,23 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.8.0 (build 84) · 2026-12-13
+
+### Mac
+
+- **Smoother opening.** The notch's content now grows and sharpens on the same spring as the notch itself, so the two finish together. Home, Shelf and Dev crossfade instead of cutting, and animations no longer jump if you click partway through.
+- **Hover and press.** Header and music buttons get a soft highlight on hover and press in slightly.
+- **A darker Liquid Glass panel.** When open, it reads nearly as black as the notch.
+- **Reduce Motion.** With it on, the content only fades, and swipes no longer stretch the island.
+- **A firmer swipe haptic** that fires once per swipe.
+
+### Windows
+
+- **Clipboard lens.** JSON, JWTs, Base64, URL parameters, Unix times and hex colors on the Shelf get a chip that opens a readable view, as on the Mac.
+- **Play from wherever you drag the timeline**, with a switch in Settings › Music.
+- **A new Tasks window.** Inbox, Today, Upcoming and Completed lists; quick entry that reads "call bank tomorrow 5pm !!" as you type; Later today, Tomorrow and Next week presets; undo for complete and delete; notes with links; drag a task onto a list to re-date it; and keyboard shortcuts.
+- **A smoother Windows 11 look.** Mica behind Settings and Tasks on Windows 11, a selection pill that slides between sidebar items, and content that fades and rises in. Reduced motion turns these off.
+
 ## 4.7.0 (build 83) · 2026-12-13
 
 - **Answer Claude Code's permission prompts in the notch.** When Claude Code wants to run a tool, the notch shows a card with the tool and what it will run, with Allow and Deny. With the pointer on the card, ⌘↩ allows and ⎋ denies. Turn it on in Settings › Developer › "Answer Claude Code's permission prompts in the notch".
