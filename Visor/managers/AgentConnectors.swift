@@ -158,8 +158,47 @@ enum AgentConnectors {
     }
 
     static func disconnectClaude() throws {
+        try removeHooks(for: claudeEvents + [cockpitEvent])
+        Defaults[.agentCockpit] = false
+    }
+
+    // MARK: - Agent cockpit
+
+    /// Claude Code asks this hook before it shows a permission prompt; the
+    /// notch answers it, or hands it back (see `visor agent claude`).
+    static let cockpitEvent = "PermissionRequest"
+
+    static var isCockpitConnected: Bool {
+        guard let hooks = (try? readJSON(claudeSettings))?["hooks"] as? [String: Any] else { return false }
+        return contains(hooks[cockpitEvent])
+    }
+
+    /// Adds the PermissionRequest hook, with a timeout past the longest the notch waits.
+    static func connectCockpit() throws {
+        let tool = try installTool()
+        var settings = try readJSON(claudeSettings) ?? [:]
+        var hooks = settings["hooks"] as? [String: Any] ?? [:]
+        if !contains(hooks[cockpitEvent]) {
+            var groups = hooks[cockpitEvent] as? [[String: Any]] ?? []
+            let command = "\(shellQuoted(tool.path)) agent claude"
+            groups.append(["hooks": [["type": "command", "command": command, "timeout": Cockpit.hookTimeout]]])
+            hooks[cockpitEvent] = groups
+            settings["hooks"] = hooks
+            try writeJSON(settings, to: claudeSettings)
+        }
+        Defaults[.agentCockpit] = true
+        Defaults[.devTab] = true
+    }
+
+    static func disconnectCockpit() throws {
+        try removeHooks(for: [cockpitEvent])
+        Defaults[.agentCockpit] = false
+    }
+
+    /// Takes out Visor's hooks for these events and leaves everyone else's.
+    private static func removeHooks(for events: [String]) throws {
         guard var settings = try readJSON(claudeSettings), var hooks = settings["hooks"] as? [String: Any] else { return }
-        for event in claudeEvents {
+        for event in events {
             guard let groups = hooks[event] as? [[String: Any]] else { continue }
             let kept = groups.compactMap { group -> [String: Any]? in
                 var group = group

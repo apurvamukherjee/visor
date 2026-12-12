@@ -9,7 +9,7 @@ usage:
   visor notify <title> [--subtitle text] [--symbol sf-symbol] [--style info|success|error] [--sound]
   visor progress <0…1|busy|done|failed> [--id id] [--title text]
   visor run [--title text] [--sound] -- <command> [args…]
-  visor agent <claude|codex|generic> [working|waiting|done|failed|end] [--id id] [--project name] [--message text]
+  visor agent <claude|codex|generic> [working|waiting|done|failed|end] [--id id] [--project name] [--message text] [--tool name]
   visor timer <minutes|cancel>
   visor task <text…>            e.g. visor task review the PR tomorrow 10am !!
   visor open [home|shelf|dev]
@@ -115,6 +115,7 @@ func agent(_ args: Arguments) {
     var id = args.options["id"]
     var project = args.options["project"]
     var message = args.options["message"]
+    var tool = args.options["tool"]
 
     switch source {
     case "claude":
@@ -125,7 +126,16 @@ func agent(_ args: Arguments) {
         message = message ?? hook["message"] as? String
         if event == nil {
             switch hook["hook_event_name"] as? String {
-            case "UserPromptSubmit", "PostToolUse", "SessionStart": event = .working
+            case "PermissionRequest":
+                permissionRequest(hook, session: id, terminal: hostTerminal())
+            case "PostToolUse":
+                // The tool just used, for the trail in the notch.
+                event = .working
+                if let name = hook["tool_name"] as? String {
+                    tool = name
+                    message = message ?? ToolSummary.trailLine(tool: name, input: hook["tool_input"] as? [String: Any] ?? [:])
+                }
+            case "UserPromptSubmit", "SessionStart": event = .working
             case "Notification":
                 // Only a question or a permission needs you; the idle nudge after
                 // a finished turn would hold the notch for nothing.
@@ -151,7 +161,7 @@ func agent(_ args: Arguments) {
 
     guard let event else { fail("which event? working, waiting, done, failed or end") }
     let key = id ?? "\(source):\(project ?? folderName(nil))"
-    send(.agent(id: key, source: source, event: event, project: project, message: message, app: hostTerminal()))
+    send(.agent(id: key, source: source, event: event, project: project, message: message, app: hostTerminal(), tool: tool))
 }
 
 func run(_ raw: ArraySlice<String>) -> Never {

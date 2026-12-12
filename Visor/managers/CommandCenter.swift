@@ -24,8 +24,8 @@ final class CommandCenter {
             ActivityCenter.shared.notify(title: title, subtitle: subtitle, symbol: symbol, style: style, sound: sound)
         case let .progress(id, progress, title):
             ActivityCenter.shared.progress(id: id, progress: progress, title: title)
-        case let .agent(id, source, event, project, message, app):
-            ActivityCenter.shared.agent(id: id, source: source, event: event, project: project, message: message, app: app)
+        case let .agent(id, source, event, project, message, app, tool):
+            ActivityCenter.shared.agent(id: id, source: source, event: event, project: project, message: message, app: app, tool: tool)
         case let .timer(minutes):
             if let minutes { TimerManager.shared.start(minutes: minutes) } else { TimerManager.shared.cancel() }
         case let .addTask(text):

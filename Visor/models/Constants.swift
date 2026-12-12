@@ -255,6 +255,10 @@ extension Defaults.Keys {
     // MARK: Developer
     /// The Dev tab: agents, builds sent with the `visor` tool, and local servers.
     static let devTab = Key<Bool>("devTab", default: false)
+    /// Claude Code's permission prompts answered in the notch (the PermissionRequest hook is installed).
+    static let agentCockpit = Key<Bool>("agentCockpit", default: false)
+    /// Seconds a prompt waits in the notch before Claude Code asks in the terminal.
+    static let cockpitWait = Key<Int>("cockpitWait", default: 60)
 
     // MARK: Fullscreen Media Detection
     static let hideNotchOption = Key<HideNotchOption>("hideNotchOption", default: .nowPlayingOnly)

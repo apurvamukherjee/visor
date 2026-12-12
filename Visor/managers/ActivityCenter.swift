@@ -25,6 +25,8 @@ struct Activity: Identifiable, Equatable {
     var state: State
     let startedAt: Date
     var updatedAt: Date
+    /// The tools an agent used, oldest first, for the notch's trail.
+    var trail: [ToolStep] = []
 
     var isFinished: Bool { state == .done || state == .failed }
 
@@ -45,6 +47,17 @@ struct Activity: Identifiable, Equatable {
         default: title
         }
     }
+}
+
+/// One tool call an agent made, as the trail shows it.
+struct ToolStep: Identifiable, Equatable {
+    let id: Int
+    let tool: String
+    /// "npm test", "ContentView.swift".
+    let line: String?
+    let time: Date
+
+    var symbol: String { ToolSummary.symbol(for: tool) }
 }
 
 /// A one-off line from `visor notify`, shown for a moment in the notch.
@@ -71,6 +84,8 @@ final class ActivityCenter: ObservableObject {
     @Published private(set) var banner: Banner?
 
     private static let recentLimit = 20
+    private static let trailLimit = 12
+    private var stepCounter = 0
     private static let bannerDuration: Duration = .seconds(4)
     /// The same banner sent again within this long is dropped.
     private static let bannerRepeat: TimeInterval = 2
@@ -110,22 +125,35 @@ final class ActivityCenter: ObservableObject {
         upsert(Activity(id: "progress:" + id, kind: .progress, title: title ?? "", state: state, startedAt: .now, updatedAt: .now))
     }
 
-    func agent(id: String, source: String, event: VisorCommand.AgentEvent, project: String?, message: String?, app: String?) {
+    /// `announce` false skips the "needs you" banner, for a prompt the cockpit already shows.
+    func agent(id: String, source: String, event: VisorCommand.AgentEvent, project: String?, message: String?, app: String?,
+               tool: String? = nil, announce: Bool = true) {
         let key = "agent:" + id
         let state: Activity.State
         switch event {
         case .end:
+            AgentCockpit.shared.sessionEnded(id)
             remove(key)
             return
         case .working: state = .running(nil)
         case .waiting: state = .waiting
-        case .done: state = .done
-        case .failed: state = .failed
+        case .done, .failed:
+            // A turn that ended has no prompt left to answer.
+            AgentCockpit.shared.sessionEnded(id)
+            state = event == .done ? .done : .failed
         }
+        // The cockpit's card is the one place to answer; a later "needs you" from
+        // the Notification hook is the same prompt, not a new one.
+        let cockpitShowing = AgentCockpit.shared.isWaiting(session: id)
         let wasWaiting = live.first { $0.id == key }?.state == .waiting
+        var trail: [ToolStep] = []
+        if let tool {
+            stepCounter += 1
+            trail = [ToolStep(id: stepCounter, tool: tool, line: message, time: .now)]
+        }
         upsert(Activity(id: key, kind: .agent, title: project ?? "", message: message, source: source, appBundleID: app,
-                        state: state, startedAt: .now, updatedAt: .now))
-        if state == .waiting && !wasWaiting, let activity = live.first(where: { $0.id == key }) {
+                        state: cockpitShowing && state != .waiting ? .waiting : state, startedAt: .now, updatedAt: .now, trail: trail))
+        if announce && !cockpitShowing && state == .waiting && !wasWaiting, let activity = live.first(where: { $0.id == key }) {
             NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
             show(Banner(title: "\(activity.agentName) needs you", subtitle: activity.title, symbol: "hand.raised.fill",
                         style: .info, attention: true, shownAt: Date()))
@@ -184,6 +212,8 @@ final class ActivityCenter: ObservableObject {
             activity.message = update.message ?? (update.state == activity.state ? activity.message : nil)
             activity.state = update.state
             activity.updatedAt = now
+            activity.trail.append(contentsOf: update.trail)
+            if activity.trail.count > Self.trailLimit { activity.trail.removeFirst(activity.trail.count - Self.trailLimit) }
             live[index] = activity
         } else {
             activity = update

@@ -71,9 +71,21 @@ struct ActivityGlyph: View {
             case .running(let fraction?):
                 WingRing(fraction: fraction)
             case .running(nil):
-                Image(systemName: "ellipsis")
-                    .foregroundStyle(.white)
-                    .symbolEffect(.variableColor.iterative.dimInactiveLayers, options: .repeating, isActive: !reduceMotion)
+                if let step = activity.trail.last {
+                    // The tools an agent uses tick past, newest pushing up from below.
+                    ZStack {
+                        Image(systemName: step.symbol)
+                            .foregroundStyle(.white)
+                            .id(step.id)
+                            .transition(reduceMotion ? .opacity : .push(from: .bottom))
+                    }
+                    .clipped()
+                    .animation(.snappy(duration: 0.3), value: step.id)
+                } else {
+                    Image(systemName: "ellipsis")
+                        .foregroundStyle(.white)
+                        .symbolEffect(.variableColor.iterative.dimInactiveLayers, options: .repeating, isActive: !reduceMotion)
+                }
             case .waiting:
                 Image(systemName: "hand.raised.fill")
                     .foregroundStyle(.orange)
@@ -95,7 +107,7 @@ struct ActivityGlyph: View {
     static func label(_ activity: Activity) -> String {
         let state = switch activity.state {
         case .running(let fraction?): "\(Int(fraction * 100)) percent"
-        case .running(nil): "working"
+        case .running(nil): activity.trail.last.map { "working, last used \($0.tool)" } ?? "working"
         case .waiting: "needs you"
         case .done: "done"
         case .failed: "failed"

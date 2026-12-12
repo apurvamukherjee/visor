@@ -10,8 +10,8 @@ settings:
     ARCHS: arm64
     DEAD_CODE_STRIPPING: YES
     # Project-wide, so the widget extension always ships the app's version.
-    MARKETING_VERSION: "4.5.0"
-    CURRENT_PROJECT_VERSION: "81"
+    MARKETING_VERSION: "4.6.0"
+    CURRENT_PROJECT_VERSION: "82"
   configs:
     # `xcodebuild build` skips STRIP_INSTALLED_PRODUCT unless this is on, so
     # Release shipped its full symbol table.
@@ -94,6 +94,9 @@ targets:
       - path: VisorCLI
       # The links it sends are the ones the app reads.
       - path: Visor/models/VisorCommand.swift
+      # The cockpit's wire format and socket, shared with the app.
+      - path: Visor/models/Cockpit.swift
+      - path: Visor/models/UnixSocket.swift
     settings:
       base:
         PRODUCT_NAME: visor
