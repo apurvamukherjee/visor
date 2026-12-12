@@ -8,6 +8,8 @@ export interface Task {
   deadline: number | null;
   createdAt: number;
   completedAt: number | null;
+  /** Free text under the title; older tasks have none. */
+  notes?: string;
 }
 
 const RANK: Record<Priority, number> = { high: 0, medium: 1, low: 2 };

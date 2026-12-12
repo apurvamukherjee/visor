@@ -42,7 +42,8 @@ use windows::Win32::{
 
 // The open island (640 x 190) plus room for its ears and shadow; see src/island/Island.tsx.
 const WINDOW_W: f64 = 720.0;
-const WINDOW_H: f64 = 230.0;
+// Room for the open island, the clipboard lens under it, and their shadow.
+const WINDOW_H: f64 = 400.0;
 const TICK: Duration = Duration::from_millis(16);
 /// A pointer that hasn't moved for this many ticks (about half a second) is checked less often.
 const REST_AFTER: u32 = 30;
@@ -371,13 +372,37 @@ fn open_window(
         window.show()?;
         return window.set_focus();
     }
-    WebviewWindowBuilder::new(app, label, WebviewUrl::default())
+    let builder = WebviewWindowBuilder::new(app, label, WebviewUrl::default())
         .title(title)
         .inner_size(w, h)
         .min_inner_size(min_w, min_h)
-        .center()
-        .build()?;
+        .center();
+    // Windows 11's own apps sit on Mica, the wallpaper-tinted backdrop. Windows 10 has none, and a
+    // transparent window there would show the desktop, so it keeps the opaque page.
+    let builder = if has_mica() {
+        builder
+            .transparent(true)
+            .effects(
+                tauri::window::EffectsBuilder::new()
+                    .effect(tauri::window::Effect::Mica)
+                    .build(),
+            )
+            .initialization_script("window.__visorMica = true;")
+    } else {
+        builder
+    };
+    builder.build()?;
     Ok(())
+}
+
+/// Mica arrived with Windows 11, build 22000.
+fn has_mica() -> bool {
+    windows_registry::LOCAL_MACHINE
+        .open(r"SOFTWARE\Microsoft\Windows NT\CurrentVersion")
+        .and_then(|key| key.get_string("CurrentBuildNumber"))
+        .ok()
+        .and_then(|build| build.trim().parse::<u32>().ok())
+        .is_some_and(|build| build >= 22000)
 }
 
 /// Sign-in start plus a click on the Start menu, or the installer's "Run Visor", would

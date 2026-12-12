@@ -5,6 +5,9 @@ on:
     branches: [main]
     # website/src too: the island imports shared components from it.
     paths: [windows/**, website/src/**, .github/workflows/windows.yml]
+  # A pull request gets the same checks and an installer to try, before it's merged.
+  pull_request:
+    paths: [windows/**, website/src/**, .github/workflows/windows.yml]
   release:
     types: [published]
   workflow_dispatch:

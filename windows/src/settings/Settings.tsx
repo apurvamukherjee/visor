@@ -7,6 +7,7 @@ import { openTarget, report, showLog, showTasks, useSystem } from '../native';
 import { Developer } from './Developer';
 import { search } from './search';
 import icon from '../../src-tauri/icons/128x128.png';
+import { SidebarPill } from './SidebarPill';
 import { useSettings, type CallPause, type HudControls, type PaneId, type SettingsValues, type VisualizerStyle } from './store';
 import './Settings.css';
 
@@ -109,6 +110,7 @@ function Music() {
         <Toggle flag="sneakPeek" label="Sneak peek on song change" hint="The title slides out of the closed island for a moment." />
         <Toggle flag="vinyl" label="Vinyl record instead of cover" />
         <Toggle flag="lyrics" label="Show lyrics below artist name" hint="Synced to the song from LRCLIB, when it has it." />
+        <Toggle flag="liveScrub" label="Play from where you drag the timeline" hint="The song moves as you drag, not only when you let go." />
       </Group>
       <Group title="Calls">
         <label id="setting-callPause" className="row">
@@ -394,6 +396,7 @@ export function Settings() {
       ) : (
         <>
           <nav className="sidebar">
+            <SidebarPill current={query ? null : id} />
             <div className="sidebar-app">
               <img src={icon} alt="" width={36} height={36} />
               <span>

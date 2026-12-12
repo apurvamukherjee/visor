@@ -10,6 +10,7 @@ import { useActivity } from './activity';
 import { Closed, closedSize, ErrorNote } from './Closed';
 import { Dev } from './Dev';
 import { Header } from './Header';
+import { LENS_H, LensCard, useLens } from './lens/Lens';
 import { Mirror } from './Mirror';
 import { Player } from './Player';
 import { useCover, useCoverColor, useDueTask, useMeeting } from './queries';
@@ -56,6 +57,7 @@ export function Island() {
   const active = useActivity((s) => s.live.length > 0);
   const waiting = useActivity((s) => s.live.some((a) => a.state === 'waiting'));
   const due = useDueTask() !== null;
+  const lens = useLens((s) => s.text !== null) && open && tab === 'shelf';
   const [hover, setHover] = useState(false);
   // The open content outlives `open` by part of the close, so the shrinking shape clips and fades it
   // instead of it vanishing on the first frame.
@@ -64,7 +66,7 @@ export function Island() {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const lastGesture = useRef(0);
 
-  const size = open ? OPEN : closedSize(transient, playing || downloading || ringing || active, timerEnd !== null && !ringing, joining || waiting, due, hover, banner);
+  const size = open ? (lens ? { w: OPEN.w, h: OPEN.h + LENS_H } : OPEN) : closedSize(transient, playing || downloading || ringing || active, timerEnd !== null && !ringing, joining || waiting, due, hover, banner);
   const radii = open || size.h > OPEN.h / 2 ? RADII.open : RADII.closed;
   const motion = open ? OPEN_SPRING : CLOSE_SPRING;
 
@@ -72,6 +74,11 @@ export function Island() {
   useEffect(() => {
     void invoke('set_hit', { rect: { x: (window.innerWidth - size.w) / 2, y: 0, w: size.w, h: size.h } });
   }, [size.w, size.h]);
+
+  // The lens belongs to the shelf: leaving it, or closing the island, puts the card away.
+  useEffect(() => {
+    if (!open || tab !== 'shelf') useLens.getState().close();
+  }, [open, tab]);
 
   useEffect(() => {
     if (open) return;
@@ -172,18 +179,20 @@ export function Island() {
         {showOpen && (
           <div className={`island-open${open ? '' : ' is-leaving'}`} inert={!open}>
             <Header />
-            {tab === 'home' ? (
-              <div className="home">
-                <Player />
-                {/* The mirror takes the panel's place: beside the player there's room for one, not two. */}
-                {(showCalendar || showTasks) && !(mirror && open) && (panel === 'calendar' ? <Calendar /> : <TasksPanel />)}
-                {mirror && open && <Mirror />}
-              </div>
-            ) : tab === 'dev' ? (
-              <Dev />
-            ) : (
-              <Shelf />
-            )}
+            <div className="tab-content" key={tab}>
+              {tab === 'home' ? (
+                <div className="home">
+                  <Player />
+                  {/* The mirror takes the panel's place: beside the player there's room for one, not two. */}
+                  {(showCalendar || showTasks) && !(mirror && open) && (panel === 'calendar' ? <Calendar /> : <TasksPanel />)}
+                  {mirror && open && <Mirror />}
+                </div>
+              ) : tab === 'dev' ? (
+                <Dev />
+              ) : (
+                <Shelf />
+              )}
+            </div>
             {transient?.kind === 'error' && (
               <div className="island-toast">
                 <ErrorNote text={transient.text} />
@@ -191,6 +200,7 @@ export function Island() {
             )}
           </div>
         )}
+        {showOpen && tab === 'shelf' && <LensCard />}
         {!open && (
           <button className="island-hit" aria-label="Open Visor" onClick={() => setOpen(true)}>
             <Closed />

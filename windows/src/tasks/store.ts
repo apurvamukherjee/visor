@@ -4,7 +4,9 @@ import type { Task } from './queue';
 
 interface Tasks {
   tasks: Task[];
-  add: (task: Pick<Task, 'title' | 'priority' | 'deadline'>) => void;
+  add: (task: Pick<Task, 'title' | 'priority' | 'deadline'>) => string;
+  /** Puts back a task taken away by complete or remove, for Undo. */
+  restore: (task: Task) => void;
   update: (id: string, patch: Partial<Omit<Task, 'id'>>) => void;
   remove: (id: string) => void;
   complete: (id: string) => void;
@@ -16,7 +18,12 @@ export const useTasks = create<Tasks>()(
   persist(
     (set) => ({
       tasks: [],
-      add: (task) => set((s) => ({ tasks: [...s.tasks, { ...task, id: crypto.randomUUID(), createdAt: Date.now(), completedAt: null }] })),
+      add: (task) => {
+        const id = crypto.randomUUID();
+        set((s) => ({ tasks: [...s.tasks, { ...task, id, createdAt: Date.now(), completedAt: null }] }));
+        return id;
+      },
+      restore: (task) => set((s) => ({ tasks: s.tasks.some((t) => t.id === task.id) ? s.tasks.map((t) => (t.id === task.id ? task : t)) : [...s.tasks, task] })),
       update: (id, patch) => set((s) => ({ tasks: s.tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)) })),
       remove: (id) => set((s) => ({ tasks: s.tasks.filter((t) => t.id !== id) })),
       complete: (id) => set((s) => ({ tasks: s.tasks.map((t) => (t.id === id ? { ...t, completedAt: Date.now() } : t)) })),

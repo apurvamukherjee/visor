@@ -2,6 +2,9 @@
 html.is-settings {
   --bg: #f3f3f3; --sidebar: #ebebeb; --card: #fbfbfb; --line: rgb(0 0 0 / 0.07); --text: #1b1b1b; --dim: rgb(0 0 0 / 0.55);
   --hover: rgb(0 0 0 / 0.045); --selected: rgb(0 0 0 / 0.07); --knob: #fff; --track: rgb(0 0 0 / 0.16);
+  /* Fluent's decelerate curve for things arriving, and the notch's opening spring (0.42, 0.8) for things that move. */
+  --spring-out: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --spring-move: linear(0, 0.0951, 0.2897, 0.4966, 0.6743, 0.8089, 0.9016, 0.9599, 0.9929, 1.0089, 1.0146, 1.0148, 1.0123, 1.0092, 1.0062, 1.0038, 1.0021, 1);
   color-scheme: light; background: var(--bg); color: var(--text);
   font: 13.5px/1.4 'Inter Variable', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.006em;
 }
@@ -13,6 +16,17 @@ html.is-settings {
   }
 }
 html.is-settings body { margin: 0; user-select: none; }
+/* Windows 11: the window itself is Mica, so the page lets it through and cards sit on top, as in its own Settings. */
+html.is-settings.is-mica { --bg: transparent; --sidebar: transparent; --card: rgb(255 255 255 / 0.72); background: transparent; }
+@media (prefers-color-scheme: dark) {
+  html.is-settings.is-mica { --card: rgb(255 255 255 / 0.055); }
+}
+html.is-mica .sidebar { border-right-color: transparent; }
+html.is-mica .pane { background: rgb(255 255 255 / 0.32); border-top-left-radius: 8px; box-shadow: inset 1px 1px 0 var(--line); }
+@media (prefers-color-scheme: dark) {
+  html.is-mica .pane { background: rgb(0 0 0 / 0.16); }
+}
+html.is-mica .tasks-window input, html.is-mica .settings select, html.is-mica .settings textarea, html.is-mica .sidebar-search { background: var(--card); }
 .settings { --accent: #0078d4; display: grid; grid-template-columns: 220px 1fr; height: 100vh; }
 .settings button { font: inherit; color: inherit; }
 .settings h1, .settings h2, .settings h3, .settings p { margin: 0; }
@@ -26,12 +40,28 @@ html.is-settings body { margin: 0; user-select: none; }
 .sidebar-item[aria-current='page'] { background: var(--selected); font-weight: 600; }
 /* Windows 11's selection pill on the leading edge. */
 .sidebar-item[aria-current='page']::before { content: ''; position: absolute; left: 0; top: 50%; width: 3px; height: 16px; translate: 0 -50%; border-radius: 2px; background: var(--accent); }
+/* Where the sliding pill is drawn, it stands in for each item's own. */
+.sidebar { position: relative; }
+.sidebar:has(.sidebar-pill:not([hidden])) .sidebar-item::before { display: none; }
+.sidebar-pill { position: absolute; z-index: 1; left: 10px; width: 3px; height: 16px; translate: 0 -50%; border-radius: 2px; background: var(--accent); pointer-events: none; }
+/* It stretches as it travels and settles to its length on arrival, as Windows 11's does. */
+.sidebar-pill.is-moving { transition: top 0.55s var(--spring-move); animation: pill-stretch 0.4s ease; }
+@keyframes pill-stretch { 35% { height: 26px; } }
+.sidebar-item { transition: background-color 0.15s ease, scale 0.12s ease; }
+.sidebar-item:active { scale: 0.98; }
 .sidebar-badge { width: 7px; height: 7px; margin-left: auto; border-radius: 50%; background: var(--accent); }
 .tile { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 0 0 / 0.2); }
 .tile svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-.pane { overflow-y: auto; padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 22px; animation: pane-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
-@keyframes pane-in { from { opacity: 0; translate: 0 6px; } }
+.pane { overflow-y: auto; padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 22px; }
+/* A pane's sections fade and rise in one after another, Fluent's entrance, instead of all at once. */
+.pane > * { animation: pane-in 0.42s var(--spring-out) both; }
+.pane > :nth-child(2) { animation-delay: 0.04s; }
+.pane > :nth-child(3) { animation-delay: 0.08s; }
+.pane > :nth-child(4) { animation-delay: 0.12s; }
+.pane > :nth-child(5) { animation-delay: 0.16s; }
+.pane > :nth-child(n + 6) { animation-delay: 0.2s; }
+@keyframes pane-in { from { opacity: 0; translate: 0 10px; } }
 .pane header h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
 .pane header p { margin-top: 2px; color: var(--dim); }
 
@@ -91,7 +121,8 @@ html.is-settings body { margin: 0; user-select: none; }
 .welcome .group { align-self: stretch; text-align: left; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pane, .welcome { animation: none; }
+  .pane > *, .welcome { animation: none; }
+  .sidebar-pill.is-moving { transition: none; animation: none; }
   .switch, .switch::after { transition: none; }
 }
 .settings select { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }

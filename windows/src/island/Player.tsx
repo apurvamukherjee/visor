@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { OPEN_SPRING } from '../spring';
 import { icons } from '../../../website/src/os/ControlCenter/icons';
 import { useNow } from '../../../website/src/os/useNow';
 import { media as send, report, setOutput, setVolume, useSystem, type Media } from '../native';
@@ -26,6 +27,9 @@ const REPEAT = 'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 
 const WHEEL_STEP = 0.04;
 // How long a seek or a play/pause is shown before the player has to confirm it.
 const OPTIMISTIC_MS = 2000;
+// While dragging, a seek goes to the player at most this often: Spotify and browsers take a moment over
+// each, and a seek per pointer move would queue up behind the pointer.
+const LIVE_SEEK_MS = 120;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 /** Players report a position now and then; the clock runs on from it between reports. */
@@ -134,14 +138,18 @@ function Volume() {
 export function Player() {
   const m = useSystem((s) => s.media);
   const vinyl = useSettings((s) => s.vinyl);
+  const liveScrub = useSettings((s) => s.liveScrub);
   // A lyric line can come in up to a tick late, so it ticks faster while lyrics show, as the Mac's 0.25 s.
   const position = usePosition(m, useSettings((s) => s.lyrics) ? 250 : 500);
-  const lyric = useLyric(position);
   const [drag, setDrag] = useState<number | null>(null);
   // Players take a moment to report a seek or a play/pause back. Until they do, the island shows what was
   // asked for, instead of jumping back to the old position or the old button for half a second.
   const [seeked, setSeeked] = useState<{ seconds: number; at: number; id: number } | null>(null);
   const [toggled, setToggled] = useState<{ playing: boolean; was: boolean; id: number } | null>(null);
+  const lastSeek = useRef<{ at: number; seconds: number }>({ at: 0, seconds: -1 });
+  const shown = drag ?? (m && seeked && seeked.at === m.updatedAt ? seeked.seconds : position);
+  // The lyric follows the timeline as it's dragged, so it jumps with the song instead of snapping back.
+  const lyric = useLyric(shown);
   const run = (action: Parameters<typeof send>[0]) => send(action).catch(report);
 
   if (!m) {
@@ -157,13 +165,21 @@ export function Player() {
   }
 
   const playing = toggled && toggled.was === m.playing ? toggled.playing : m.playing;
-  const shown = drag ?? (seeked && seeked.at === m.updatedAt ? seeked.seconds : position);
+  const seekTo = (seconds: number) => {
+    const id = performance.now();
+    lastSeek.current = { at: id, seconds };
+    setSeeked({ seconds, at: m.updatedAt, id });
+    setTimeout(() => setSeeked((s) => (s?.id === id ? null : s)), OPTIMISTIC_MS);
+    run({ kind: 'seek', seconds });
+  };
+  const scrub = (seconds: number) => {
+    setDrag(seconds);
+    if (liveScrub && m.canSeek && performance.now() - lastSeek.current.at >= LIVE_SEEK_MS) seekTo(seconds);
+  };
   const seek = () => {
     if (drag === null) return;
-    const id = performance.now();
-    setSeeked({ seconds: drag, at: m.updatedAt, id });
-    setTimeout(() => setSeeked((s) => (s?.id === id ? null : s)), OPTIMISTIC_MS);
-    run({ kind: 'seek', seconds: drag });
+    // Live scrubbing already sent this spot; sending it again would make some players stutter.
+    if (drag !== lastSeek.current.seconds) seekTo(drag);
     setDrag(null);
   };
   const toggle = () => {
@@ -182,7 +198,7 @@ export function Player() {
         {m.duration > 0 && (
           <>
             <input
-              className="player-scrub"
+              className={`player-scrub${drag !== null ? ' is-dragging' : ''}`}
               type="range"
               min={0}
               max={m.duration}
@@ -190,8 +206,8 @@ export function Player() {
               value={Math.min(shown, m.duration)}
               disabled={!m.canSeek}
               aria-label="Track position"
-              style={{ '--p': `${Math.min(100, (shown / m.duration) * 100)}%` } as React.CSSProperties}
-              onChange={(e) => setDrag(e.target.valueAsNumber)}
+              style={{ '--p': `${Math.min(100, (shown / m.duration) * 100)}%`, '--spring-ms': `${OPEN_SPRING.ms}ms`, '--spring': OPEN_SPRING.easing } as React.CSSProperties}
+              onChange={(e) => scrub(e.target.valueAsNumber)}
               onPointerUp={seek}
               onPointerCancel={seek}
               onKeyUp={seek}

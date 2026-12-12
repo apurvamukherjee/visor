@@ -62,7 +62,9 @@ Since 3.7.2 the Mac and Windows ship in one release under the plain `v<version>`
 | Logs | Release builds write `%LOCALAPPDATA%\Visor\visor.log`; Settings › About › Show log file |
 | Lock screen | Windows shows no app windows there; the padlock opens on unlock instead, and the lock screen player and its lyrics are Mac only |
 | Edge glow | Settings › Music › Edge glow. Hears the output through WASAPI loopback, so no permission is asked; on the desktop only, since the lock screen takes no app windows |
-| Liquid Glass | Not available |
+| Liquid Glass | Not available. On Windows 11, Settings and Tasks sit on Mica instead |
+| Tasks | Inbox, Today, Upcoming and Completed with quick entry ("call bank tomorrow 5pm !!"), as on the Mac. Dates are read in English; there's no Reminders sync |
+| Desktop widgets | Not yet |
 | Background removal | Not available: Windows has no built-in subject cutout |
 | HEIC | Converts only with Microsoft's HEIF extension installed |
 | Earbud battery | Not available: Windows doesn't expose AirPods battery |
