@@ -30,7 +30,7 @@ struct MusicSlotConfigurationView: View {
         }
         .onAppear {
             ensureSlotCapacity(MusicControlButton.maxSlotCount)
-            if musicControlSlots.contains { MusicControlButton.retired.contains($0) } {
+            if musicControlSlots.contains(where: { MusicControlButton.retired.contains($0) }) {
                 musicControlSlots = musicControlSlots.map(\.current)
             }
         }
