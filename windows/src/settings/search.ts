@@ -21,6 +21,7 @@ export const SETTINGS: SettingEntry[] = [
   { id: 'sneakPeek', title: 'Sneak peek on song change', pane: 'music', keywords: 'title track' },
   { id: 'vinyl', title: 'Vinyl record instead of cover', pane: 'music', keywords: 'album art' },
   { id: 'lyrics', title: 'Show lyrics below artist name', pane: 'music', keywords: 'words lrclib' },
+  { id: 'liveScrub', title: 'Play from where you drag the timeline', pane: 'music', keywords: 'seek scrub position progress' },
   { id: 'callPause', title: 'Pause music when the mic comes on', pane: 'music', keywords: 'call meeting zoom teams microphone' },
   { id: 'edgeGlow', title: 'Glow around the screen edge while music plays', pane: 'music', keywords: 'light border' },
   { id: 'showCalendar', title: 'Calendar in the island', pane: 'calendar', keywords: 'events' },

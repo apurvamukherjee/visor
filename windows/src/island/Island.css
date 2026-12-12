@@ -180,13 +180,17 @@ html.is-island button { font: inherit; color: inherit; transition: background-co
 .player-lyric.is-paused { opacity: 0; }
 
 .player-scrub {
-  --p: 0%; appearance: none; width: 100%; height: 5px; margin: 0; border-radius: 3px; cursor: pointer; transition: height 0.2s ease;
+  --p: 0%; appearance: none; width: 100%; height: 5px; margin: 0; border-radius: 3px; cursor: pointer;
+  transition: height var(--spring-ms, 0.2s) var(--spring, ease), border-radius var(--spring-ms, 0.2s) var(--spring, ease);
   background: linear-gradient(to right, #fff var(--p), rgb(255 255 255 / 0.2) var(--p));
 }
 .player-scrub:disabled { cursor: default; }
 /* Thickens under the pointer, like the Music app's. */
 .player-scrub:hover:enabled { height: 8px; border-radius: 4px; }
 .player-scrub::-webkit-slider-thumb { appearance: none; width: 0; height: 0; }
+/* Grabbed, it grows once on the island's opening spring, as the Mac's timeline does, and the thumb goes. */
+.player-scrub.is-dragging, .player-scrub.is-dragging:hover:enabled { height: 10px; border-radius: 5px; }
+.player-scrub.is-dragging::-webkit-slider-thumb { width: 0; height: 0; }
 .player-scrub:hover:enabled::-webkit-slider-thumb { width: 11px; height: 11px; border-radius: 50%; background: #fff; }
 .player-modes { display: flex; gap: 6px; margin-top: -3px; }
 .player-mode { width: 20px; height: 20px; padding: 3px; border: 0; border-radius: 6px; background: none; color: rgb(255 255 255 / 0.45); cursor: pointer; }
@@ -322,6 +326,7 @@ button.calendar-empty { cursor: pointer; }
   .island.is-hover:not(.is-open) { scale: none; }
   .island-open > *, .closed { animation: none; }
   .island-open { transition: none; }
+  .player-scrub, .player-scrub.is-dragging { transition: none; height: 5px; }
   .vinyl-disc, .closed-bell, .closed-download-ring, .header-pill.is-ringing, .closed-due-pill, .shelf-busy::before { animation: none; }
   .visualizer i { animation: none; transform: scaleY(0.6); }
   .visualizer.is-dots i { transform: none; }

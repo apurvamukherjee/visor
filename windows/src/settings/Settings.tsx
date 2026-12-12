@@ -109,6 +109,7 @@ function Music() {
         <Toggle flag="sneakPeek" label="Sneak peek on song change" hint="The title slides out of the closed island for a moment." />
         <Toggle flag="vinyl" label="Vinyl record instead of cover" />
         <Toggle flag="lyrics" label="Show lyrics below artist name" hint="Synced to the song from LRCLIB, when it has it." />
+        <Toggle flag="liveScrub" label="Play from where you drag the timeline" hint="The song moves as you drag, not only when you let go." />
       </Group>
       <Group title="Calls">
         <label id="setting-callPause" className="row">

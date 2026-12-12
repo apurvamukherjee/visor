@@ -28,6 +28,8 @@ const defaults = {
   sneakPeek: false,
   vinyl: false,
   lyrics: false,
+  /** The song moves as you drag the timeline, not only when you let go; the Mac's 4.4 default. */
+  liveScrub: true,
   /** A line of light round each monitor while music plays, thickening on the bass; off as on the Mac. */
   edgeGlow: false,
   edgeGlowStrength: 1,
