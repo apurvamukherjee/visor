@@ -17,6 +17,8 @@ final class CastController: ObservableObject, MediaControllerProtocol {
 
     var supportsVolumeControl: Bool { true }
     var supportsFavorite: Bool { false }
+    /// What the receiver says it allows; a SEEK it doesn't support is ignored by it.
+    var supportsSeeking: Bool { current?.media?.canSeek ?? false }
 
     private let browser = NWBrowser(for: .bonjour(type: "_googlecast._tcp", domain: nil), using: .tcp)
     private var devices: [NWEndpoint: CastDevice] = [:]
@@ -161,8 +163,12 @@ private final class CastDevice {
         var currentTime: Double
         var rate: Double
         var isPlaying: Bool
+        var canSeek: Bool
         var updated: Date
     }
+
+    /// The SEEK bit of a receiver's supportedMediaCommands.
+    private static let seekCommand = 2
 
     private enum Namespace {
         static let connection = "urn:x-cast:com.google.cast.tp.connection"
@@ -330,6 +336,7 @@ private final class CastDevice {
             currentTime: status.currentTime ?? previous?.currentTime ?? 0,
             rate: status.playerState == "PLAYING" ? status.playbackRate ?? 1 : 0,
             isPlaying: isPlaying,
+            canSeek: status.supportedMediaCommands.map { $0 & Self.seekCommand != 0 } ?? previous?.canSeek ?? true,
             updated: Date()
         )
         onChange?()
@@ -365,6 +372,7 @@ private struct MediaStatus: Decodable {
         let playerState: String
         let playbackRate: Double?
         let currentTime: Double?
+        let supportedMediaCommands: Int?
         let media: CastMedia?
     }
     let status: [Status]

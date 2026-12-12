@@ -4,6 +4,13 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.4.0 (build 80) · 2026-12-13
+
+- **Music on a Chromecast or Google Cast speaker shows, whatever the source.** A song playing on a Cast speaker, including one someone else started on a shared speaker, now appears in the notch with Spotify or Apple Music picked as the music source too. Before, it showed only with Now Playing.
+- **Play from wherever you drag the timeline.** The song now moves as you drag, not only when you let go, and the timeline, lyrics and lock screen all jump to the new spot at once instead of snapping back for a moment. Settings › Media › Play from where you drag the timeline turns it off. On a Cast speaker that doesn't allow jumping within a song, the timeline can't be dragged.
+- **No more 15 second skip buttons.** With the timeline seeking anywhere, Backward 15s and Forward 15s are gone from the player's buttons. A layout that used them keeps the rest, with those spots left empty.
+- **A smoother timeline.** It grows once as you start dragging, on the same spring the notch opens with, and stays still with Reduce Motion on.
+
 ## 4.3.0 (build 79) · 2026-12-07
 
 - **The Sony ULT WEAR, drawn in 3D.** When a ULT WEAR connects, the notch opens on a detailed Forest Gray model of it. It drops in with its cups turned flat to show their faces, the ULT button is pressed and rings pulse across the cup, then the cups swivel in and it turns to show its left side. The ULT button, the NC/AMB and power buttons, the ports and the pairing light sit where they do on the real headset, and SONY and ULT shimmer like its holographic foil. Beside it, SONY wipes on, ULT WEAR punches in, and Paired and the battery level follow.

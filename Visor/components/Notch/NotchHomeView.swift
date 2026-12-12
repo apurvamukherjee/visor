@@ -215,7 +215,9 @@ struct MusicControlsView: View {
                 timestampDate: musicManager.timestampDate,
                 elapsedTime: musicManager.elapsedTime,
                 playbackRate: musicManager.playbackRate,
-                isPlaying: musicManager.isPlaying
+                isPlaying: musicManager.isPlaying,
+                canSeek: musicManager.canSeek,
+                onDragChange: { MusicManager.shared.scrub(to: $0) }
             ) { newValue in
                 MusicManager.shared.seek(to: newValue)
             }
@@ -237,7 +239,7 @@ struct MusicControlsView: View {
     private var activeSlots: [MusicControlButton] {
         // Visor: nothing ever wrote musicControlSlotLimit, so the limit was always its default of 5.
         let limit = MusicControlButton.maxSlotCount
-        let result = Array((slotConfig + Array(repeating: .none, count: limit)).prefix(limit))
+        let result = Array((slotConfig.map(\.current) + Array(repeating: .none, count: limit)).prefix(limit))
         // If a side panel and camera are both visible alongside music, hide the edge slots
         let shouldHideEdges = HomePanel.current != nil && Defaults[.showMirror] && webcamManager.cameraAvailable && vm.isCameraExpanded
         if shouldHideEdges {
@@ -278,17 +280,9 @@ struct MusicControlsView: View {
             VolumeControlView()
         case .favorite:
             FavoriteControlButton()
-        case .goBackward:
-            HoverButton(icon: "gobackward.15", scale: .medium) {
-                MusicManager.shared.skip(seconds: -15)
-            }
-        case .goForward:
-            HoverButton(icon: "goforward.15", scale: .medium) {
-                MusicManager.shared.skip(seconds: 15)
-            }
         case .output:
             AudioOutputButton()
-        case .none:
+        case .none, .goBackward, .goForward:
             Color.clear.frame(height: 1)
         }
     }
@@ -517,6 +511,8 @@ struct MusicSliderView: View {
     let elapsedTime: Double
     let playbackRate: Double
     let isPlaying: Bool
+    var canSeek: Bool = true
+    var onDragChange: ((Double) -> Void)?
     var onValueChange: (Double) -> Void
 
     var body: some View {
@@ -529,9 +525,11 @@ struct MusicSliderView: View {
                     : Defaults[.sliderColor] == SliderColorEnum.accent ? .effectiveAccent : .white,
                 dragging: $dragging,
                 lastDragged: $lastDragged,
-                onValueChange: onValueChange
+                onValueChange: onValueChange,
+                onDragChange: onDragChange
             )
             .frame(height: 10, alignment: .center)
+            .allowsHitTesting(canSeek)
 
             HStack {
                 Text(timeString(from: sliderValue))
@@ -565,6 +563,7 @@ struct CustomSlider: View {
     @Binding var lastDragged: Date
     var onValueChange: ((Double) -> Void)?
     var onDragChange: ((Double) -> Void)?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { geometry in
@@ -590,9 +589,9 @@ struct CustomSlider: View {
             .gesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { gesture in
-                        withAnimation {
-                            dragging = true
-                        }
+                        // Visor: once per drag. Starting an animation on every
+                        // pointer move restarted the thickening each frame.
+                        if !dragging { dragging = true }
                         let newValue = range.lowerBound + Double(gesture.location.x / width) * rangeSpan
                         value = min(max(newValue, range.lowerBound), range.upperBound)
                         onDragChange?(value)
@@ -603,7 +602,8 @@ struct CustomSlider: View {
                         lastDragged = Date()
                     }
             )
-            .animation(.spring(response: 0.35, dampingFraction: 0.7), value: dragging)
+            // The notch's own spring, so the bar thickens like the notch opens.
+            .animation(reduceMotion ? nil : .spring(response: 0.38, dampingFraction: 0.8), value: dragging)
         }
     }
 }
