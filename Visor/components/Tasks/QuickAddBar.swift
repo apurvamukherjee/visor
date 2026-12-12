@@ -83,7 +83,7 @@ struct QuickAddBar: View {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .strokeBorder(list.tint.opacity(focus.wrappedValue == .add ? 0.6 : 0), lineWidth: 1.5)
         }
-        .animation(.easeOut(duration: 0.15), value: focus.wrappedValue == .add)
+        .animation(.smooth(duration: 0.18), value: focus.wrappedValue == .add)
         .onAppear { focus.wrappedValue = .add }
     }
 

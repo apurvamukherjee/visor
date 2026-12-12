@@ -82,7 +82,7 @@ struct NotchCaptureView: View {
                     .help("Don't attach this")
                     .accessibilityLabel("Remove \(context.label)")
                 }
-                .font(.system(size: 11, weight: .medium))
+                .font(.system(.subheadline, weight: .medium))
                 .foregroundStyle(.white.opacity(0.85))
                 .padding(.horizontal, 8)
                 .frame(height: 22)
@@ -96,7 +96,7 @@ struct NotchCaptureView: View {
 
     private func chip(_ symbol: String, _ title: String, tint: Color) -> some View {
         Label(title, systemImage: symbol)
-            .font(.system(size: 11, weight: .semibold))
+            .font(.system(.subheadline, weight: .semibold))
             .foregroundStyle(tint)
             .padding(.horizontal, 8)
             .frame(height: 22)
@@ -114,7 +114,7 @@ struct NotchCaptureView: View {
                 Text("From \(app)")
             }
         }
-        .font(.system(size: 10, weight: .medium))
+        .font(.system(.caption, weight: .medium))
         .foregroundStyle(.gray)
     }
 
@@ -129,7 +129,7 @@ struct NotchCaptureView: View {
         let list = TaskList.of(deadline: item.deadline, isDone: false, now: Date())
         return HStack(spacing: 10) {
             Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 22))
+                .font(.system(.title))
                 .foregroundStyle(.green)
                 .symbolEffect(.bounce, value: item.id)
             VStack(alignment: .leading, spacing: 1) {
@@ -137,7 +137,7 @@ struct NotchCaptureView: View {
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.white)
                 Text(item.title)
-                    .font(.system(size: 12))
+                    .font(.system(.callout))
                     .foregroundStyle(.gray)
                     .lineLimit(1)
             }
@@ -147,7 +147,7 @@ struct NotchCaptureView: View {
                 focused = true
             }
             .buttonStyle(PlainButtonStyle())
-            .font(.system(size: 12, weight: .semibold))
+            .font(.system(.callout, weight: .semibold))
             .foregroundStyle(.white)
             .padding(.horizontal, 12)
             .frame(height: 26)

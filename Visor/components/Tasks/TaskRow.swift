@@ -56,7 +56,7 @@ struct TaskRow: View {
         )
         .contentShape(Rectangle())
         .onHover { hovering = $0 }
-        .animation(.easeOut(duration: 0.12), value: hovering)
+        .animation(.smooth(duration: 0.15), value: hovering)
         .contextMenu { contextItems }
         .popover(isPresented: $pickingDate, arrowEdge: .trailing) {
             DuePicker(draft: item.deadline ?? DuePreset.tomorrow.date(now: Date())) { date in

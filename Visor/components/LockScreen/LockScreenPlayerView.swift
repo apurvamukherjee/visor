@@ -58,7 +58,7 @@ struct LockScreenPlayerView: View {
                 .transition(.opacity)
         }
             .frame(width: side, height: side)
-            .animation(.easeInOut(duration: 0.45), value: ObjectIdentifier(music.albumArt))
+            .animation(.smooth(duration: 0.45), value: ObjectIdentifier(music.albumArt))
             .clipShape(shape)
             .overlay { shape.strokeBorder(.white.opacity(0.14), lineWidth: 1) }
             .overlay {

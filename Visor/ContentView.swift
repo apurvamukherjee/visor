@@ -32,6 +32,12 @@ struct ContentView: View {
     @State private var swipeSkipped = false
 
     @State private var haptics: Bool = false
+    /// Visor: a firmer click when a swipe passes the point that opens or
+    /// closes the notch, once per swipe.
+    @State private var thresholdHaptic: Bool = false
+    @State private var swipeCrossed = false
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Namespace var albumArtNamespace
 
@@ -173,20 +179,27 @@ struct ContentView: View {
     }
 
     // Visor: glass only while open. Closed, the island has to read as part of
-    // the hardware notch, so the black layer fades back in over it.
+    // the hardware notch, so the black layer fades back in over it. Open, the
+    // glass samples a mostly black layer under it and carries a dark tint, so
+    // it keeps its edge light but reads nearly as black as the notch itself.
     @ViewBuilder
     private var notchBackground: some View {
         if #available(macOS 26, *), liquidGlass {
             ZStack {
+                Color.black.opacity(vm.notchState == .open ? Self.glassUnderlay : 1)
                 if vm.notchState == .open {
-                    Color.clear.glassEffect(.regular.tint(.black.opacity(0.35)), in: currentNotchShape)
+                    Color.clear.glassEffect(.regular.tint(.black.opacity(Self.glassTint)), in: currentNotchShape)
                 }
-                Color.black.opacity(vm.notchState == .open ? 0 : 1)
             }
         } else {
             Color.black
         }
     }
+
+    /// How black the open Liquid Glass panel is: the layer the glass refracts,
+    /// and the tint on the glass itself.
+    private static let glassUnderlay: Double = 0.8
+    private static let glassTint: Double = 0.8
 
     // Visor: the closed-notch activities, shared by the chin width and the
     // body so the two cannot drift apart.
@@ -269,7 +282,8 @@ struct ContentView: View {
     var body: some View {
         // Calculate scale based on gesture progress only
         let gestureScale: CGFloat = {
-            guard gestureProgress != 0 else { return 1.0 }
+            // Visor: with Reduce Motion on, a swipe no longer stretches the island.
+            guard gestureProgress != 0, !reduceMotion else { return 1.0 }
             let scaleFactor = 1.0 + gestureProgress * 0.01
             return max(0.6, scaleFactor)
         }()
@@ -307,9 +321,7 @@ struct ContentView: View {
                     .overlay(alignment: .top) { privacyDots }
                     .frame(height: vm.notchState == .open ? vm.notchSize.height : nil)
                     .animation(
-                        vm.notchState == .open
-                            ? .spring(response: 0.42, dampingFraction: 0.8, blendDuration: 0)
-                            : .spring(response: 0.45, dampingFraction: 1.0, blendDuration: 0),
+                        NotchMotion.state(open: vm.notchState == .open, reduceMotion: reduceMotion),
                         value: vm.notchState
                     )
                     .animation(.smooth, value: gestureProgress)
@@ -360,6 +372,7 @@ struct ContentView: View {
                         }
                     }
                     .sensoryFeedback(.alignment, trigger: haptics)
+                    .sensoryFeedback(.levelChange, trigger: thresholdHaptic)
                     .contextMenu { NotchContextMenu(view: coordinator.currentView, isOpen: vm.notchState == .open) }
                 if vm.chinHeight > 0 {
                     Rectangle()
@@ -550,21 +563,27 @@ struct ContentView: View {
                     } else if whatsNew.isPending {
                         WhatsNewCard()
                     } else {
-                    switch coordinator.currentView {
-                    case .home:
-                        NotchHomeView(albumArtNamespace: albumArtNamespace)
-                    case .shelf:
-                        ShelfView()
-                    case .dev:
-                        DevView()
-                    }
+                        // Visor: tabs crossfade instead of cutting. A ZStack, so
+                        // the outgoing tab sits under the incoming one rather
+                        // than pushing it down while both are on screen.
+                        ZStack(alignment: .top) {
+                            Group {
+                                switch coordinator.currentView {
+                                case .home:
+                                    NotchHomeView(albumArtNamespace: albumArtNamespace)
+                                case .shelf:
+                                    ShelfView()
+                                case .dev:
+                                    DevView()
+                                }
+                            }
+                            .id(coordinator.currentView)
+                            .transition(.opacity.animation(NotchMotion.swap))
+                        }
                     }
                 }
-                .transition(
-                    .scale(scale: 0.8, anchor: .top)
-                    .combined(with: .opacity)
-                    .animation(.smooth(duration: 0.35))
-                )
+                // Visor: same spring as the notch shape, so the two land together.
+                .transition(NotchMotion.content(reduceMotion: reduceMotion))
                 .zIndex(1)
                 .allowsHitTesting(vm.notchState == .open)
                 .opacity(gestureProgress != 0 ? 1.0 - min(abs(gestureProgress) * 0.1, 0.3) : 1.0)
@@ -702,7 +721,7 @@ struct ContentView: View {
     }
 
     private func doOpen() {
-        withAnimation(animationSpring) {
+        withAnimation(NotchMotion.state(open: true, reduceMotion: reduceMotion)) {
             isPeeking = false
             vm.open()
         }
@@ -779,6 +798,7 @@ struct ContentView: View {
     // MARK: - Gesture Handling
 
     private func handleDownGesture(translation: CGFloat, phase: NSEvent.Phase) {
+        if phase == .ended { swipeCrossed = false }
         guard vm.notchState == .closed else { return }
 
         if phase == .ended {
@@ -791,9 +811,7 @@ struct ContentView: View {
         }
 
         if translation > Defaults[.gestureSensitivity] {
-            if Defaults[.enableHaptics] {
-                haptics.toggle()
-            }
+            crossThreshold()
             withAnimation(animationSpring) {
                 gestureProgress = .zero
             }
@@ -821,6 +839,7 @@ struct ContentView: View {
     }
 
     private func handleUpGesture(translation: CGFloat, phase: NSEvent.Phase) {
+        if phase == .ended { swipeCrossed = false }
         guard vm.notchState == .open && !vm.isOverScrollingList else { return }
 
         withAnimation(animationSpring) {
@@ -841,10 +860,17 @@ struct ContentView: View {
                 gestureProgress = .zero
                 vm.close()
             }
+            // Visor: once per swipe. While a share sheet held the notch open,
+            // this used to buzz on every scroll event past the threshold.
+            crossThreshold()
+        }
+    }
 
-            if Defaults[.enableHaptics] {
-                haptics.toggle()
-            }
+    private func crossThreshold() {
+        guard !swipeCrossed else { return }
+        swipeCrossed = true
+        if Defaults[.enableHaptics] {
+            thresholdHaptic.toggle()
         }
     }
 }

@@ -13,7 +13,7 @@ struct WhatsNewCard: View {
                     .foregroundStyle(Color.effectiveAccent)
                     .symbolEffect(.bounce, value: appeared)
                 Text("New in Visor \(WhatsNew.version)")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(.title3, weight: .semibold))
                     .foregroundStyle(.white)
                 Spacer()
                 Button("See All") {
@@ -21,11 +21,11 @@ struct WhatsNewCard: View {
                     SettingsWindowController.shared.showWindow(pane: SettingsTab.about.slug, anchor: "whatsNew")
                 }
                 .buttonStyle(PlainButtonStyle())
-                .font(.system(size: 12, weight: .medium))
+                .font(.system(.callout, weight: .medium))
                 .foregroundStyle(.gray)
                 Button("Got It") { withAnimation(.smooth) { whatsNew.dismiss() } }
                     .buttonStyle(PlainButtonStyle())
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(.callout, weight: .semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 12)
                     .frame(height: 24)
@@ -37,10 +37,10 @@ struct WhatsNewCard: View {
                     Circle().fill(Color.effectiveAccent).frame(width: 5, height: 5)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(note.headline)
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(.callout, weight: .semibold))
                             .foregroundStyle(.white)
                         Text(note.detail)
-                            .font(.system(size: 11))
+                            .font(.system(.subheadline))
                             .foregroundStyle(.gray)
                             .lineLimit(1)
                     }
