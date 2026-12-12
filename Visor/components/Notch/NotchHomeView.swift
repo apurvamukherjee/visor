@@ -216,6 +216,7 @@ struct MusicControlsView: View {
                 elapsedTime: musicManager.elapsedTime,
                 playbackRate: musicManager.playbackRate,
                 isPlaying: musicManager.isPlaying,
+                canSeek: musicManager.canSeek,
                 onDragChange: { MusicManager.shared.scrub(to: $0) }
             ) { newValue in
                 MusicManager.shared.seek(to: newValue)
@@ -510,6 +511,7 @@ struct MusicSliderView: View {
     let elapsedTime: Double
     let playbackRate: Double
     let isPlaying: Bool
+    var canSeek: Bool = true
     var onDragChange: ((Double) -> Void)?
     var onValueChange: (Double) -> Void
 
@@ -527,6 +529,7 @@ struct MusicSliderView: View {
                 onDragChange: onDragChange
             )
             .frame(height: 10, alignment: .center)
+            .allowsHitTesting(canSeek)
 
             HStack {
                 Text(timeString(from: sliderValue))

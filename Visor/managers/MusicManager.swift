@@ -39,6 +39,8 @@ class MusicManager: ObservableObject {
     @Published var repeatMode: RepeatMode = .off
     @Published var volume: Double = 0.5
     @Published var volumeControlSupported: Bool = true
+    /// Whether the timeline can be dragged: false for a cast whose receiver won't seek.
+    @Published var canSeek: Bool = true
     @ObservedObject var coordinator = VisorViewCoordinator.shared
     @Published var usingAppIconForArtwork: Bool = false
     @Published var currentLyrics: String = ""
@@ -235,6 +237,7 @@ class MusicManager: ObservableObject {
         set(\.repeatMode, state.repeatMode)
         set(\.isFavoriteTrack, state.isFavorite)
         set(\.volume, state.volume)
+        set(\.canSeek, activeController?.supportsSeeking ?? true)
         if !holdingSeek {
             set(\.timestampDate, state.lastUpdated)
         }
@@ -500,6 +503,9 @@ class MusicManager: ObservableObject {
     /// Jumps to `position` and moves every timeline, lyric and progress view
     /// there at once, before the player confirms it.
     func seek(to position: TimeInterval) {
+        // Visor: a receiver that won't seek ignores the request and sends no
+        // status, so showing the new position would leave the timeline wrong.
+        guard activeController?.supportsSeeking != false else { return }
         let target = songDuration > 0 ? min(max(0, position), songDuration) : max(0, position)
         let showNow = { [weak self] in
             guard let self else { return }

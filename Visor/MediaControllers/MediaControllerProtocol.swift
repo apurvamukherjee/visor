@@ -6,6 +6,8 @@ protocol MediaControllerProtocol: ObservableObject {
     var playbackStatePublisher: AnyPublisher<PlaybackState, Never> { get }
     var supportsVolumeControl: Bool { get }
     var supportsFavorite: Bool { get }
+    /// False when the player refuses to jump within the track, as some cast receivers do.
+    var supportsSeeking: Bool { get }
 
     func setFavorite(_ favorite: Bool) async
     func seek(to time: Double) async
@@ -17,4 +19,8 @@ protocol MediaControllerProtocol: ObservableObject {
     func setVolume(_ level: Double) async
     func isActive() -> Bool
     func updatePlaybackInfo() async
+}
+
+extension MediaControllerProtocol {
+    var supportsSeeking: Bool { true }
 }
