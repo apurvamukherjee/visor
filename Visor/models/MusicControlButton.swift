@@ -8,6 +8,9 @@ enum MusicControlButton: String, CaseIterable, Identifiable, Codable, Defaults.S
     case repeatMode
     case volume
     case favorite
+    // Retired: the timeline seeks anywhere in the song, so the 15 second skip
+    // buttons are gone. The cases stay so layouts saved with them still load;
+    // they show as empty slots.
     case goBackward
     case goForward
     case output
@@ -33,10 +36,15 @@ enum MusicControlButton: String, CaseIterable, Identifiable, Codable, Defaults.S
         .repeatMode,
         .favorite,
         .volume,
-        .goBackward,
-        .goForward,
         .output
     ]
+
+    static let retired: Set<MusicControlButton> = [.goBackward, .goForward]
+
+    /// This control, or an empty slot if it was retired.
+    var current: MusicControlButton {
+        Self.retired.contains(self) ? .none : self
+    }
 
     var label: String {
         switch self {
