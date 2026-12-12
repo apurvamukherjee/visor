@@ -263,6 +263,8 @@ extension Defaults.Keys {
     static let mediaController = Key<MediaControllerType>("mediaController", default: .nowPlaying)
     /// Show what a Chromecast or Google Cast speaker plays when the Mac isn't playing.
     static let castPlayback = Key<Bool>("castPlayback", default: true)
+    /// Seek while the timeline is dragged, not only when it is let go.
+    static let liveScrubbing = Key<Bool>("liveScrubbing", default: true)
 
     // MARK: Advanced Settings
     static let useCustomAccentColor = Key<Bool>("useCustomAccentColor", default: false)
