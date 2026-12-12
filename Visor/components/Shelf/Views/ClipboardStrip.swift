@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The shelf's Clipboard side: what you copied lately, newest first. A click
-/// copies it again; pin keeps it on the shelf.
+/// copies it again; pin keeps it on the shelf. JSON, JWTs, Base64, URL
+/// parameters, Unix times and hex colors get a chip that opens the lens.
 struct ClipboardStrip: View {
     @ObservedObject private var watcher = ClipboardWatcher.shared
 
@@ -49,7 +50,11 @@ private struct ClipCard: View {
                         .contentTransition(.symbolEffect(.replace))
                     Text(copied ? "Copied" : entry.copiedAt.formatted(.relative(presentation: .named)))
                         .foregroundStyle(.gray)
+                        .lineLimit(1)
                     Spacer(minLength: 0)
+                    if let lens = entry.lens {
+                        ClipLensChip(lens: lens)
+                    }
                     if hovering {
                         pinButton
                     }
