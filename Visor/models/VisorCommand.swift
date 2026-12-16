@@ -11,7 +11,7 @@ import Foundation
 enum VisorCommand: Equatable {
     enum Style: String { case info, success, error }
     enum AgentEvent: String { case working, waiting, done, failed, end }
-    enum Tab: String { case home, shelf, dev }
+    enum Tab: String { case home, shelf, dev, cast }
     enum Progress: Equatable {
         /// Running, with no fraction to show.
         case busy

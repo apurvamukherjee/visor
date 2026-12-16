@@ -10,6 +10,7 @@ public enum NotchViews {
     case home
     case shelf
     case dev
+    case cast
 }
 
 enum MirrorShapeEnum: String, Defaults.Serializable {

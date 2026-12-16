@@ -11,6 +11,20 @@ final class CastController: ObservableObject, MediaControllerProtocol {
 
     @Published private(set) var playbackState = CastController.emptyState
 
+    struct Session: Identifiable, Equatable {
+        let id: NWEndpoint
+        let name: String
+        let title: String
+        let artist: String
+        let isPlaying: Bool
+        let isCurrent: Bool
+    }
+
+    /// Every cast device on the network with media loaded, for the Playing On tab.
+    @Published private(set) var sessions: [Session] = []
+    /// The device the user picked in the Playing On tab; the notch's controls follow it.
+    private var pinned: NWEndpoint?
+
     var playbackStatePublisher: AnyPublisher<PlaybackState, Never> {
         $playbackState.eraseToAnyPublisher()
     }
@@ -20,8 +34,10 @@ final class CastController: ObservableObject, MediaControllerProtocol {
     /// What the receiver says it allows; a SEEK it doesn't support is ignored by it.
     var supportsSeeking: Bool { current?.media?.canSeek ?? false }
 
-    private let browser = NWBrowser(for: .bonjour(type: "_googlecast._tcp", domain: nil), using: .tcp)
+    private let browser = NWBrowser(for: .bonjourWithTXTRecord(type: "_googlecast._tcp", domain: nil), using: .tcp)
     private var devices: [NWEndpoint: CastDevice] = [:]
+    /// Each device's name as set in Google Home: the "fn" key of its Bonjour TXT record.
+    private var names: [NWEndpoint: String] = [:]
     private var artworkURL: URL?
     private var artwork: Data?
 
@@ -35,7 +51,11 @@ final class CastController: ObservableObject, MediaControllerProtocol {
 
     init() {
         browser.browseResultsChangedHandler = { [weak self] results, _ in
-            self?.reconcile(Set(results.map(\.endpoint)))
+            guard let self else { return }
+            for result in results {
+                if case let .bonjour(txt) = result.metadata, let name = txt["fn"] { self.names[result.endpoint] = name }
+            }
+            self.reconcile(Set(results.map(\.endpoint)))
         }
         browser.start(queue: .main)
     }
@@ -48,6 +68,17 @@ final class CastController: ObservableObject, MediaControllerProtocol {
     func setFavorite(_ favorite: Bool) async {}
     func toggleShuffle() async {}
     func toggleRepeat() async {}
+
+    /// Makes `endpoint` the device the notch shows and controls.
+    func select(_ endpoint: NWEndpoint) {
+        pinned = endpoint
+        publish()
+    }
+
+    func togglePlay(on endpoint: NWEndpoint) {
+        guard let device = devices[endpoint], let media = device.media else { return }
+        device.sendMedia(media.isPlaying ? "PAUSE" : "PLAY")
+    }
 
     func togglePlay() async {
         guard let device = current, let media = device.media else { return }
@@ -81,6 +112,8 @@ final class CastController: ObservableObject, MediaControllerProtocol {
     private func reconcile(_ endpoints: Set<NWEndpoint>) {
         for gone in Set(devices.keys).subtracting(endpoints) {
             devices.removeValue(forKey: gone)?.close()
+            names[gone] = nil
+            if pinned == gone { pinned = nil }
         }
         for endpoint in endpoints where devices[endpoint] == nil {
             connect(endpoint)
@@ -108,7 +141,8 @@ final class CastController: ObservableObject, MediaControllerProtocol {
 
     /// The device that is playing, else the one whose media changed last.
     private var current: CastDevice? {
-        devices.values.filter { $0.media != nil }.max { a, b in
+        if let pinned, let device = devices[pinned], device.media != nil { return device }
+        return devices.values.filter { $0.media != nil }.max { a, b in
             guard let x = a.media, let y = b.media else { return false }
             if x.isPlaying != y.isPlaying { return y.isPlaying }
             return x.updated < y.updated
@@ -116,6 +150,15 @@ final class CastController: ObservableObject, MediaControllerProtocol {
     }
 
     private func publish() {
+        let shown = current
+        let list = devices.compactMap { endpoint, device -> Session? in
+            guard let media = device.media else { return nil }
+            return Session(
+                id: endpoint, name: name(of: endpoint), title: media.title,
+                artist: media.artist ?? device.appName, isPlaying: media.isPlaying, isCurrent: device === shown
+            )
+        }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        if list != sessions { sessions = list }
         guard let device = current, let media = device.media else {
             if playbackState != Self.emptyState { playbackState = Self.emptyState }
             return
@@ -132,6 +175,12 @@ final class CastController: ObservableObject, MediaControllerProtocol {
         state.volume = device.volume
         state.artwork = artwork(for: media.imageURL)
         playbackState = state
+    }
+
+    private func name(of endpoint: NWEndpoint) -> String {
+        if let name = names[endpoint] { return name }
+        if case let .service(name, _, _, _) = endpoint { return name }
+        return "Cast device"
     }
 
     private func artwork(for url: URL?) -> Data? {

@@ -25,7 +25,7 @@ struct NotchContextMenu: View {
         Divider()
         if isOpen {
             switch view {
-            case .home:
+            case .home, .cast:
                 settings("Media Settings…", pane: .media)
                 settings("Calendar Settings…", pane: .calendar)
             case .shelf:

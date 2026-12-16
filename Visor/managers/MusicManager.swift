@@ -1,6 +1,7 @@
 import AppKit
 import Combine
 import Defaults
+import Network
 import SwiftUI
 
 let defaultImage: NSImage = .init(
@@ -18,7 +19,14 @@ class MusicManager: ObservableObject {
     /// Where controls go: the chosen source, or the cast while one is shown.
     private var activeController: (any MediaControllerProtocol)?
     private var sourceController: (any MediaControllerProtocol)?
-    private var castController: CastController?
+    private(set) var castController: CastController?
+    /// What the Mac's own source is playing, shown or not, for the Playing On tab.
+    @Published private(set) var localState: PlaybackState?
+    /// The user picked the Mac in the Playing On tab, so a playing cast doesn't take the notch.
+    private var macPinned = false
+    /// Whether the notch is showing the Mac's source rather than a cast.
+    @Published private(set) var isMacShown = true
+    private var lastRemote: PlaybackState?
 
     // Published properties for UI
     @Published var songTitle: String = "I'm Handsome"
@@ -103,6 +111,9 @@ class MusicManager: ObservableObject {
         activeController = nil
         sourceController = nil
         castController = nil
+        localState = nil
+        lastRemote = nil
+        macPinned = false
     }
 
     // MARK: - Setup Methods
@@ -129,18 +140,44 @@ class MusicManager: ObservableObject {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] local, remote in
                 guard let self, self.sourceController === controller else { return }
-                if let cast, let remote, Self.prefersCast(local: local, cast: remote) {
-                    self.route(to: cast)
-                    self.updateFromPlaybackState(remote)
-                } else {
-                    self.route(to: controller)
-                    self.updateFromPlaybackState(local)
-                }
+                self.localState = local
+                self.lastRemote = remote
+                self.show()
             }
             .store(in: &controllerCancellables)
 
         route(to: controller)
         forceUpdate()
+    }
+
+    private func show() {
+        guard let controller = sourceController, let local = localState else { return }
+        if !macPinned, let cast = castController, let remote = lastRemote, Self.prefersCast(local: local, cast: remote) {
+            route(to: cast)
+            updateFromPlaybackState(remote)
+            if isMacShown { isMacShown = false }
+        } else {
+            route(to: controller)
+            updateFromPlaybackState(local)
+            if !isMacShown { isMacShown = true }
+        }
+    }
+
+    /// Hands the notch's player to the Mac's own source.
+    func selectMac() {
+        macPinned = true
+        show()
+    }
+
+    /// Hands the notch's player to a cast device.
+    func selectCast(_ endpoint: NWEndpoint) {
+        macPinned = false
+        castController?.select(endpoint)
+        show()
+    }
+
+    func toggleMacPlay() {
+        Task { await sourceController?.togglePlay() }
     }
 
     /// Whichever is playing is shown; when both or neither are, the one that

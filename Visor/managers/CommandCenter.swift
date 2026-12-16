@@ -35,6 +35,7 @@ final class CommandCenter {
             case .home: .home
             case .shelf: .shelf
             case .dev: Defaults[.devTab] ? .dev : .home
+            case .cast: Defaults[.castPlayback] ? .cast : .home
             }
             openNotch?()
         case .peek:

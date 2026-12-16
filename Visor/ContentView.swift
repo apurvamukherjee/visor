@@ -588,6 +588,10 @@ struct ContentView: View {
                                     ShelfView()
                                 case .dev:
                                     DevView()
+                                case .cast:
+                                    if let cast = MusicManager.shared.castController {
+                                        PlayingOnView(cast: cast)
+                                    }
                                 }
                             }
                             .id(coordinator.currentView)

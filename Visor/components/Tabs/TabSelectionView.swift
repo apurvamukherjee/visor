@@ -15,12 +15,14 @@ struct TabSelectionView: View {
     @ObservedObject private var shelf = ShelfStateViewModel.shared
     @Default(.devTab) private var devTab
     @Default(.visorShelf) private var shelfEnabled
+    @Default(.castPlayback) private var castPlayback
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace var animation
 
     private var tabs: [TabModel] {
         var tabs = [TabModel(icon: "house.fill", label: "Home", view: .home)]
         if shelfEnabled { tabs.append(TabModel(icon: "tray.fill", label: "Shelf", view: .shelf)) }
+        if castPlayback { tabs.append(TabModel(icon: "hifispeaker.2.fill", label: "Playing On", view: .cast)) }
         if devTab { tabs.append(TabModel(icon: "chevron.left.forwardslash.chevron.right", label: "Dev", view: .dev)) }
         return tabs
     }
