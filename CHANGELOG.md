@@ -4,6 +4,12 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.9.0 (build 85) · 2026-12-16
+
+### Mac
+
+- **Playing On.** A new tab lists what's playing on this Mac and on every Chromecast and Google Cast speaker or TV on your network, by the name you gave it in Google Home. Play or pause any of them from its row, or tap a row to hand the notch's player (timeline, skip, volume) to that device. Turn it off with Settings › Media › "Show music playing on Chromecast and Google Cast speakers".
+
 ## 4.8.0 (build 84) · 2026-12-13
 
 ### Mac
