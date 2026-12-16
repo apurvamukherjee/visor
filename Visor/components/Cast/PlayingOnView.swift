@@ -5,6 +5,7 @@ import SwiftUI
 struct PlayingOnView: View {
     @ObservedObject var cast: CastController
     @ObservedObject private var music = MusicManager.shared
+    @ObservedObject private var network = NetworkDevices.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var selection
 
@@ -52,16 +53,55 @@ struct PlayingOnView: View {
                     Label("Nothing playing nearby", systemImage: "hifispeaker.2")
                         .font(.callout)
                         .foregroundStyle(.secondary)
-                        .padding(.top, 24)
+                        .padding(.vertical, 12)
                         .transition(.opacity)
+                }
+                let playing = Set(rows.map { $0.name.lowercased() })
+                let others = network.devices.filter { !playing.contains($0.name.lowercased()) }
+                if !others.isEmpty {
+                    Text("On your Wi-Fi")
+                        .font(.caption2.weight(.semibold))
+                        .textCase(.uppercase)
+                        .foregroundStyle(.tertiary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 8)
+                        .padding(.top, 10)
+                    ForEach(others) { device in
+                        deviceRow(device)
+                            .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
+                    }
                 }
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
             .animation(reduceMotion ? NotchMotion.reduced : NotchMotion.open, value: rows.map(\.id))
             .animation(NotchMotion.swap, value: rows.map(\.isCurrent))
+            .animation(reduceMotion ? NotchMotion.reduced : NotchMotion.open, value: network.devices)
         }
         .scrollIndicators(.never)
+        .onAppear { network.start() }
+        .onDisappear { network.stop() }
+    }
+
+    private func deviceRow(_ device: NetworkDevices.Device) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: device.kind.icon)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(.secondary)
+                .frame(width: 28, height: 28)
+                .background(Circle().fill(.white.opacity(0.05)))
+            Text(device.name)
+                .font(.callout)
+                .foregroundStyle(.white.opacity(0.85))
+                .lineLimit(1)
+            Spacer(minLength: 4)
+            Text(device.via)
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
     }
 
     private func rowView(_ row: Row) -> some View {
