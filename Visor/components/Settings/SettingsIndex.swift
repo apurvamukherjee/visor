@@ -39,6 +39,7 @@ enum SettingsIndex {
         SettingEntry(id: "shelfCopyText", title: "Copy text from shelf images", pane: .appearance),
         SettingEntry(id: "mediaController", title: "Music Source", pane: .media, keywords: "spotify apple music now playing source"),
         SettingEntry(id: "castPlayback", title: "Show music playing on Chromecast and Google Cast speakers", pane: .media),
+        SettingEntry(id: "shareDeviceStatus", title: "Share this Mac's status with my other Visor devices", pane: .devices, keywords: "devices network wifi pc laptop status share"),
         SettingEntry(id: "liveScrubbing", title: "Play from where you drag the timeline", pane: .media, keywords: "scrub seek timeline drag position skip"),
         SettingEntry(id: "callPause", title: "Pause music when the mic is on", pane: .media, keywords: "calls microphone zoom meeting pause music resume"),
         SettingEntry(id: "sneakPeekStyles", title: "Sneak Peek Style", pane: .media),

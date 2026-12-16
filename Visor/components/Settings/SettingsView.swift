@@ -18,6 +18,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     case huds = "HUDs"
     case battery = "Battery"
     case shelf = "Shelf"
+    case devices = "Devices"
     case shortcuts = "Shortcuts"
     case developer = "Developer"
     case advanced = "Advanced"
@@ -38,6 +39,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .huds: "dial.medium.fill"
         case .battery: "battery.100.bolt"
         case .shelf: "books.vertical"
+        case .devices: "laptopcomputer.and.iphone"
         case .shortcuts: "keyboard"
         case .developer: "chevron.left.forwardslash.chevron.right"
         case .advanced: "gearshape.2"
@@ -68,6 +70,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .huds: HUD()
         case .battery: Charge()
         case .shelf: Shelf()
+        case .devices: DevicesSettings()
         case .shortcuts: Shortcuts()
         case .developer: DeveloperSettings()
         case .advanced: Advanced()

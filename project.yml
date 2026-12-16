@@ -80,9 +80,18 @@ targets:
         NSLocationWhenInUseUsageDescription: "Visor uses your approximate location to show the weather beside the calendar."
         NSDesktopFolderUsageDescription: "Visor catches new screenshots saved here and puts them on the shelf."
         NSDocumentsFolderUsageDescription: "Visor catches new screenshots saved here and puts them on the shelf."
-        NSLocalNetworkUsageDescription: "Visor finds Chromecast and Google Cast speakers on your network to show what they're playing."
+        NSLocalNetworkUsageDescription: "Visor finds the speakers, TVs and lights on your network to show what they're playing and let you control them."
         NSBonjourServices:
           - _googlecast._tcp
+          - _airplay._tcp
+          - _raop._tcp
+          - _spotify-connect._tcp
+          - _sonos._tcp
+          - _hap._tcp
+          - _hue._tcp
+          - _elg._tcp
+          - _ipp._tcp
+          - _visor-status._tcp
         CFBundleURLTypes:
           - CFBundleURLName: com.apurvamukherjee.visor
             CFBundleURLSchemes:

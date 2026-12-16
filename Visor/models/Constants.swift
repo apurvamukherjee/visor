@@ -268,6 +268,7 @@ extension Defaults.Keys {
     /// Show what a Chromecast or Google Cast speaker plays when the Mac isn't playing.
     static let castPlayback = Key<Bool>("castPlayback", default: true)
     /// Seek while the timeline is dragged, not only when it is let go.
+    static let shareDeviceStatus = Key<Bool>("shareDeviceStatus", default: false)
     static let liveScrubbing = Key<Bool>("liveScrubbing", default: true)
 
     // MARK: Advanced Settings

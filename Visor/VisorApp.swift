@@ -364,6 +364,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         WhatsNew.shared.checkAtLaunch(firstLaunch: coordinator.firstLaunch)
         RemindersSync.shared.start()
         WidgetBridge.shared.start()
+        DeviceStatus.shared.start()
         ScreenshotMonitor.shared.onCapture = { [weak self] in
             guard let self else { return }
             let target = Defaults[.showOnAllDisplays] ? Array(self.viewModels.values) : [self.vm]
