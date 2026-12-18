@@ -4,6 +4,12 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.12.0 (build 88) · 2026-12-18
+
+### Mac
+
+- **AirPlay speakers.** With the Music app open, speakers under "On your Wi-Fi" in Playing On get a play button: it sends Music to that speaker and plays. While Music plays to it, the row has pause and a volume slider for that speaker. Only what this Mac's Music app sends can be controlled; a speaker another device is playing to can't be.
+
 ## 4.11.0 (build 87) · 2026-12-18
 
 ### Mac

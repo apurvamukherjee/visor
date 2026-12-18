@@ -10,8 +10,8 @@ settings:
     ARCHS: arm64
     DEAD_CODE_STRIPPING: YES
     # Project-wide, so the widget extension always ships the app's version.
-    MARKETING_VERSION: "4.11.0"
-    CURRENT_PROJECT_VERSION: "87"
+    MARKETING_VERSION: "4.12.0"
+    CURRENT_PROJECT_VERSION: "88"
   configs:
     # `xcodebuild build` skips STRIP_INSTALLED_PRODUCT unless this is on, so
     # Release shipped its full symbol table.
