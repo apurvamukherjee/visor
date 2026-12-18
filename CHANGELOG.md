@@ -4,6 +4,14 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.10.0 (build 86) · 2026-12-18
+
+### Mac
+
+- **Devices on your Wi-Fi.** Playing On now also lists the speakers, TVs, lights and printers on your network under "On your Wi-Fi": AirPlay, Google Cast, Sonos, Spotify Connect, HomeKit, Philips Hue and Elgato.
+- **Your other Macs.** A new Devices pane in Settings shows each of your other Macs running Visor: its name, the app in front and the song it's playing. A Mac shares only after you turn on "Share this Mac's status with my other Visor devices". Anyone on the same Wi-Fi can read it, so leave it off on public networks.
+- **Drag the timeline again.** Dragging the music timeline in the open notch seeks to that point again. The notch's swipe gestures were taking the drag.
+
 ## 4.9.0 (build 85) · 2026-12-16
 
 ### Mac
