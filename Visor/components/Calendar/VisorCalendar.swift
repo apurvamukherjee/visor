@@ -316,40 +316,43 @@ struct EventListView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            List {
-                ForEach(filteredEvents) { event in
-                    // Visor: an event with a video call joins it; the calendar
-                    // stays a right-click away.
-                    Button {
-                        if let url = event.meetingURL ?? event.calendarAppURL() {
-                            openURL(url)
+            // Visor: a ScrollView, not a List. A List's table view took mouse
+            // drags meant for the music timeline beside it, so seeking failed
+            // whenever the day had events.
+            ScrollView(.vertical) {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(filteredEvents) { event in
+                        // Visor: an event with a video call joins it; the calendar
+                        // stays a right-click away.
+                        Button {
+                            if let url = event.meetingURL ?? event.calendarAppURL() {
+                                openURL(url)
+                            }
+                        } label: {
+                            eventRow(event)
                         }
-                    } label: {
-                        eventRow(event)
-                    }
-                    .contextMenu {
-                        if let url = event.calendarAppURL() {
-                            Button("Open in Calendar") { openURL(url) }
-                        }
-                        if let link = event.meetingURL {
-                            Button("Copy Meeting Link") {
-                                NSPasteboard.general.clearContents()
-                                NSPasteboard.general.setString(link.absoluteString, forType: .string)
+                        .contextMenu {
+                            if let url = event.calendarAppURL() {
+                                Button("Open in Calendar") { openURL(url) }
+                            }
+                            if let link = event.meetingURL {
+                                Button("Copy Meeting Link") {
+                                    NSPasteboard.general.clearContents()
+                                    NSPasteboard.general.setString(link.absoluteString, forType: .string)
+                                }
                             }
                         }
+                        .id(event.id)
+                        .padding(.leading, 3)
+                        .padding(.vertical, 4)
+                        .buttonStyle(PlainButtonStyle())
+                        if event.id != filteredEvents.last?.id {
+                            Divider().overlay(Color.gray.opacity(0.2))
+                        }
                     }
-                    .id(event.id)
-                    .padding(.leading, -5)
-                    .buttonStyle(PlainButtonStyle())
-                    .listRowSeparator(.automatic)
-                    .listRowSeparatorTint(.gray.opacity(0.2))
-                    .listRowBackground(Color.clear)
                 }
             }
-            .listStyle(.plain)
             .scrollIndicators(.never)
-            .scrollContentBackground(.hidden)
-            .background(Color.clear)
             .onAppear {
                 scrollToRelevantEvent(proxy: proxy)
             }
