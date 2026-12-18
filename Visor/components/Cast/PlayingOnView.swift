@@ -6,6 +6,7 @@ struct PlayingOnView: View {
     @ObservedObject var cast: CastController
     @ObservedObject private var music = MusicManager.shared
     @ObservedObject private var network = NetworkDevices.shared
+    @EnvironmentObject private var vm: VisorViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var selection
 
@@ -79,8 +80,13 @@ struct PlayingOnView: View {
             .animation(reduceMotion ? NotchMotion.reduced : NotchMotion.open, value: network.devices)
         }
         .scrollIndicators(.never)
+        // Visor: as over the calendar, a scroll here never counts as the swipe up that closes the notch.
+        .onHover { vm.isOverScrollingList = $0 }
         .onAppear { network.start() }
-        .onDisappear { network.stop() }
+        .onDisappear {
+            network.stop()
+            vm.isOverScrollingList = false
+        }
     }
 
     private func deviceRow(_ device: NetworkDevices.Device) -> some View {
