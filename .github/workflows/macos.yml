@@ -3,10 +3,10 @@ name: macOS
 on:
   push:
     branches: [main]
-    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-cockpit.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-cliplens.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
+    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-cockpit.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-cliplens.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, scripts/check-airplay-quote.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
   pull_request:
     branches: [main]
-    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-cockpit.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-cliplens.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
+    paths: [Visor/**, scripts/check-lyric-timing.swift, scripts/check-task-lists.swift, scripts/check-cast-frame.swift, scripts/check-lyrics-search.swift, scripts/check-command.swift, scripts/check-cockpit.swift, scripts/check-ports.swift, scripts/check-cliptext.swift, scripts/check-cliplens.swift, scripts/check-release-notes.swift, scripts/check-settings-index.swift, scripts/check-shell-block.swift, scripts/check-airplay-quote.swift, VisorCLI/**, VisorWidgets/**, CHANGELOG.md, project.yml, Visor.entitlements, .swiftlint.yml, .github/workflows/macos.yml]
   workflow_dispatch:
 
 permissions:
@@ -39,6 +39,8 @@ jobs:
       - run: swiftc -parse-as-library Visor/models/JSONNode.swift Visor/models/ClipLens.swift scripts/check-cliplens.swift -o /tmp/check-cliplens && /tmp/check-cliplens
       - run: swiftc -parse-as-library Visor/models/ReleaseNotes.swift scripts/check-release-notes.swift -o /tmp/check-release-notes && /tmp/check-release-notes
       - run: swiftc -parse-as-library scripts/check-settings-index.swift -o /tmp/check-settings-index && /tmp/check-settings-index
+      # And AirPlay speaker names off the network, escaped before they reach a Music script.
+      - run: swiftc -parse-as-library Visor/managers/MusicAirPlay.swift Visor/helpers/AppleScriptHelper.swift scripts/check-airplay-quote.swift -o /tmp/check-airplay-quote && /tmp/check-airplay-quote
       - run: xcodegen generate
       # CI has no signing identity; this only checks that the app compiles.
       - run: xcodebuild -scheme Visor -configuration Debug CODE_SIGNING_ALLOWED=NO build -quiet

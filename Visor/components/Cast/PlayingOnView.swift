@@ -6,6 +6,7 @@ struct PlayingOnView: View {
     @ObservedObject var cast: CastController
     @ObservedObject private var music = MusicManager.shared
     @ObservedObject private var network = NetworkDevices.shared
+    @ObservedObject private var airPlay = MusicAirPlay.shared
     @EnvironmentObject private var vm: VisorViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var selection
@@ -83,6 +84,8 @@ struct PlayingOnView: View {
         // Visor: as over the calendar, a scroll here never counts as the swipe up that closes the notch.
         .onHover { vm.isOverScrollingList = $0 }
         .onAppear { network.start() }
+        .task(id: network.devices) { await airPlay.refresh() }
+        .onChange(of: music.isPlaying) { Task { await airPlay.refresh() } }
         .onDisappear {
             network.stop()
             vm.isOverScrollingList = false
@@ -104,10 +107,13 @@ struct PlayingOnView: View {
             Text(device.via)
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
+            if let speaker = airPlay.speaker(named: device.name) {
+                AirPlayControls(speaker: speaker, isPlaying: airPlay.isPlaying)
+            }
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 
     private func rowView(_ row: Row) -> some View {
@@ -163,5 +169,41 @@ struct PlayingOnView: View {
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(row.isCurrent ? [.isButton, .isSelected] : .isButton)
         .accessibilityHint(Text("Control from the notch"))
+    }
+}
+
+/// Play/pause and volume for a speaker the Music app can AirPlay to.
+private struct AirPlayControls: View {
+    let speaker: MusicAirPlay.Speaker
+    let isPlaying: Bool
+    @State private var volume = 0.0
+    @State private var dragging = false
+
+    var body: some View {
+        let playing = speaker.isSelected && isPlaying
+        HStack(spacing: 4) {
+            if speaker.isSelected {
+                CustomSlider(
+                    value: $volume, range: 0...1, color: .white,
+                    dragging: $dragging, lastDragged: .constant(.distantPast),
+                    onValueChange: { level in Task { await MusicAirPlay.shared.setVolume(level, on: speaker) } }
+                )
+                .frame(width: 48, height: 8)
+                .accessibilityElement()
+                .accessibilityLabel(Text("\(speaker.name) volume"))
+                .accessibilityValue(Text("\(Int(volume * 100)) percent"))
+                .accessibilityAdjustableAction { direction in
+                    volume = min(1, max(0, volume + (direction == .increment ? 0.1 : -0.1)))
+                    Task { await MusicAirPlay.shared.setVolume(volume, on: speaker) }
+                }
+            }
+            HoverButton(icon: playing ? "pause.fill" : "play.fill", iconColor: .white) {
+                Task { await MusicAirPlay.shared.togglePlay(speaker) }
+            }
+            .accessibilityLabel(playing ? Text("Pause \(speaker.name)") : Text("Play on \(speaker.name)"))
+        }
+        // Music's value, except while the user is dragging.
+        .onAppear { volume = speaker.volume }
+        .onChange(of: speaker.volume) { _, level in if !dragging { volume = level } }
     }
 }
