@@ -44,6 +44,8 @@ enum SettingsIndex {
         SettingEntry(id: "callPause", title: "Pause music when the mic is on", pane: .media, keywords: "calls microphone zoom meeting pause music resume"),
         SettingEntry(id: "sneakPeekStyles", title: "Sneak Peek Style", pane: .media),
         SettingEntry(id: "enableLyrics", title: "Show lyrics below artist name", pane: .media, keywords: "lyrics"),
+        SettingEntry(id: "musicDisplays", title: "Show album art on", pane: .media, keywords: "display monitor external extended main cover"),
+        SettingEntry(id: "lyricsDisplays", title: "Show lyrics on", pane: .media, keywords: "display monitor external extended main lyrics"),
         SettingEntry(id: "lockScreenWidgets", title: "Now Playing and timer on the lock screen", pane: .lockScreen),
         SettingEntry(id: "look", title: "Look", pane: .lockScreen, keywords: "lock screen player style record cover lyrics"),
         SettingEntry(id: "backdrop", title: "Background", pane: .lockScreen, keywords: "lock screen wallpaper blur aura"),

@@ -48,6 +48,7 @@ struct ContentView: View {
     @Default(.peekOrder) private var peekOrder
     @Default(.peekSecondLine) private var peekSecondLine
     @Default(.visualizerStyle) var visualizerStyle
+    @Default(.musicDisplays) private var musicDisplays
 
     private var spectrumSize: CGSize {
         switch visualizerStyle {
@@ -231,6 +232,7 @@ struct ContentView: View {
         (!coordinator.expandingView.show || coordinator.expandingView.type == .music)
             && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle)
             && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed
+            && musicDisplays.includes(screenUUID: vm.screenUUID)
     }
 
     private var wingAccessory: WingAccessory? {

@@ -128,6 +128,8 @@ struct MusicControlsView: View {
     @State private var dragging: Bool = false
     @State private var lastDragged: Date = .distantPast
     @Default(.musicControlSlots) private var slotConfig
+    @Default(.enableLyrics) private var enableLyrics
+    @Default(.lyricsDisplays) private var lyricsDisplays
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -163,7 +165,7 @@ struct MusicControlsView: View {
                 frameWidth: width
             )
             .fontWeight(.medium)
-            if Defaults[.enableLyrics] {
+            if enableLyrics && lyricsDisplays.includes(screenUUID: vm.screenUUID) {
                 // Visor: paused, the line reads elapsedTime directly, so the
                 // timeline has nothing to do.
                 TimelineView(.animation(minimumInterval: 0.25, paused: !musicManager.isPlaying)) { timeline in

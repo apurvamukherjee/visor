@@ -58,6 +58,22 @@ enum HUDControls: String, CaseIterable, Identifiable, Defaults.Serializable {
     var id: String { self.rawValue }
 }
 
+// Which displays' notches show the album art, or the lyrics, in the words of
+// System Settings › Displays.
+enum MusicDisplays: String, CaseIterable, Identifiable, Defaults.Serializable {
+    case both = "Both"
+    case main = "Main display only"
+    case extended = "Extended display only"
+
+    var id: String { rawValue }
+
+    /// The main display is the first screen, the one with the menu bar.
+    @MainActor func includes(screenUUID: String?) -> Bool {
+        guard self != .both, let screen = screenUUID.flatMap(NSScreen.screen(withUUID:)) else { return true }
+        return (screen == NSScreen.screens.first) == (self == .main)
+    }
+}
+
 // What the lock screen player shows. Clicking the cover steps to the other.
 enum LockScreenLook: String, CaseIterable, Identifiable, Defaults.Serializable {
     case cover = "Cover"
@@ -190,6 +206,8 @@ extension Defaults.Keys {
     static let sneakPeekStyles = Key<SneakPeekStyle>("sneakPeekStyles", default: .standard)
     static let waitInterval = Key<Double>("waitInterval", default: 3)
     static let enableLyrics = Key<Bool>("enableLyrics", default: false)
+    static let musicDisplays = Key<MusicDisplays>("musicDisplays", default: .both)
+    static let lyricsDisplays = Key<MusicDisplays>("lyricsDisplays", default: .both)
     static let musicControlSlots = Key<[MusicControlButton]>(
         "musicControlSlots",
         default: MusicControlButton.defaultLayout

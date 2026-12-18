@@ -12,6 +12,9 @@ struct Media: View {
     @Default(.enableSneakPeek) private var enableSneakPeek
     @Default(.sneakPeekStyles) var sneakPeekStyles
     @Default(.callPause) private var callPause
+    @Default(.musicDisplays) private var musicDisplays
+    @Default(.lyricsDisplays) private var lyricsDisplays
+    @Default(.enableLyrics) private var enableLyrics
 
     var body: some View {
         Form {
@@ -59,6 +62,13 @@ struct Media: View {
                     "Show music live activity",
                     isOn: $coordinator.musicLiveActivityEnabled.animation()
                 )
+                Picker("Show album art on", selection: $musicDisplays) {
+                    ForEach(MusicDisplays.allCases) { option in
+                        Text(option.rawValue).tag(option)
+                    }
+                }
+                .disabled(!coordinator.musicLiveActivityEnabled)
+                .settingAnchor("musicDisplays")
                 Toggle("Show sneak peek on playback changes", isOn: $enableSneakPeek)
                 Picker("Sneak Peek Style", selection: $sneakPeekStyles) {
                     ForEach(SneakPeekStyle.allCases) { style in
@@ -102,6 +112,13 @@ struct Media: View {
                     }
                 }
                 .settingAnchor("enableLyrics")
+                Picker("Show lyrics on", selection: $lyricsDisplays) {
+                    ForEach(MusicDisplays.allCases) { option in
+                        Text(option.rawValue).tag(option)
+                    }
+                }
+                .disabled(!enableLyrics)
+                .settingAnchor("lyricsDisplays")
             } header: {
                 Text("Media controls")
             }  footer: {
