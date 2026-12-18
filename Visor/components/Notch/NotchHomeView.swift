@@ -589,7 +589,9 @@ struct CustomSlider: View {
             .cornerRadius(height / 2)
             .frame(height: 10)
             .contentShape(Rectangle())
-            .gesture(
+            // Visor: high priority, or the notch's swipe-down/up drags on the
+            // whole notch take the mouse drag and the timeline never moves.
+            .highPriorityGesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { gesture in
                         // Visor: once per drag. Starting an animation on every
