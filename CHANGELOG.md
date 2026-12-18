@@ -4,6 +4,14 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.11.0 (build 87) · 2026-12-18
+
+### Mac
+
+- **Seek on days with events.** Dragging the music timeline works again when the calendar beside it lists events. The events list was taking the drag.
+- **Album art and lyrics, display by display.** With more than one display, pick where each shows: Settings › Media › "Show album art on" for the closed notch's cover and visualizer, and "Show lyrics on" for the lyric line in the player. Each can be Both, Main display only or Extended display only, in the sense of System Settings › Displays.
+- **Playing On scrolls without closing.** Scrolling the Playing On list no longer counts as the swipe that closes the notch.
+
 ## 4.10.0 (build 86) · 2026-12-18
 
 ### Mac
