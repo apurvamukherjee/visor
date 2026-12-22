@@ -27,9 +27,7 @@ final class RemindersSync: ObservableObject {
     @Published private(set) var state: State = .off
 
     private var store: EKEventStore { CalendarManager.shared.store }
-    /// Reminder IDs linked as of the last run. Telling "deleted here" from
-    /// "added there" needs it: both look like a reminder with no task.
-    private var known: Set<String> = []
+    private var links = ReminderLinks()
     /// What sync itself last wrote to `todos`, so the push it triggers is skipped.
     private var lastWritten: [TodoItem]?
     /// Runs one at a time; a fetch awaits, and two interleaved runs would
@@ -42,7 +40,7 @@ final class RemindersSync: ObservableObject {
     private init() {}
 
     func start() {
-        known = Set(Defaults[.todos].compactMap(\.reminderID))
+        links.record(Set(Defaults[.todos].compactMap(\.reminderID)))
         Defaults.publisher(.todos, options: [])
             .debounce(for: .milliseconds(500), scheduler: RunLoop.main)
             .sink { [weak self] _ in MainActor.assumeIsolated { self?.enqueue(.push) } }
@@ -69,6 +67,7 @@ final class RemindersSync: ObservableObject {
     /// Deletes nothing on either side and keeps each task's `reminderID`.
     func disable() {
         Defaults[.syncReminders] = false
+        links.forget()
         state = .off
     }
 
@@ -132,7 +131,7 @@ final class RemindersSync: ObservableObject {
                 item.reminderID = nil
                 return item
             })
-            known = []
+            links.forget()
         }
         return list
     }
@@ -161,18 +160,15 @@ final class RemindersSync: ObservableObject {
         var todos = Defaults[.todos]
         let linked = Set(todos.compactMap(\.reminderID))
 
-        // Gone from Reminders: deleted there, so delete here.
-        todos.removeAll { item in
-            guard let id = item.reminderID, byID[id] == nil else { return false }
-            // A fetch can briefly miss an item mid-sync; only trust a definite absence.
-            return store.calendarItem(withIdentifier: id) == nil
+        let deletedThere = ReminderLinks.deletedThere(linked: linked, fetched: Set(byID.keys)) {
+            store.calendarItem(withIdentifier: $0) != nil
         }
+        todos.removeAll { $0.reminderID.map(deletedThere.contains) ?? false }
 
         for (id, reminder) in byID {
             if let index = todos.firstIndex(where: { $0.reminderID == id }) {
                 apply(reminder, to: &todos[index])
-            } else if known.contains(id), !linked.contains(id) {
-                // Deleted here, not yet pushed: leave it for push to remove.
+            } else if links.isPendingDelete(id, linked: linked) {
                 continue
             } else if let index = todos.firstIndex(where: { $0.reminderID == nil && $0.title == reminder.title }) {
                 // Same title, no link yet: one task seen from both sides (a
@@ -187,7 +183,7 @@ final class RemindersSync: ObservableObject {
         }
 
         if todos != Defaults[.todos] { write(todos) }
-        known = Set(todos.compactMap(\.reminderID))
+        links.record(Set(todos.compactMap(\.reminderID)))
     }
 
     private func apply(_ reminder: EKReminder, to item: inout TodoItem) {
@@ -211,8 +207,7 @@ final class RemindersSync: ObservableObject {
         let linked = Set(todos.compactMap(\.reminderID))
         var changed = false
 
-        // Linked last run, no task now: deleted here, so delete there.
-        for id in known.subtracting(linked) {
+        for id in links.deletedHere(linked: linked) {
             if let reminder = byID[id] {
                 try store.remove(reminder, commit: false)
                 changed = true
@@ -242,7 +237,7 @@ final class RemindersSync: ObservableObject {
 
         if changed { try store.commit() }
         if assignedIDs { write(todos) }
-        known = Set(todos.compactMap(\.reminderID))
+        links.record(Set(todos.compactMap(\.reminderID)))
     }
 
     /// True when anything changed, so untouched reminders aren't re-saved.

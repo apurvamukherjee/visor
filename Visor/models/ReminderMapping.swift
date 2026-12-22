@@ -2,6 +2,30 @@ import Foundation
 
 // Foundation only, so scripts/check-task-lists.swift can compile it alone.
 
+/// What Reminders sync deletes on each side. A reminder with no task is either
+/// deleted here or new there; only the IDs linked as of the last run tell which.
+struct ReminderLinks {
+    private(set) var known: Set<String> = []
+
+    mutating func record(_ linked: Set<String>) { known = linked }
+
+    /// Sync turned off, or the list replaced: turning it on again restores
+    /// reminders whose task is gone instead of deleting them.
+    mutating func forget() { known = [] }
+
+    /// Linked last run, no task now: the task was deleted here, so its reminder goes too.
+    func deletedHere(linked: Set<String>) -> Set<String> { known.subtracting(linked) }
+
+    /// A reminder push is about to delete, which pull must not bring back as a new task.
+    func isPendingDelete(_ id: String, linked: Set<String>) -> Bool { known.contains(id) && !linked.contains(id) }
+
+    /// Linked reminders the fetch didn't return. A fetch can briefly miss one
+    /// mid-sync, so only those the store confirms are gone count as deleted there.
+    static func deletedThere(linked: Set<String>, fetched: Set<String>, exists: (String) -> Bool) -> Set<String> {
+        linked.subtracting(fetched).filter { !exists($0) }
+    }
+}
+
 /// How a task's fields read and write as an Apple Reminder.
 enum ReminderMapping {
     /// TodoPriority raw values (low 0, medium 1, high 2) to EventKit's 1 (high) … 9 (low).

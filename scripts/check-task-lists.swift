@@ -115,5 +115,33 @@ enum CheckTaskLists {
 
         precondition(QuickEntry.firstURL(in: "see https://example.com/a?b=1 for details")?.host == "example.com")
         precondition(QuickEntry.firstURL(in: "no link here") == nil)
+
+        checkReminderLinks()
+    }
+
+    /// Sync deletes reminders in iCloud, so each way it decides to is pinned here.
+    static func checkReminderLinks() {
+        var links = ReminderLinks()
+        links.record(["rent", "milk"])
+
+        // Deleted here: "milk" has no task now, so its reminder goes and pull doesn't bring it back.
+        precondition(links.deletedHere(linked: ["rent"]) == ["milk"])
+        precondition(links.isPendingDelete("milk", linked: ["rent"]))
+        precondition(!links.isPendingDelete("new", linked: ["rent"]), "a reminder made on the iPhone is new, not deleted")
+
+        // Deleted there: only a reminder the store confirms gone deletes its task.
+        precondition(ReminderLinks.deletedThere(linked: ["rent", "milk"], fetched: ["rent"]) { _ in false } == ["milk"])
+        precondition(ReminderLinks.deletedThere(linked: ["rent", "milk"], fetched: ["rent"]) { _ in true }.isEmpty,
+                     "a fetch that missed one deletes nothing")
+
+        // Off, a task deleted, on again: the reminder comes back as a task rather than being deleted.
+        links.forget()
+        precondition(links.deletedHere(linked: ["rent"]).isEmpty)
+        precondition(!links.isPendingDelete("milk", linked: ["rent"]))
+
+        // The list recreated: its new IDs match nothing known, so nothing is deleted on either side.
+        links.record(["rent"])
+        links.forget()
+        precondition(links.deletedHere(linked: []).isEmpty)
     }
 }
