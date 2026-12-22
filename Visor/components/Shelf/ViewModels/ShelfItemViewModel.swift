@@ -21,6 +21,20 @@ final class ShelfItemViewModel: ObservableObject {
 
     var isSelected: Bool { selection.isSelected(item.id) }
 
+    static func copy(_ fileURLs: [URL]) {
+        let pb = NSPasteboard.general
+        for url in copiedURLs {
+            url.stopAccessingSecurityScopedResource()
+        }
+        // Held until the next copy, so the files can still be read when pasted.
+        copiedURLs = fileURLs.filter { $0.startAccessingSecurityScopedResource() }
+        pb.clearContents()
+        pb.writeObjects(fileURLs as [NSURL])
+        for (item, url) in zip(pb.pasteboardItems ?? [], fileURLs) {
+            item.addImageData(of: url)
+        }
+    }
+
     private func loadThumbnail() async {
         guard let url = item.fileURL else { return }
         if let image = await ThumbnailService.shared.thumbnail(for: url, size: CGSize(width: 56, height: 56)) {
@@ -332,24 +346,12 @@ final class ShelfItemViewModel: ObservableObject {
 
             case "Copy":
                 let selected = selectedShelfItems
-                let pb = NSPasteboard.general
-
-                // Stop accessing previously copied URLs
-                for url in ShelfItemViewModel.copiedURLs {
-                    url.stopAccessingSecurityScopedResource()
-                }
-                ShelfItemViewModel.copiedURLs.removeAll()
-
-                pb.clearContents()
                 let fileURLs = selected.compactMap { ShelfStateViewModel.shared.resolveAndUpdateBookmark(for: $0) }
                 if !fileURLs.isEmpty {
-                    // Start security-scoped access for all URLs and keep them active
-                    ShelfItemViewModel.copiedURLs = fileURLs.filter { $0.startAccessingSecurityScopedResource() }
-                    NSLog("🔐 Started security-scoped access for \(ShelfItemViewModel.copiedURLs.count) copied files")
-
-                    // Write to pasteboard
-                    pb.writeObjects(fileURLs as [NSURL])
+                    ShelfItemViewModel.copy(fileURLs)
                 } else {
+                    let pb = NSPasteboard.general
+                    pb.clearContents()
                     // Visor: the item itself, not its label, which drops a link's https://.
                     let strings = selected.map { item -> String in
                         switch item.kind {

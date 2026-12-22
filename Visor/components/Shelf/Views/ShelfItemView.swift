@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import UniformTypeIdentifiers
 import Defaults
 
 struct ShelfItemView: View {
@@ -209,6 +210,7 @@ private struct DraggableClickHandler: NSViewRepresentable {
 
                 pasteboardItem.setString(url.absoluteString, forType: .fileURL)
                 pasteboardItem.setString(url.path, forType: .string)
+                pasteboardItem.addImageData(of: url)
                 return pasteboardItem
 
             case .text(let string):
@@ -262,5 +264,15 @@ private struct DraggableClickHandler: NSViewRepresentable {
             }
             draggedItems.removeAll()
         }
+    }
+}
+
+extension NSPasteboardItem {
+    // shortcut: reads the whole file up front, fine for screenshots; switch to an NSPasteboardItemDataProvider if huge images hitch.
+    /// A bare file URL pastes or drops as nothing in apps that only read image data (WhatsApp, Catalyst apps).
+    func addImageData(of url: URL) {
+        guard let type = UTType(filenameExtension: url.pathExtension), type.conforms(to: .image),
+              let data = try? Data(contentsOf: url) else { return }
+        setData(data, forType: NSPasteboard.PasteboardType(type.identifier))
     }
 }
