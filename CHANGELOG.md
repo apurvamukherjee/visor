@@ -4,6 +4,17 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.13.0 (build 89) · 2026-12-22
+
+### Mac
+
+- **Install in one line.** Paste `curl -fsSL https://raw.githubusercontent.com/apurvamukherjee/visor-macos/main/scripts/install.sh | bash` in Terminal: it downloads the latest Visor, checks it against GitHub's checksum, puts it in Applications and opens it, with no security warning. Run it again to update. Downloaded the DMG instead? Its window now says how to allow Visor the first time: System Settings › Privacy & Security › Open Anyway.
+- **Accessibility, start to finish.** The welcome tour's Accessibility step opens System Settings at the right page, waits while you switch Visor on, moves on by itself, and turns on the HUD. Before, granting it left the HUD off until you found the switch in Settings.
+- **Copy all screenshots.** A button on the shelf copies every screenshot on it at once.
+- **Images paste into WhatsApp.** Images copied or dragged from the shelf now paste into apps that only read image data, like WhatsApp.
+- **Reminders sync keeps your reminders.** Turning sync off, deleting a task, and turning it on again no longer deletes the reminder on your iPhone; it comes back as a task.
+- **Dotfiles stay linked.** If `~/.claude/settings.json` or `~/.codex/config.toml` is a link into your dotfiles, connecting Claude Code or Codex now writes through it instead of replacing the link.
+
 ## 4.12.0 (build 88) · 2026-12-18
 
 ### Mac
