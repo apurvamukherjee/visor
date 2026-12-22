@@ -23,15 +23,21 @@ Music, tasks, files and the tools you build with, right where the camera sits.</
 
 ## Install
 
-```bash
-brew install --cask apurvamukherjee/tap/visor
-```
-
-Or download [Visor.dmg](https://github.com/apurvamukherjee/visor-macos/releases/latest/download/Visor.dmg), drag it to Applications, and clear the quarantine once (builds are self-signed, not notarized):
+Paste this in Terminal. It downloads the latest release, checks it against GitHub's checksum, puts Visor in Applications and opens it, with no security warning:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Visor.app
+curl -fsSL https://raw.githubusercontent.com/apurvamukherjee/visor-macos/main/scripts/install.sh | bash
 ```
+
+Run it again any time to update. With Homebrew, `brew install --cask apurvamukherjee/tap/visor` does the same.
+
+Or download [Visor.dmg](https://github.com/apurvamukherjee/visor-macos/releases/latest/download/Visor.dmg) and drag Visor to Applications. Builds are self-signed, not notarized, so the first time you open it macOS says it can't verify Visor. Allow it once:
+
+1. Click **Done**.
+2. Open **System Settings › Privacy & Security** and scroll down to **Security**.
+3. Next to "Visor was blocked", click **Open Anyway**, then confirm with your password or Touch ID.
+
+If there is no Open Anyway button, run `xattr -dr com.apple.quarantine /Applications/Visor.app` in Terminal instead.
 
 The welcome tour explains each permission before it asks. [Try it in your browser](https://apurvamukherjee.github.io/visor-macos/) first if you like, or read [what changed](CHANGELOG.md).
 

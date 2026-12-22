@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { QUARANTINE_CMD, links } from '../../links';
+import { INSTALL_CMD, QUARANTINE_CMD, links } from '../../links';
 import { inline } from '../markdown';
 import { Command } from '../ui';
 
@@ -55,16 +55,19 @@ export const notes: Note[] = [
   {
     id: 'install',
     title: 'Install Visor',
-    preview: 'Download, drag, clear quarantine',
+    preview: 'One line in Terminal, or the DMG',
     folder: 'Visor',
     body: (
       <>
+        <p>Quickest: paste this in Terminal. It installs the latest Visor and opens it, with no security warning.<Command text={INSTALL_CMD} /></p>
+        <p>Or with the DMG:</p>
         <ol>
           <li>Download {ext(links.dmg, 'Visor.dmg')} (always the latest release).</li>
           <li>Open it and drag <b>Visor</b> into <b>Applications</b>.</li>
-          <li>Builds are self-signed, not notarized, so macOS quarantines them. Clear that once:<Command text={QUARANTINE_CMD} /></li>
-          <li>Open Visor. The welcome tour explains each permission before it asks for it.</li>
+          <li>Open Visor. Builds are self-signed, not notarized, so macOS says it can’t verify Visor the first time. Click <b>Done</b>, open <b>System Settings › Privacy &amp; Security</b>, scroll to Security and click <b>Open Anyway</b>.</li>
+          <li>No Open Anyway button? Run this once instead:<Command text={QUARANTINE_CMD} /></li>
         </ol>
+        <p>The welcome tour explains each permission before it asks for it.</p>
         <p>Updating from 3.6.1 or earlier? macOS forgets the Accessibility permission once. In Settings → HUDs, click <b>Reset and Ask Again</b>. Later updates keep it.</p>
         <p>Needs macOS 14 Sonoma or later and Apple silicon. Notched MacBooks get the full effect; other displays get a floating island.</p>
       </>

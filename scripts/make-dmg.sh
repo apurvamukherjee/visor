@@ -287,5 +287,5 @@ echo
 echo "publish: attach both, so the README's latest/download/Visor.dmg link follows"
 echo "  gh release create v$VERSION $RELEASE $DMG --title \"Visor $VERSION\" --notes-file <notes>"
 echo
-echo "self-signed (not notarized): on any other Mac, run"
+echo "self-signed (not notarized): on any other Mac, Open Anyway in Privacy & Security, or"
 echo "  xattr -dr com.apple.quarantine /Applications/Visor.app"

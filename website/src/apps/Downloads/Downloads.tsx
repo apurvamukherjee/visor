@@ -1,4 +1,4 @@
-import { QUARANTINE_CMD, links } from '../../links';
+import { INSTALL_CMD, QUARANTINE_CMD, links } from '../../links';
 import { Command, WindowsLogo } from '../ui';
 import './Downloads.css';
 
@@ -13,14 +13,21 @@ export function Downloads() {
           <span className="app-muted">Version {version} ({build}){date && ` · ${date}`}</span>
         </div>
       </div>
+      <p className="downloads-quick">
+        Quickest: paste this in Terminal. It installs the latest Visor and opens it, with no security warning.
+        <Command text={INSTALL_CMD} />
+      </p>
       <a className="app-btn is-primary is-big downloads-cta" href={links.dmg}>Download Visor {version}</a>
       <ol className="downloads-steps">
         <li>Open <b>Visor.dmg</b> and drag Visor into <b>Applications</b>.</li>
         <li>
-          Builds are self-signed, not notarized, so macOS quarantines them. Clear that once in Terminal:
+          Open Visor. Builds are self-signed, not notarized, so macOS says it can’t verify Visor the first time.
+          Click <b>Done</b>, open <b>System Settings › Privacy &amp; Security</b>, scroll to Security and click <b>Open Anyway</b>.
+        </li>
+        <li>
+          No Open Anyway button? Run this in Terminal instead:
           <Command text={QUARANTINE_CMD} />
         </li>
-        <li>Open Visor. The welcome tour explains each permission before it asks.</li>
       </ol>
       <p className="app-muted downloads-foot">
         Needs macOS 14 Sonoma or later on Apple silicon. <a href={links.releases} target="_blank" rel="noreferrer">All releases ↗</a>

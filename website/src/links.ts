@@ -17,4 +17,7 @@ export const links = {
   macnativeBadge: (theme: 'light' | 'dark') => `https://macnative.io/badge?kind=listed&theme=${theme}&slug=visor`,
 } as const;
 
+// curl adds no quarantine flag, so Visor installed this way opens without the Gatekeeper warning.
+export const INSTALL_CMD = 'curl -fsSL https://raw.githubusercontent.com/apurvamukherjee/visor-macos/main/scripts/install.sh | bash';
 export const QUARANTINE_CMD = 'xattr -dr com.apple.quarantine /Applications/Visor.app';
+export const OPEN_ANYWAY = 'click Done, then open System Settings › Privacy & Security, scroll to Security and click Open Anyway next to Visor';

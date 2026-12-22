@@ -79,8 +79,11 @@ for x in range(x0, shaft_end):
 d.polygon([(shaft_end - 2, ICON_Y - 34), (x1, ICON_Y), (shaft_end - 2, ICON_Y + 34)],
           fill=(255, 255, 255, 255))
 
-centered(708, "Unsigned build — if macOS blocks it, see the README",
-         font(15, REG), (255, 255, 255, 72), 1)
+# Self-signed, not notarized: the first open is blocked, and this window is the one
+# place every DMG user looks, so the way through is spelled out here.
+centered(668, "FIRST OPEN BLOCKED?", font(15, MED), (255, 255, 255, 112), 3)
+centered(698, "System Settings › Privacy & Security › Open Anyway",
+         font(21, MED), (255, 255, 255, 200), 0)
 
 img.convert("RGB").save("scripts/dmg/background@2x.png")
 img.convert("RGB").resize((W // 2, H // 2), Image.LANCZOS).save("scripts/dmg/background.png")

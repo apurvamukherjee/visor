@@ -1,4 +1,4 @@
-import { QUARANTINE_CMD, links } from '../../links';
+import { INSTALL_CMD, QUARANTINE_CMD, links } from '../../links';
 import { apps, type AppId } from '../apps';
 
 export type Effect = { kind: 'open'; app: AppId } | { kind: 'url'; href: string } | { kind: 'clear' } | { kind: 'quit' };
@@ -64,12 +64,12 @@ export function run(input: string, version: string): Result {
     case 'download':
       return { lines: ['Downloading Visor.dmg…'], effect: { kind: 'url', href: links.dmg } };
     case 'install':
-      return { lines: ['1. Open Visor.dmg and drag Visor into Applications.', '2. Clear the quarantine flag once:', `   ${QUARANTINE_CMD}`, '3. Open Visor.'] };
+      return { lines: ['Paste this in your own Terminal (this one is a website):', `   ${INSTALL_CMD}`, 'It installs the latest Visor and opens it, with no security warning.', 'Prefer the DMG? Type download, open Visor once, then click Open Anyway', 'in System Settings › Privacy & Security. Last resort:', `   ${QUARANTINE_CMD}`] };
     case 'xattr':
       return { lines: ['Run that in your own Terminal, not this one. This one is a website.'] };
     case 'brew':
       if (/coffee|tea/i.test(arg)) return { lines: ['Error 418: I’m a teapot. ☕️'] };
-      return { lines: ['Visor is not on Homebrew yet. Type download to get the DMG.'] };
+      return { lines: ['Run this in your own Terminal:', '   brew install --cask apurvamukherjee/tap/visor'] };
     case 'repo':
       return { lines: [`Opening ${links.repo}`], effect: { kind: 'url', href: links.repo } };
     case 'changelog':
