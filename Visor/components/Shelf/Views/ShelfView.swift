@@ -12,6 +12,7 @@ struct ShelfView: View {
     @Default(.clipboardHistory) private var clipboardHistory
     @State private var showsClipboard = false
     @State private var copiedScreenshots = false
+    @State private var copiedReset: Task<Void, Never>?
     @State private var screenshots: [URL] = []
 
     var body: some View {
@@ -94,8 +95,9 @@ struct ShelfView: View {
                             Button("Copy All Screenshots", systemImage: copiedScreenshots ? "checkmark" : "doc.on.doc") {
                                 ShelfItemViewModel.copy(screenshots)
                                 copiedScreenshots = true
-                                Task {
-                                    try? await Task.sleep(for: .seconds(1.5))
+                                copiedReset?.cancel()
+                                copiedReset = Task {
+                                    guard (try? await Task.sleep(for: .seconds(1.5))) != nil else { return }
                                     copiedScreenshots = false
                                 }
                             }
