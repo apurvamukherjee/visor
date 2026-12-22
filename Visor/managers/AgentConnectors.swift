@@ -129,7 +129,8 @@ enum AgentConnectors {
     // MARK: - Claude Code
 
     static var claudeSettings: URL {
-        FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claude/settings.json")
+        // Through a dotfiles link, like ~/.zshrc: an atomic write would replace the link with a plain file.
+        FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claude/settings.json").resolvingSymlinksInPath()
     }
 
     /// Which hook says what to the notch (see `visor agent claude`).
@@ -222,7 +223,7 @@ enum AgentConnectors {
     // MARK: - Codex
 
     static var codexConfig: URL {
-        FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".codex/config.toml")
+        FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".codex/config.toml").resolvingSymlinksInPath()
     }
 
     static func codexLine(tool: URL) -> String {
