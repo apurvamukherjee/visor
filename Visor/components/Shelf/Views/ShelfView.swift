@@ -11,6 +11,8 @@ struct ShelfView: View {
     private let spacing: CGFloat = 8
     @Default(.clipboardHistory) private var clipboardHistory
     @State private var showsClipboard = false
+    @State private var copiedScreenshots = false
+    @State private var screenshots: [URL] = []
 
     var body: some View {
         HStack(spacing: 12) {
@@ -87,9 +89,24 @@ struct ShelfView: View {
             }
             .overlay(alignment: .topTrailing) {
                 if !tvm.isEmpty && !(clipboardHistory && showsClipboard) {
-                    Button("Clear", systemImage: "trash") {
-                        tvm.removeAll()
-                        selection.clear()
+                    HStack(spacing: 10) {
+                        if !screenshots.isEmpty {
+                            Button("Copy All Screenshots", systemImage: copiedScreenshots ? "checkmark" : "doc.on.doc") {
+                                ShelfItemViewModel.copy(screenshots)
+                                copiedScreenshots = true
+                                Task {
+                                    try? await Task.sleep(for: .seconds(1.5))
+                                    copiedScreenshots = false
+                                }
+                            }
+                            .labelStyle(.iconOnly)
+                            .contentTransition(.symbolEffect(.replace))
+                            .help("Copy All Screenshots")
+                        }
+                        Button("Clear", systemImage: "trash") {
+                            tvm.removeAll()
+                            selection.clear()
+                        }
                     }
                     .buttonStyle(.plain)
                     .font(.caption.weight(.medium))
@@ -99,6 +116,13 @@ struct ShelfView: View {
             }
             .contentShape(Rectangle())
             .onTapGesture { selection.clear() }
+            // Shelf files macOS marked as screenshots, the flag ScreenshotMonitor watches. Spotlight lookups
+            // cost ~0.4 ms a file, so only when the items change, not on every redraw.
+            .task(id: tvm.items) {
+                screenshots = tvm.items.compactMap(\.fileURL).filter {
+                    NSMetadataItem(url: $0)?.value(forAttribute: "kMDItemIsScreenCapture") as? Bool == true
+                }
+            }
     }
 
     var content: some View {
