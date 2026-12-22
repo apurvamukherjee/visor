@@ -8,7 +8,7 @@ type TabId = 'start' | 'apurva' | 'github';
 const tabs: { id: TabId; title: string; url: string }[] = [
   { id: 'start', title: 'Favorites', url: '' },
   { id: 'apurva', title: 'Apurva Mukherjee | Portfolio', url: 'https://apurva.space' },
-  { id: 'github', title: 'apurvamukherjee/visor-mac-island', url: links.repo },
+  { id: 'github', title: 'apurvamukherjee/visor-macos', url: links.repo },
 ];
 
 const favorites = [

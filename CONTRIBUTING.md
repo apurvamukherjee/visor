@@ -1,6 +1,6 @@
 # Contributing to Visor
 
-Thanks for helping. Bugs go in [Issues](https://github.com/apurvamukherjee/visor-mac-island/issues), questions and ideas in [Discussions](https://github.com/apurvamukherjee/visor-mac-island/discussions). New here? Look for issues labelled [`good first issue`](https://github.com/apurvamukherjee/visor-mac-island/labels/good%20first%20issue).
+Thanks for helping. Bugs go in [Issues](https://github.com/apurvamukherjee/visor-macos/issues), questions and ideas in [Discussions](https://github.com/apurvamukherjee/visor-macos/discussions). New here? Look for issues labelled [`good first issue`](https://github.com/apurvamukherjee/visor-macos/labels/good%20first%20issue).
 
 ## Run it locally
 

@@ -1,6 +1,6 @@
 # Changelog
 
-What changed in each Visor release. Downloads are on the [Releases](https://github.com/apurvamukherjee/visor-mac-island/releases) page; the newest is always [`Visor.dmg`](https://github.com/apurvamukherjee/visor-mac-island/releases/latest/download/Visor.dmg).
+What changed in each Visor release. Downloads are on the [Releases](https://github.com/apurvamukherjee/visor-macos/releases) page; the newest is always [`Visor.dmg`](https://github.com/apurvamukherjee/visor-macos/releases/latest/download/Visor.dmg).
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 

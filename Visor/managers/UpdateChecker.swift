@@ -19,7 +19,7 @@ final class UpdateChecker: ObservableObject {
     @Published private(set) var lastError: String?
     @Published private(set) var isChecking = false
 
-    private static let latestURL = URL(string: "https://api.github.com/repos/apurvamukherjee/visor-mac-island/releases/latest")!
+    private static let latestURL = URL(string: "https://api.github.com/repos/apurvamukherjee/visor-macos/releases/latest")!
     private var loop: Task<Void, Never>?
 
     private init() {}

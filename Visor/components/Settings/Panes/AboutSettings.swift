@@ -83,7 +83,7 @@ struct About: View {
                 HStack(spacing: 30) {
                     Spacer(minLength: 0)
                     Button {
-                        if let url = URL(string: "https://github.com/apurvamukherjee/visor-mac-island") {
+                        if let url = URL(string: "https://github.com/apurvamukherjee/visor-macos") {
                             NSWorkspace.shared.open(url)
                         }
                     } label: {

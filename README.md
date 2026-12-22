@@ -7,9 +7,9 @@
 <p>Your MacBook's notch, put to work.<br>
 Music, tasks, files and the tools you build with, right where the camera sits.</p>
 
-<a href="https://github.com/apurvamukherjee/visor-mac-island/releases/latest/download/Visor.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download_for_Mac-ffffff?style=for-the-badge&logo=apple&logoColor=000000"><img src="https://img.shields.io/badge/Download_for_Mac-000000?style=for-the-badge&logo=apple&logoColor=ffffff" alt="Download for Mac"></picture></a>&nbsp;&nbsp;<a href="https://github.com/apurvamukherjee/visor-mac-island/releases/latest/download/Visor-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download_for_Windows-ffffff?style=for-the-badge&logo=windows&logoColor=000000"><img src="https://img.shields.io/badge/Download_for_Windows-000000?style=for-the-badge&logo=windows&logoColor=ffffff" alt="Download for Windows"></picture></a>
+<a href="https://github.com/apurvamukherjee/visor-macos/releases/latest/download/Visor.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download_for_Mac-ffffff?style=for-the-badge&logo=apple&logoColor=000000"><img src="https://img.shields.io/badge/Download_for_Mac-000000?style=for-the-badge&logo=apple&logoColor=ffffff" alt="Download for Mac"></picture></a>&nbsp;&nbsp;<a href="https://github.com/apurvamukherjee/visor-macos/releases/latest/download/Visor-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download_for_Windows-ffffff?style=for-the-badge&logo=windows&logoColor=000000"><img src="https://img.shields.io/badge/Download_for_Windows-000000?style=for-the-badge&logo=windows&logoColor=ffffff" alt="Download for Windows"></picture></a>
 
-<a href="https://github.com/apurvamukherjee/visor-mac-island/releases/latest"><img src="https://img.shields.io/github/v/release/apurvamukherjee/visor-mac-island?style=flat-square&label=release&color=3f3f46&labelColor=27272a" alt="Latest release"></a>&nbsp;<img src="https://img.shields.io/badge/macOS-14%2B-3f3f46?style=flat-square&labelColor=27272a" alt="macOS 14 or later">&nbsp;<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3f3f46?style=flat-square&labelColor=27272a" alt="Windows 10 and 11">&nbsp;<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-3f3f46?style=flat-square&labelColor=27272a" alt="GPL-3.0"></a>
+<a href="https://github.com/apurvamukherjee/visor-macos/releases/latest"><img src="https://img.shields.io/github/v/release/apurvamukherjee/visor-macos?style=flat-square&label=release&color=3f3f46&labelColor=27272a" alt="Latest release"></a>&nbsp;<img src="https://img.shields.io/badge/macOS-14%2B-3f3f46?style=flat-square&labelColor=27272a" alt="macOS 14 or later">&nbsp;<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3f3f46?style=flat-square&labelColor=27272a" alt="Windows 10 and 11">&nbsp;<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-3f3f46?style=flat-square&labelColor=27272a" alt="GPL-3.0"></a>
 
 <br><br>
 
@@ -27,13 +27,13 @@ Music, tasks, files and the tools you build with, right where the camera sits.</
 brew install --cask apurvamukherjee/tap/visor
 ```
 
-Or download [Visor.dmg](https://github.com/apurvamukherjee/visor-mac-island/releases/latest/download/Visor.dmg), drag it to Applications, and clear the quarantine once (builds are self-signed, not notarized):
+Or download [Visor.dmg](https://github.com/apurvamukherjee/visor-macos/releases/latest/download/Visor.dmg), drag it to Applications, and clear the quarantine once (builds are self-signed, not notarized):
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Visor.app
 ```
 
-The welcome tour explains each permission before it asks. [Try it in your browser](https://apurvamukherjee.github.io/visor-mac-island/) first if you like, or read [what changed](CHANGELOG.md).
+The welcome tour explains each permission before it asks. [Try it in your browser](https://apurvamukherjee.github.io/visor-macos/) first if you like, or read [what changed](CHANGELOG.md).
 
 <br>
 
@@ -138,7 +138,7 @@ The same work sits on your desktop as widgets: **Coding Agents** (Claude Code, C
 
 ## On Windows
 
-The same island floats at the top centre of every screen on Windows 10 and 11. It plays whatever the Windows media flyout shows, with synced lyrics, reads your calendar from an ICS link with Join buttons before calls, shares and converts files from the shelf, and takes the same `visor` commands. <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> opens it from anywhere. Download [Visor-Setup.exe](https://github.com/apurvamukherjee/visor-mac-island/releases/latest/download/Visor-Setup.exe); it installs for your user, no admin needed, and SmartScreen asks once (**More info › Run anyway**) until the installer is signed. What works differently: [`windows/README.md`](windows/README.md).
+The same island floats at the top centre of every screen on Windows 10 and 11. It plays whatever the Windows media flyout shows, with synced lyrics, reads your calendar from an ICS link with Join buttons before calls, shares and converts files from the shelf, and takes the same `visor` commands. <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> opens it from anywhere. Download [Visor-Setup.exe](https://github.com/apurvamukherjee/visor-macos/releases/latest/download/Visor-Setup.exe); it installs for your user, no admin needed, and SmartScreen asks once (**More info › Run anyway**) until the installer is signed. What works differently: [`windows/README.md`](windows/README.md).
 
 ## Using it
 
@@ -206,7 +206,7 @@ The installer lands in `windows/src-tauri/target/release/bundle/nsis`. More in [
 
 ## License
 
-Visor is free and open source under the [GPL-3.0](LICENSE). Read the code, fork it, [open an issue](https://github.com/apurvamukherjee/visor-mac-island/issues) when something breaks, or send a pull request.
+Visor is free and open source under the [GPL-3.0](LICENSE). Read the code, fork it, [open an issue](https://github.com/apurvamukherjee/visor-macos/issues) when something breaks, or send a pull request.
 
 <br>
 

@@ -34,7 +34,7 @@ export const notes: Note[] = [
         <ul>
           <li>Portfolio: {ext('https://apurva.space', 'apurva.space')}</li>
           <li>GitHub: {ext(links.author, '@apurvamukherjee')}</li>
-          <li>Visor: {ext(links.repo, 'visor-mac-island')}</li>
+          <li>Visor: {ext(links.repo, 'visor-macos')}</li>
         </ul>
         <p>Found a bug or want a feature? {ext(links.newIssue, 'Open an issue')}.</p>
       </>

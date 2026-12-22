@@ -80,7 +80,7 @@ extension WidgetSnapshot {
             writtenAt: now,
             appRunning: true,
             items: [
-                item("a", .agent, "claude", "visor-mac-island", "Claude needs your permission to use Bash", .waiting, minutes: 12),
+                item("a", .agent, "claude", "visor-macos", "Claude needs your permission to use Bash", .waiting, minutes: 12),
                 item("b", .progress, nil, "xcodebuild Release", nil, .running, fraction: 0.62, minutes: 3),
                 item("c", .agent, "codex", "api-server", nil, .running, minutes: 26),
                 item("d", .progress, nil, "npm test", nil, .done, minutes: 41, live: false),

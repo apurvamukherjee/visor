@@ -37,7 +37,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          SITE_BASE: /visor-mac-island/
+          SITE_BASE: /visor-macos/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/dist

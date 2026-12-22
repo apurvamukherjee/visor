@@ -17,12 +17,12 @@ const files: [string, string][] = [
 // GitHub refuses to load in an iframe, so this is a lookalike that links to the real page.
 export function GitHubPage() {
   const { version, date } = __RELEASE__;
-  const stars = `https://img.shields.io/github/stars/apurvamukherjee/visor-mac-island?style=social`;
+  const stars = `https://img.shields.io/github/stars/apurvamukherjee/visor-macos?style=social`;
   return (
     <div className="gh">
       <header className="gh-head">
         <div className="gh-repo">
-          <a href={links.author} target="_blank" rel="noreferrer">apurvamukherjee</a> / <a href={links.repo} target="_blank" rel="noreferrer"><b>visor-mac-island</b></a>
+          <a href={links.author} target="_blank" rel="noreferrer">apurvamukherjee</a> / <a href={links.repo} target="_blank" rel="noreferrer"><b>visor-macos</b></a>
           <span className="gh-pill">Public</span>
         </div>
         <div className="gh-actions">

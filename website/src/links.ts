@@ -1,4 +1,4 @@
-const repo = 'https://github.com/apurvamukherjee/visor-mac-island';
+const repo = 'https://github.com/apurvamukherjee/visor-macos';
 
 export const links = {
   repo,
