@@ -32,10 +32,11 @@ final class AccessibilityPermission {
         AXIsProcessTrustedWithOptions(options)
     }
 
-    /// Visor is ad-hoc signed, so macOS ties the grant to one build. After
-    /// an update System Settings still shows Visor switched on, but the grant
-    /// no longer matches and macOS won't prompt again. Clearing Visor's entry
-    /// brings the prompt back.
+    /// Builds up to 3.6.1 were ad-hoc signed, so macOS tied the grant to one
+    /// build; later ones share a fixed certificate and keep it. After updating
+    /// from such a build, System Settings still shows Visor switched on, but
+    /// the grant no longer matches and macOS won't prompt again. Clearing
+    /// Visor's entry brings the prompt back.
     func resetAndRequest() {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil")

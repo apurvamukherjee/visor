@@ -6,6 +6,7 @@
 
 import SwiftUI
 import AVFoundation
+import Defaults
 
 enum OnboardingStep {
     case welcome
@@ -19,6 +20,7 @@ enum OnboardingStep {
 
 struct OnboardingView: View {
     @State private var step: OnboardingStep = .welcome
+    @State private var waitingForAccessibility = false
     let onFinish: () -> Void
     let onOpenSettings: () -> Void
 
@@ -87,15 +89,38 @@ struct OnboardingView: View {
                     // swiftlint:disable:next line_length
                     description: "Accessibility access is required to replace system notifications with the Visor HUD. This allows the app to intercept media and brightness events to display custom HUD overlays.",
                     privacyNote: "Accessibility access is used only to improve media and brightness notifications. No data is collected or shared.",
+                    waitingMessage: waitingForAccessibility
+                        ? "Switch on Visor in System Settings › Privacy & Security › Accessibility. This page moves on by itself."
+                        : nil,
                     onAllow: {
-                        Task {
-                            _ = await AccessibilityPermission.shared.ensure(promptIfNeeded: true)
-                            go(.musicPermission)
+                        guard !AXIsProcessTrusted() else {
+                            Defaults[.hudReplacement] = true
+                            return go(.musicPermission)
                         }
+                        // The prompt puts Visor in the Accessibility list; the switch itself is only in System Settings.
+                        AccessibilityPermission.shared.request()
+                        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+                            NSWorkspace.shared.open(url)
+                        }
+                        waitingForAccessibility = true
                     },
-                    onSkip: { go(.musicPermission) }
+                    onSkip: {
+                        waitingForAccessibility = false
+                        go(.musicPermission)
+                    }
                 )
                 .transition(.opacity)
+                .task(id: waitingForAccessibility) {
+                    guard waitingForAccessibility else { return }
+                    while !AXIsProcessTrusted() {
+                        guard (try? await Task.sleep(for: .seconds(1))) != nil else { return }
+                    }
+                    waitingForAccessibility = false
+                    // The step promises the HUD, and the grant alone doesn't switch it on.
+                    Defaults[.hudReplacement] = true
+                    NSApp.activate()
+                    go(.musicPermission)
+                }
 
             case .musicPermission:
                 MusicControllerSelectionView(

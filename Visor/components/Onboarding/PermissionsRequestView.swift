@@ -11,6 +11,8 @@ struct PermissionRequestView: View {
     let title: String
     let description: String
     let privacyNote: String?
+    /// Set while the grant happens in System Settings rather than in a dialog.
+    var waitingMessage: String?
     let onAllow: () -> Void
     let onSkip: () -> Void
 
@@ -44,13 +46,28 @@ struct PermissionRequestView: View {
                 .padding(.horizontal)
             }
 
-            HStack {
-                Button("Not Now") { onSkip() }
-                    .buttonStyle(.bordered)
-                Button("Allow Access") { onAllow() }
-                    .buttonStyle(.borderedProminent)
+            if let waitingMessage {
+                VStack(spacing: 14) {
+                    HStack(spacing: 8) {
+                        ProgressView().controlSize(.small)
+                        Text(waitingMessage)
+                            .font(.callout)
+                            .multilineTextAlignment(.leading)
+                    }
+                    .padding(.horizontal)
+                    Button("Not Now") { onSkip() }
+                        .buttonStyle(.bordered)
+                }
+                .padding(.top, 10)
+            } else {
+                HStack {
+                    Button("Not Now") { onSkip() }
+                        .buttonStyle(.bordered)
+                    Button("Allow Access") { onAllow() }
+                        .buttonStyle(.borderedProminent)
+                }
+                .padding(.top, 10)
             }
-            .padding(.top, 10)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
         .background(
