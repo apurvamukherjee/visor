@@ -37,7 +37,8 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          SITE_BASE: /visor-macos/
+          # Pages serves the site under the repo's name, so a rename can't leave the assets pointing at the old path.
+          SITE_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/dist

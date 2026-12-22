@@ -13,6 +13,12 @@ Music, tasks, files and the tools you build with, right where the camera sits.</
 
 <br><br>
 
+<a href="https://apurvamukherjee.github.io/visor/#quicktime"><img src="assets/readme/visor-film-play.jpg" width="100%" alt="Play the Visor film: a MacBook on a desk at dusk with the notch open, next to the words Visor, your MacBook's notch, put to work"></a>
+
+<sub><b><a href="https://apurvamukherjee.github.io/visor/#quicktime">Watch the Visor film</a></b> (1:28) on the website, or <a href="https://github.com/apurvamukherjee/visor/raw/main/assets/readme/visor-film.mp4">download the MP4</a>.</sub>
+
+<br><br>
+
 <img src="assets/readme/marshall.gif" width="100%" alt="Marshall Major IV headphones connecting: the notch opens, a 3D model of the headphones unfolds, the Marshall wordmark and MAJOR IV badge slide in and a ring fills to 82% battery">
 
 <sub>Marshall Major IV connecting to a MacBook. Every screenshot on this page is a capture of the app running on a Mac.</sub>
@@ -39,7 +45,7 @@ Or download [Visor.dmg](https://github.com/apurvamukherjee/visor-macos/releases/
 
 If there is no Open Anyway button, run `xattr -dr com.apple.quarantine /Applications/Visor.app` in Terminal instead.
 
-The welcome tour explains each permission before it asks. [Try it in your browser](https://apurvamukherjee.github.io/visor-macos/) first if you like, or read [what changed](CHANGELOG.md).
+The welcome tour explains each permission before it asks. [Try it in your browser](https://apurvamukherjee.github.io/visor/) first if you like, or read [what changed](CHANGELOG.md).
 
 <br>
 

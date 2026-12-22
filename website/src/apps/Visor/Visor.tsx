@@ -1,5 +1,6 @@
 import { links } from '../../links';
 import { features } from '../features';
+import { visorFilm } from '../film';
 import { MacNativeBadge, WindowsLogo } from '../ui';
 import './Visor.css';
 
@@ -21,6 +22,7 @@ export function Visor() {
           <small className="app-muted">Version {version} ({build}) · Free and open source · macOS 14+ · Apple silicon · Windows 10 and 11</small>
         </div>
       </header>
+      <video className="visor-film" src={visorFilm.src} poster={visorFilm.poster} controls playsInline preload="metadata" aria-label={visorFilm.label} />
       <p className="visor-hint app-muted">Hover the notch at the top of the screen to try it, or open Visor Tasks from the Dock.</p>
       <ul className="visor-features">
         {features.map((f) => (
