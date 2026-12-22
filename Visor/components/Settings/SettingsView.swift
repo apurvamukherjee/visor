@@ -47,6 +47,60 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         }
     }
 
+    var color: Color {
+        switch self {
+        case .general: .gray
+        case .appearance: .purple
+        case .media: .pink
+        case .lockScreen: .indigo
+        case .calendar: .red
+        case .huds: .orange
+        case .battery: .green
+        case .shelf: .yellow
+        case .devices: .blue
+        case .shortcuts: .teal
+        case .developer: .cyan
+        case .advanced: .brown
+        case .about: .mint
+        }
+    }
+
+    /// Through the strings catalog, which has the pane names translated.
+    var title: LocalizedStringKey { LocalizedStringKey(rawValue) }
+
+    /// One line under the pane's title: what lives there.
+    var subtitle: String {
+        switch self {
+        case .general: "Where the notch lives, how big it is and how it opens."
+        case .appearance: "The little touches: glass, colours, the mirror and the face."
+        case .media: "What's playing, where it comes from, and the controls you get."
+        case .lockScreen: "Music, lyrics and a glow while your Mac is locked."
+        case .calendar: "Your day and your tasks, right under the notch."
+        case .huds: "Volume and brightness, done the Visor way."
+        case .battery: "Charging, and the moments worth telling you about."
+        case .shelf: "A pocket for files, links and screenshots."
+        case .devices: "Your other Macs, and what they're playing."
+        case .shortcuts: "Keys that get you there faster."
+        case .developer: "The visor tool, and the coding agents it talks to."
+        case .advanced: "Accent colour and window behaviour. For tinkerers."
+        case .about: "Who made this, and what's new."
+        }
+    }
+
+    enum Group: String, CaseIterable {
+        case notch = "Notch"
+        case features = "Features"
+        case more = "More"
+    }
+
+    var group: Group {
+        switch self {
+        case .general, .appearance: .notch
+        case .media, .lockScreen, .calendar, .huds, .battery, .shelf, .devices: .features
+        case .shortcuts, .developer, .advanced, .about: .more
+        }
+    }
+
     // Visor: what each pane holds, for the sidebar search: its rows from the
     // index, plus words for what isn't a row (shortcut recorders, the CLI).
     var keywords: String {
@@ -90,10 +144,19 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationSplitView {
+            VStack(spacing: 0) {
             List(selection: $selectedTab) {
-                ForEach(matchingTabs) { tab in
-                    NavigationLink(value: tab) {
-                        Label(tab.rawValue, systemImage: tab.systemImage)
+                ForEach(SettingsTab.Group.allCases, id: \.self) { group in
+                    // About is the footer, which stays in view.
+                    let tabs = matchingTabs.filter { $0.group == group && $0 != .about }
+                    if !tabs.isEmpty {
+                        Section(group.rawValue) {
+                            ForEach(tabs) { tab in
+                                NavigationLink(value: tab) {
+                                    Label { Text(tab.title) } icon: { SettingsIcon(tab: tab) }
+                                }
+                            }
+                        }
                     }
                 }
                 let rows = SettingsIndex.search(search)
@@ -114,6 +177,28 @@ struct SettingsView: View {
                 }
             }
             .listStyle(SidebarListStyle())
+                Button { selectedTab = .about } label: {
+                    HStack(spacing: 9) {
+                        Image(nsImage: NSApp.applicationIconImage)
+                            .resizable()
+                            .frame(width: 28, height: 28)
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(verbatim: "Visor \(WhatsNew.version)").font(.callout.weight(.semibold))
+                            Text("By Apurva").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 7)
+                    .background(selectedTab == .about ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.clear),
+                                in: .rect(cornerRadius: 8, style: .continuous))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal, 10)
+                .padding(.bottom, 10)
+                .help("About Visor")
+            }
             .searchable(text: $search, placement: .sidebar, prompt: "Search")
             .onChange(of: search) {
                 if let first = matchingTabs.first, !matchingTabs.contains(selectedTab) {
@@ -129,7 +214,14 @@ struct SettingsView: View {
             }
         } detail: {
             ScrollViewReader { proxy in
-                selectedTab.content
+                VStack(spacing: 0) {
+                    // About opens on its own, bigger title.
+                    if selectedTab != .about { PaneHeader(tab: selectedTab) }
+                    selectedTab.content
+                        .scrollContentBackground(.hidden)
+                }
+                // Developer and Devices set none, and the last pane's title stayed up.
+                .navigationTitle(selectedTab.title)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .onReceive(router.$destination) { destination in
                         guard let anchor = destination?.anchor else { return }
@@ -162,6 +254,39 @@ struct SettingsView: View {
         return SettingsTab.allCases.filter {
             $0.rawValue.lowercased().contains(query) || $0.keywords.contains(query)
         }
+    }
+}
+
+/// A pane's symbol on its colour, the way System Settings draws its sidebar.
+struct SettingsIcon: View {
+    let tab: SettingsTab
+    var size: CGFloat = 20
+
+    var body: some View {
+        Image(systemName: tab.systemImage)
+            .font(.system(size: size * 0.52, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(width: size, height: size)
+            .background(tab.color.gradient, in: .rect(cornerRadius: size * 0.27, style: .continuous))
+    }
+}
+
+private struct PaneHeader: View {
+    let tab: SettingsTab
+
+    var body: some View {
+        HStack(spacing: 12) {
+            SettingsIcon(tab: tab, size: 38)
+                .symbolEffect(.bounce, value: tab)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(tab.title).font(.title2.weight(.semibold))
+                Text(LocalizedStringKey(tab.subtitle)).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 14)
+        .padding(.bottom, 2)
     }
 }
 
