@@ -4,6 +4,14 @@ What changed in each Visor release. Downloads are on the [Releases](https://gith
 
 Versions are `MAJOR.MINOR.PATCH`: a new feature bumps MINOR, a fix bumps PATCH.
 
+## 4.13.1 (build 90) · 2026-12-22
+
+### Mac
+
+- **A friendlier Settings window.** Every pane has a coloured icon, sits in a group in the sidebar (Notch, Features, More), and opens with a line on what lives there. Pane names now show in your language. Visor's version and "By Apurva" stay at the bottom of the sidebar; click them for About.
+- **A new About page.** The icon, the version, credits and buttons for GitHub, What's New, Report a Bug and the website. Hover the icon, or click it five times to make the notch say hello again.
+- **The right title.** Developer and Devices no longer show the previous pane's title at the top of the window.
+
 ## 4.13.0 (build 89) · 2026-12-22
 
 ### Mac
