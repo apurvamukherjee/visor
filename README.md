@@ -13,9 +13,9 @@ Music, tasks, files and the tools you build with, right where the camera sits.</
 
 <br><br>
 
-<a href="https://apurvamukherjee.github.io/visor/#quicktime"><img src="assets/readme/visor-film-play.jpg" width="100%" alt="Play the Visor film: a MacBook on a desk at dusk with the notch open, next to the words Visor, your MacBook's notch, put to work"></a>
+<a href="https://apurvamukherjee.github.io/visor/#quicktime"><img src="assets/readme/visor-film-play.jpg" width="100%" alt="Play the Visor film: a MacBook on a desk in warm morning light with the notch open, under the words Your notch, put to work, and a large Visor"></a>
 
-<sub><b><a href="https://apurvamukherjee.github.io/visor/#quicktime">Watch the Visor film</a></b> (1:28) on the website, or <a href="https://github.com/apurvamukherjee/visor/raw/main/assets/readme/visor-film.mp4">download the MP4</a>.</sub>
+<sub><b><a href="https://apurvamukherjee.github.io/visor/#quicktime">Watch the Visor film</a></b> (0:30) on the website, or <a href="https://github.com/apurvamukherjee/visor/raw/main/assets/readme/visor-film.mp4">download the MP4</a>.</sub>
 
 <br><br>
 
@@ -151,6 +151,126 @@ The same work sits on your desktop as widgets: **Coding Agents** (Claude Code, C
 ## On Windows
 
 The same island floats at the top centre of every screen on Windows 10 and 11. It plays whatever the Windows media flyout shows, with synced lyrics, reads your calendar from an ICS link with Join buttons before calls, shares and converts files from the shelf, and takes the same `visor` commands. <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> opens it from anywhere. Download [Visor-Setup.exe](https://github.com/apurvamukherjee/visor-macos/releases/latest/download/Visor-Setup.exe); it installs for your user, no admin needed, and SmartScreen asks once (**More info › Run anyway**) until the installer is signed. What works differently: [`windows/README.md`](windows/README.md).
+
+## Gallery
+
+Pictures from the Visor film: each feature drawn on a rendered laptop, with a made-up song and files. The screenshots above are captures of the app itself.
+
+<img src="assets/gallery/visor-film-visor-at-noon.jpg" width="100%" alt="Visor on a MacBook at midday, the notch open on the player">
+
+<img src="assets/gallery/visor-film-mac-and-windows.jpg" width="100%" alt="Visor open on a Mac and on a Windows laptop, side by side">
+
+<img src="assets/gallery/visor-film-all-24-features.jpg" width="100%" alt="24 features, one notch: a grid of every feature from the film">
+
+<table>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-now-playing.jpg" width="100%" alt="Now Playing"></td>
+<td width="33%"><img src="assets/gallery/visor-film-vinyl.jpg" width="100%" alt="Vinyl"></td>
+<td width="33%"><img src="assets/gallery/visor-film-lock-screen.jpg" width="100%" alt="Lock screen player, on Mac"></td>
+</tr>
+<tr>
+<td align="center"><sub>Now Playing</sub></td>
+<td align="center"><sub>Vinyl</sub></td>
+<td align="center"><sub>Lock screen player, on Mac</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-synced-lyrics.jpg" width="100%" alt="Synced lyrics"></td>
+<td width="33%"><img src="assets/gallery/visor-film-edge-glow.jpg" width="100%" alt="Edge glow"></td>
+<td width="33%"><img src="assets/gallery/visor-film-headphones.jpg" width="100%" alt="Headphones"></td>
+</tr>
+<tr>
+<td align="center"><sub>Synced lyrics</sub></td>
+<td align="center"><sub>Edge glow</sub></td>
+<td align="center"><sub>Headphones</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-playing-on.jpg" width="100%" alt="Playing On, on Mac"></td>
+<td width="33%"><img src="assets/gallery/visor-film-tasks.jpg" width="100%" alt="Tasks"></td>
+<td width="33%"><img src="assets/gallery/visor-film-calendar.jpg" width="100%" alt="Calendar"></td>
+</tr>
+<tr>
+<td align="center"><sub>Playing On, on Mac</sub></td>
+<td align="center"><sub>Tasks</sub></td>
+<td align="center"><sub>Calendar</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-join-calls.jpg" width="100%" alt="Join calls"></td>
+<td width="33%"><img src="assets/gallery/visor-film-pauses-for-calls.jpg" width="100%" alt="Pauses for calls"></td>
+<td width="33%"><img src="assets/gallery/visor-film-mirror.jpg" width="100%" alt="Mirror"></td>
+</tr>
+<tr>
+<td align="center"><sub>Join calls</sub></td>
+<td align="center"><sub>Pauses for calls</sub></td>
+<td align="center"><sub>Mirror</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-file-shelf.jpg" width="100%" alt="File shelf"></td>
+<td width="33%"><img src="assets/gallery/visor-film-share-files.jpg" width="100%" alt="Share files"></td>
+<td width="33%"><img src="assets/gallery/visor-film-clipboard-history.jpg" width="100%" alt="Clipboard history"></td>
+</tr>
+<tr>
+<td align="center"><sub>File shelf</sub></td>
+<td align="center"><sub>Share files</sub></td>
+<td align="center"><sub>Clipboard history</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-clipboard-lens.jpg" width="100%" alt="Clipboard lens"></td>
+<td width="33%"><img src="assets/gallery/visor-film-timer.jpg" width="100%" alt="Timer"></td>
+<td width="33%"><img src="assets/gallery/visor-film-downloads.jpg" width="100%" alt="Downloads"></td>
+</tr>
+<tr>
+<td align="center"><sub>Clipboard lens</sub></td>
+<td align="center"><sub>Timer</sub></td>
+<td align="center"><sub>Downloads</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-volume-and-brightness.jpg" width="100%" alt="Volume and brightness"></td>
+<td width="33%"><img src="assets/gallery/visor-film-battery.jpg" width="100%" alt="Battery"></td>
+<td width="33%"><img src="assets/gallery/visor-film-camera-and-mic-in-use.jpg" width="100%" alt="Camera and mic in use"></td>
+</tr>
+<tr>
+<td align="center"><sub>Volume and brightness</sub></td>
+<td align="center"><sub>Battery</sub></td>
+<td align="center"><sub>Camera and mic in use</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-build-progress.jpg" width="100%" alt="Build progress"></td>
+<td width="33%"><img src="assets/gallery/visor-film-coding-agents.jpg" width="100%" alt="Coding agents"></td>
+<td width="33%"><img src="assets/gallery/visor-film-local-servers.jpg" width="100%" alt="Local servers"></td>
+</tr>
+<tr>
+<td align="center"><sub>Build progress</sub></td>
+<td align="center"><sub>Coding agents</sub></td>
+<td align="center"><sub>Local servers</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-visor-at-dawn.jpg" width="100%" alt="Visor at dawn"></td>
+<td width="33%"><img src="assets/gallery/visor-film-visor-at-dusk.jpg" width="100%" alt="Visor at dusk"></td>
+<td width="33%"><img src="assets/gallery/visor-film-the-notch-asleep.jpg" width="100%" alt="The notch, asleep"></td>
+</tr>
+<tr>
+<td align="center"><sub>Visor at dawn</sub></td>
+<td align="center"><sub>Visor at dusk</sub></td>
+<td align="center"><sub>The notch, asleep</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/gallery/visor-film-the-notch-open.jpg" width="100%" alt="The notch, open"></td>
+<td width="33%"><img src="assets/gallery/visor-film-lock-screen-lyrics.jpg" width="100%" alt="Lyrics on the lock screen"></td>
+<td width="33%"><img src="assets/gallery/visor-film-mac-and-windows-side.jpg" width="100%" alt="Mac and Windows, side by side"></td>
+</tr>
+<tr>
+<td align="center"><sub>The notch, open</sub></td>
+<td align="center"><sub>Lyrics on the lock screen</sub></td>
+<td align="center"><sub>Mac and Windows, side by side</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="assets/gallery/visor-film-visor-logo.jpg" width="60%" alt="The Visor icon over the words Visor, free and open source, for Mac and Windows 10 and 11"></p>
+
+Browse all 34 in the [website's Photos app](https://apurvamukherjee.github.io/visor/#photos).
 
 ## Using it
 

@@ -3,6 +3,7 @@ import { apps, type AppId } from '../../apps/apps';
 import file from '../../icons/apps/file.webp';
 import folder from '../../icons/apps/folder.webp';
 import { openNote } from '../../apps/Notes/Notes';
+import { openAlbum } from '../../apps/Photos/album';
 import { links } from '../../links';
 import { useWindows } from '../../store/windows';
 import { openUrl } from '../downloads';
@@ -16,7 +17,8 @@ interface Item {
 
 const items: Item[] = [
   { name: 'Visor.dmg', icon: `${import.meta.env.BASE_URL}icon.png`, open: links.dmg },
-  { name: 'wallpapers', icon: folder, open: 'photos' },
+  { name: 'wallpapers', icon: folder, open: () => openAlbum('wallpapers') },
+  { name: 'Visor film', icon: folder, open: () => openAlbum('film') },
   { name: 'Visor', icon: folder, open: 'finder' },
   { name: 'README.md', icon: file, open: links.readme },
   { name: 'CHANGELOG.md', icon: file, open: () => openNote('new') },
