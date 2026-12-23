@@ -1,8 +1,13 @@
 import { links } from '../../links';
 import { features } from '../features';
 import { visorFilm } from '../film';
+import { openAlbum } from '../Photos/album';
+import { stills, thumbUrl } from '../Photos/stills';
 import { MacNativeBadge, WindowsLogo } from '../ui';
 import './Visor.css';
+
+// A taste of the film's stills under the player; the rest open in Photos.
+const picks = stills.filter((s) => ['now-playing', 'lock-screen', 'coding-agents', 'mac-and-windows'].includes(s.file));
 
 export function Visor() {
   const { version, build } = __RELEASE__;
@@ -23,6 +28,14 @@ export function Visor() {
         </div>
       </header>
       <video className="visor-film" src={visorFilm.src} poster={visorFilm.poster} controls playsInline preload="metadata" aria-label={visorFilm.label} />
+      <div className="visor-stills">
+        {picks.map((s) => (
+          <button key={s.file} onClick={() => openAlbum('film')} title={s.title}>
+            <img src={thumbUrl(s)} alt={s.title} loading="lazy" width={640} height={360} />
+          </button>
+        ))}
+        <button className="app-btn" onClick={() => openAlbum('film')}>All {stills.length} stills in Photos ›</button>
+      </div>
       <p className="visor-hint app-muted">Hover the notch at the top of the screen to try it, or open Visor Tasks from the Dock.</p>
       <ul className="visor-features">
         {features.map((f) => (

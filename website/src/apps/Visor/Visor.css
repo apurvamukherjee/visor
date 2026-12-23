@@ -5,10 +5,18 @@
 .visor-hero p { margin: 4px 0 14px; font-size: 14px; line-height: 1.45; max-width: 52ch; }
 .visor-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
 .visor-film { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 20px; border-radius: 12px; background: #000; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
+.visor-stills { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 8px; align-items: center; margin-top: 10px; }
+.visor-stills button:not(.app-btn) { padding: 0; border: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 9; cursor: pointer; background: #000; }
+.visor-stills img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+.visor-stills button:hover img { transform: scale(1.04); }
 .visor-hint { margin: 18px 0 10px; font-size: 12px; }
 .visor-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .visor-features li { display: flex; gap: 12px; padding: 12px; border-radius: 12px; background: rgb(0 0 0 / 0.04); }
 .visor-features img { flex: none; }
 .visor-features h3 { margin: 0 0 3px; font-size: 13px; }
 .visor-features p { margin: 0; font-size: 12px; line-height: 1.4; color: rgb(0 0 0 / 0.6); }
-@media (max-width: 560px) { .visor-hero { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 560px) {
+  .visor-hero { flex-direction: column; align-items: flex-start; }
+  .visor-stills { grid-template-columns: repeat(2, 1fr); }
+  .visor-stills .app-btn { grid-column: 1 / -1; }
+}
